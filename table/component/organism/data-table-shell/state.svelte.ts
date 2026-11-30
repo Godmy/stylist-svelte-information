@@ -45,7 +45,8 @@ export function createDataTableShellState(props: RecipeDataTableShell<Row>) {
 					...columnVisibility,
 					...Object.fromEntries(
 						Object.entries(saved).filter(
-							([key, value]) => known.has(key) && typeof value === 'boolean'
+							(entry): entry is [string, boolean] =>
+								known.has(entry[0]) && typeof entry[1] === 'boolean'
 						)
 					)
 				};
