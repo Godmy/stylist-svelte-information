@@ -102,6 +102,7 @@
 						<div
 							class="article-gallery"
 							class:article-gallery--three={block.photos.length % 3 === 0}
+							style:--article-gallery-ratio={`${block.photos[0].width} / ${block.photos[0].height}`}
 						>
 							{#each block.photos as item (item.src)}
 								{@render photo(item, false)}
@@ -144,9 +145,11 @@
 						</tbody>
 					</table>
 				{/if}
+				{@render props.afterBlock?.(block, index)}
 			{/each}
 		</div>
 	</div>
+	{@render props.afterReading?.()}
 	{#if props.article.links.length}
 		<nav class="article-reader__links" aria-label={props.linksLabel ?? 'Другие разделы'}>
 			{#each props.article.links as link, n (n)}

@@ -1,5 +1,6 @@
 import type { Snippet } from 'svelte';
 import type { ArticleDocument } from '$stylist/content/type/struct/article-document';
+import type { ArticleBlock } from '$stylist/content/type/alias/article-block';
 export interface SlotArticleReader {
 	article: ArticleDocument;
 	class?: string;
@@ -8,6 +9,10 @@ export interface SlotArticleReader {
 	eyebrow?: string;
 	beforeTitle?: Snippet;
 	afterArticle?: Snippet;
+	/** Host content after a block of the reading column (block, its index), e.g. cards closing a section. */
+	afterBlock?: Snippet<[ArticleBlock, number]>;
+	/** Host content at the article's full width right after the reading column, before the links. */
+	afterReading?: Snippet;
 	contentsLabel?: string;
 	linksLabel?: string;
 }
