@@ -31,7 +31,7 @@
 		variant,
 		...restProps
 	}));
-	const t = useMessage('sortable-list', LIST_SORTABLE_LIST_MESSAGE);
+	const t = useMessage(LIST_SORTABLE_LIST_MESSAGE);
 </script>
 
 <div class={state.rootClass} {...restProps}>

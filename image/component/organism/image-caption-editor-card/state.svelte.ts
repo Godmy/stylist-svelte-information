@@ -6,7 +6,7 @@ export function createImageCaptionEditorCardComponentState(
 	getProps: () => Pick<RecipeImageCaptionEditorCard, 'caption'>
 ) {
 	const props = $derived(getProps());
-	const t = useMessage('image-caption-editor-card', IMAGE_IMAGE_CAPTION_EDITOR_CARD_MESSAGE);
+	const t = useMessage(IMAGE_IMAGE_CAPTION_EDITOR_CARD_MESSAGE);
 	// Unsaved text; a saved (or restored) caption from the consumer drops it.
 	let draft = $derived.by<string | null>(() => {
 		void props['caption'];

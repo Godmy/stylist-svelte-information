@@ -1,9 +1,17 @@
+import type { MessageCatalog } from '$stylist/localization/type/object/message-catalog';
+
 /** Messages of CanvasImageEditor. */
 export const IMAGE_CANVAS_IMAGE_EDITOR_MESSAGE = {
-	en: {
-		label: 'Canvas image editor'
+	id: 'image/component/organism/canvas-image-editor',
+	role: {
+		label: 'aria-label'
 	},
-	ru: {
-		label: 'Редактор изображения'
+	text: {
+		en: {
+			label: 'Canvas image editor'
+		},
+		ru: {
+			label: 'Редактор изображения'
+		}
 	}
-} as const;
+} as const satisfies MessageCatalog;

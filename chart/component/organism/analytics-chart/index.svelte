@@ -11,7 +11,7 @@
 
 	let props: RecipeAnalyticsChart = $props();
 	const state = createAnalyticsChartState(() => props);
-	const t = useMessage('analytics-chart', CHART_ANALYTICS_CHART_MESSAGE);
+	const t = useMessage(CHART_ANALYTICS_CHART_MESSAGE);
 
 	const maxValue = $derived(ManagerAnalyticsChart.resolveMaxValue(props.data ?? []));
 	const chartPoints = $derived(ManagerAnalyticsChart.buildBarChartPoints(props.data ?? []));

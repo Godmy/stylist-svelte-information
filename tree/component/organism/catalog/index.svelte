@@ -10,7 +10,7 @@
 
 	let props: RecipeCatalog = $props();
 	const state = createCatalogState(() => props);
-	const t = useMessage('catalog', TREE_CATALOG_MESSAGE);
+	const t = useMessage(TREE_CATALOG_MESSAGE);
 	const uid = $props.id();
 
 	const restProps = $derived.by(() => {

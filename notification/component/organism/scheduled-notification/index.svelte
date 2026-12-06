@@ -8,7 +8,7 @@
 
 	let props: RecipeScheduledNotification = $props();
 	const state = createScheduledNotificationState(() => props);
-	const t = useMessage('scheduled-notification', NOTIFICATION_SCHEDULED_NOTIFICATION_MESSAGE);
+	const t = useMessage(NOTIFICATION_SCHEDULED_NOTIFICATION_MESSAGE);
 </script>
 
 <div class={state.containerClasses} {...state.restProps}>

@@ -1,11 +1,20 @@
+import type { MessageCatalog } from '$stylist/localization/type/object/message-catalog';
+
 /** Messages of RowExpandable. */
 export const TABLE_ROW_EXPANDABLE_MESSAGE = {
-	en: {
-		expand: 'Expand row',
-		collapse: 'Collapse row'
+	id: 'table/component/molecule/row-expandable',
+	role: {
+		expand: 'action',
+		collapse: 'aria-label'
 	},
-	ru: {
-		expand: 'Развернуть строку',
-		collapse: 'Свернуть строку'
+	text: {
+		en: {
+			expand: 'Expand row',
+			collapse: 'Collapse row'
+		},
+		ru: {
+			expand: 'Развернуть строку',
+			collapse: 'Свернуть строку'
+		}
 	}
-} as const;
+} as const satisfies MessageCatalog;

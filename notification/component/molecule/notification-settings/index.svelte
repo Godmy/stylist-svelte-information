@@ -8,7 +8,7 @@
 
 	let props: RecipeNotificationSettings = $props();
 	const state = createNotificationSettingsState(() => props);
-	const t = useMessage('notification-settings', NOTIFICATION_NOTIFICATION_SETTINGS_MESSAGE);
+	const t = useMessage(NOTIFICATION_NOTIFICATION_SETTINGS_MESSAGE);
 </script>
 
 <div class={`${state.className} _c14`} {...state.restProps}>

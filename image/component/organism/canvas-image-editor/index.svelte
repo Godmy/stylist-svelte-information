@@ -8,7 +8,7 @@
 
 	let props: RecipeCanvasImageEditor & HTMLAttributes<HTMLCanvasElement> = $props();
 	const state = createCanvasImageEditorState(() => props);
-	const t = useMessage('canvas-image-editor', IMAGE_CANVAS_IMAGE_EDITOR_MESSAGE);
+	const t = useMessage(IMAGE_CANVAS_IMAGE_EDITOR_MESSAGE);
 </script>
 
 <canvas

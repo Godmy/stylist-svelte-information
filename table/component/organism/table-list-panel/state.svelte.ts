@@ -4,7 +4,7 @@ import type { RecipeTableListPanel } from '$stylist/table/interface/recipe/table
 import { groupBy } from '$stylist/theme/function/script/collection/group-by';
 export function createTableListPanelState(getProps: () => RecipeTableListPanel) {
 	const props = $derived(getProps());
-	const t = useMessage('table-list-panel', TABLE_TABLE_LIST_PANEL_MESSAGE);
+	const t = useMessage(TABLE_TABLE_LIST_PANEL_MESSAGE);
 	let searchQuery = $state('');
 	const filteredItems = $derived.by(() => {
 		const query = searchQuery.trim().toLowerCase();

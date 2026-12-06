@@ -9,7 +9,7 @@ import { now } from '$stylist/calendar/function/script/date/now';
 
 export function createTranscriberState(getProps: () => RecipeTranscriber) {
 	const props = $derived(getProps());
-	const t = useMessage('transcriber', AUDIO_TRANSCRIBER_MESSAGE);
+	const t = useMessage(AUDIO_TRANSCRIBER_MESSAGE);
 	const recorder = new AudioRecorderManager();
 	let recording = $state<SlotAudioRecording | null>(null);
 	let transcription = $state<SlotTranscriptionResult | null>(null);

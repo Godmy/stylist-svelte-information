@@ -9,7 +9,7 @@ import { now } from '$stylist/calendar/function/script/date/now';
 
 export function createMessageTimestampState(getProps: () => RecipeMessageTimestamp) {
 	const props = $derived(getProps());
-	const t = useMessage('message-timestamp', NOTIFICATION_MESSAGE_TIMESTAMP_MESSAGE);
+	const t = useMessage(NOTIFICATION_MESSAGE_TIMESTAMP_MESSAGE);
 	const format = useFormat();
 	const TIME: Intl.DateTimeFormatOptions = { hour: '2-digit', minute: '2-digit' };
 	// Initialize props with defaults

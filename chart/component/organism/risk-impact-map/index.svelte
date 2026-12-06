@@ -7,7 +7,7 @@
 
 	let props: RecipeRiskImpactMap = $props();
 	const state = createRiskImpactMapState(() => props);
-	const t = useMessage('risk-impact-map', CHART_RISK_IMPACT_MAP_MESSAGE);
+	const t = useMessage(CHART_RISK_IMPACT_MAP_MESSAGE);
 	// Content texts: the catalog gives defaults, `labels` overrides them.
 	const label = (key: keyof NonNullable<RecipeRiskImpactMap['labels']>) =>
 		props.labels?.[key] ?? t(key);

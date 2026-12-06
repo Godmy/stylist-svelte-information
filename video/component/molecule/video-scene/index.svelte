@@ -5,7 +5,7 @@
 	import { useMessage } from '$stylist/localization/function/hook/use-message';
 
 	let { src, poster, label, active = true }: RecipeVideoScene = $props();
-	const t = useMessage('video-scene', VIDEO_VIDEO_SCENE_MESSAGE);
+	const t = useMessage(VIDEO_VIDEO_SCENE_MESSAGE);
 </script>
 
 <video

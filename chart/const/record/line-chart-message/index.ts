@@ -1,9 +1,17 @@
+import type { MessageCatalog } from '$stylist/localization/type/object/message-catalog';
+
 /** Messages of LineChart. */
 export const CHART_LINE_CHART_MESSAGE = {
-	en: {
-		point: '{name}: {value}'
+	id: 'chart/component/organism/line-chart',
+	role: {
+		point: 'aria-label'
 	},
-	ru: {
-		point: '{name}: {value}'
+	text: {
+		en: {
+			point: '{name}: {value}'
+		},
+		ru: {
+			point: '{name}: {value}'
+		}
 	}
-} as const;
+} as const satisfies MessageCatalog;

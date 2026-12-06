@@ -1,17 +1,25 @@
+import type { MessageCatalog } from '$stylist/localization/type/object/message-catalog';
+
 /** Messages of NotificationBadge. */
 export const NOTIFICATION_NOTIFICATION_BADGE_MESSAGE = {
-	en: {
-		count: {
-			one: '{count} notification',
-			other: '{count} notifications'
-		}
+	id: 'notification/component/atom/notification-badge',
+	role: {
+		count: 'aria-label'
 	},
-	ru: {
-		count: {
-			one: '{count} уведомление',
-			few: '{count} уведомления',
-			many: '{count} уведомлений',
-			other: '{count} уведомления'
+	text: {
+		en: {
+			count: {
+				one: '{count} notification',
+				other: '{count} notifications'
+			}
+		},
+		ru: {
+			count: {
+				one: '{count} уведомление',
+				few: '{count} уведомления',
+				many: '{count} уведомлений',
+				other: '{count} уведомления'
+			}
 		}
 	}
-} as const;
+} as const satisfies MessageCatalog;

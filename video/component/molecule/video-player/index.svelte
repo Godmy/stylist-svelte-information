@@ -9,7 +9,7 @@
 
 	let props: RecipeVideoPlayer = $props();
 	const state = createVideoPlayerState(() => props);
-	const t = useMessage('video-player', VIDEO_VIDEO_PLAYER_MESSAGE);
+	const t = useMessage(VIDEO_VIDEO_PLAYER_MESSAGE);
 </script>
 
 <div class={state.hostClasses} style={state.hostStyle} {...state.restProps}>

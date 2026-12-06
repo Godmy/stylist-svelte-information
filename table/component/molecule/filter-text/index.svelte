@@ -7,7 +7,7 @@
 
 	let props: RecipeFilterText = $props();
 	const state = createFilterTextState(() => props);
-	const t = useMessage('filter-text', TABLE_FILTER_TEXT_MESSAGE);
+	const t = useMessage(TABLE_FILTER_TEXT_MESSAGE);
 </script>
 
 <div class="c-filter-text {props.class ?? ''}">

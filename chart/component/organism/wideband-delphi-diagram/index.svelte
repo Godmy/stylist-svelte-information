@@ -7,7 +7,7 @@
 
 	let props: RecipeWidebandDelphiDiagram = $props();
 	const state = createWidebandDelphiDiagramState(() => props);
-	const t = useMessage('wideband-delphi-diagram', CHART_WIDEBAND_DELPHI_DIAGRAM_MESSAGE);
+	const t = useMessage(CHART_WIDEBAND_DELPHI_DIAGRAM_MESSAGE);
 	// Content texts: the catalog gives defaults, `labels` overrides them.
 	const label = (key: keyof NonNullable<RecipeWidebandDelphiDiagram['labels']>) =>
 		props.labels?.[key] ?? t(key);

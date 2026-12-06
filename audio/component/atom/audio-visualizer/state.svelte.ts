@@ -10,7 +10,7 @@ export function createAudioVisualizerState(
 	let localIsPlaying = $derived(props.isPlaying ?? false);
 
 	const src = $derived(props.src ?? '');
-	const t = useMessage('audio-visualizer', AUDIO_AUDIO_VISUALIZER_MESSAGE);
+	const t = useMessage(AUDIO_AUDIO_VISUALIZER_MESSAGE);
 	const alt = $derived(props.alt ?? t('alt'));
 	const title = $derived(props.title ?? t('title'));
 	const author = $derived(props.author ?? t('author'));

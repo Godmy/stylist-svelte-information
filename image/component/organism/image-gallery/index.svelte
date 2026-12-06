@@ -8,7 +8,7 @@
 
 	let props: RecipeImageGallery = $props();
 	const state = createImageGalleryState(() => props);
-	const t = useMessage('image-gallery', IMAGE_IMAGE_GALLERY_MESSAGE);
+	const t = useMessage(IMAGE_IMAGE_GALLERY_MESSAGE);
 </script>
 
 <div class={state.containerClass} {...state.restProps}>

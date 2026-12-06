@@ -9,7 +9,7 @@
 
 	let props: RecipeAudioPlayer = $props();
 	const state = createAudioPlayerState(() => props);
-	const t = useMessage('audio-player', AUDIO_AUDIO_PLAYER_MESSAGE);
+	const t = useMessage(AUDIO_AUDIO_PLAYER_MESSAGE);
 </script>
 
 <div class={state.hostClasses} {...state.restProps}>

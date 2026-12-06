@@ -13,7 +13,7 @@ const RECURRENCE_KEYS: Record<ScheduledNotificationItem['recurrence'], true> = {
 
 export function createScheduledNotificationState(getProps: () => RecipeScheduledNotification) {
 	const props = $derived(getProps());
-	const t = useMessage('scheduled-notification', NOTIFICATION_SCHEDULED_NOTIFICATION_MESSAGE);
+	const t = useMessage(NOTIFICATION_SCHEDULED_NOTIFICATION_MESSAGE);
 	const notifications = $derived(props.notifications ?? []);
 	const showEditButton = $derived(props.showEditButton ?? true);
 	const showDeleteButton = $derived(props.showDeleteButton ?? true);

@@ -1,9 +1,17 @@
+import type { MessageCatalog } from '$stylist/localization/type/object/message-catalog';
+
 /** Messages of MediaThumbnail. */
 export const IMAGE_MEDIA_THUMBNAIL_MESSAGE = {
-	en: {
-		remove: 'Remove image'
+	id: 'image/component/molecule/media-thumbnail',
+	role: {
+		remove: 'aria-label'
 	},
-	ru: {
-		remove: 'Удалить изображение'
+	text: {
+		en: {
+			remove: 'Remove image'
+		},
+		ru: {
+			remove: 'Удалить изображение'
+		}
 	}
-} as const;
+} as const satisfies MessageCatalog;

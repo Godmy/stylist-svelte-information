@@ -75,7 +75,7 @@
 		}
 	});
 
-	const t = useMessage('data-table-shell', TABLE_DATA_TABLE_SHELL_MESSAGE);
+	const t = useMessage(TABLE_DATA_TABLE_SHELL_MESSAGE);
 	const uid = $props.id();
 	const toggleable = $derived(showColumnManager && columnManagerToggle);
 	const managerVisible = $derived(showColumnManager && (!columnManagerToggle || state.columnsOpen));

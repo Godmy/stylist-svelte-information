@@ -7,7 +7,7 @@
 
 	let props: RecipeComparisonTable = $props();
 	const state = createComparisonTableState(() => props);
-	const t = useMessage('comparison-table', TABLE_COMPARISON_TABLE_MESSAGE);
+	const t = useMessage(TABLE_COMPARISON_TABLE_MESSAGE);
 
 	const restProps = $derived.by(() => {
 		const {

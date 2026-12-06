@@ -4,7 +4,7 @@ import type { RecipeErrorMessage } from '$stylist/notification/interface/recipe/
 
 export function createErrorMessageState(getProps: () => RecipeErrorMessage) {
 	const props = $derived(getProps());
-	const t = useMessage('error-message', NOTIFICATION_ERROR_MESSAGE_MESSAGE);
+	const t = useMessage(NOTIFICATION_ERROR_MESSAGE_MESSAGE);
 	const error = $derived(props.error);
 	const text = $derived(props.text ?? t('title'));
 	const showRetry = $derived(props.showRetry ?? true);

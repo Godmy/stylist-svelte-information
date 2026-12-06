@@ -7,7 +7,7 @@
 
 	let props: RecipeExpertAgreementRadar = $props();
 	const state = createExpertAgreementRadarState(() => props);
-	const t = useMessage('expert-agreement-radar', CHART_EXPERT_AGREEMENT_RADAR_MESSAGE);
+	const t = useMessage(CHART_EXPERT_AGREEMENT_RADAR_MESSAGE);
 </script>
 
 <section class={state.className} aria-label={props.ariaLabel ?? props.text ?? t('label')}>

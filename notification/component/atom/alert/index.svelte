@@ -8,7 +8,7 @@
 
 	const props: RecipeAlert = $props();
 	const state = createAlertState(() => props);
-	const t = useMessage('alert', NOTIFICATION_ALERT_MESSAGE);
+	const t = useMessage(NOTIFICATION_ALERT_MESSAGE);
 </script>
 
 {#if state.open}

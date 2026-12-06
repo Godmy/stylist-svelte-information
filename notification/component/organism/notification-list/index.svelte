@@ -10,7 +10,7 @@
 
 	let props: RecipeNotificationList = $props();
 	const state = createNotificationListState(() => props);
-	const t = useMessage('notification-list', NOTIFICATION_NOTIFICATION_LIST_MESSAGE);
+	const t = useMessage(NOTIFICATION_NOTIFICATION_LIST_MESSAGE);
 </script>
 
 <div class={state.containerClasses} {...state.restProps as HTMLAttributes<HTMLDivElement>}>

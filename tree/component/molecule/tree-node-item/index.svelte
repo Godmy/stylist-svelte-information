@@ -9,7 +9,7 @@
 
 	let props: RecipeTreeNodeItem = $props();
 	const state = createTreeNodeItemState(() => props);
-	const t = useMessage('tree-node-item', TREE_TREE_NODE_ITEM_MESSAGE);
+	const t = useMessage(TREE_TREE_NODE_ITEM_MESSAGE);
 </script>
 
 <div class={state.containerClasses}>

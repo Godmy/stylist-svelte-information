@@ -1,9 +1,17 @@
+import type { MessageCatalog } from '$stylist/localization/type/object/message-catalog';
+
 /** Messages of BarChart. */
 export const CHART_BAR_CHART_MESSAGE = {
-	en: {
-		item: '{name}: {value}'
+	id: 'chart/component/molecule/bar-chart',
+	role: {
+		item: 'aria-label'
 	},
-	ru: {
-		item: '{name}: {value}'
+	text: {
+		en: {
+			item: '{name}: {value}'
+		},
+		ru: {
+			item: '{name}: {value}'
+		}
 	}
-} as const;
+} as const satisfies MessageCatalog;

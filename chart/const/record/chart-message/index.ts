@@ -1,9 +1,17 @@
+import type { MessageCatalog } from '$stylist/localization/type/object/message-catalog';
+
 /** Messages of Chart: the fallback name of an unnamed series. */
 export const CHART_CHART_MESSAGE = {
-	en: {
-		series: 'Series {index}'
+	id: 'chart/component/organism/chart',
+	role: {
+		series: 'value'
 	},
-	ru: {
-		series: 'Ряд {index}'
+	text: {
+		en: {
+			series: 'Series {index}'
+		},
+		ru: {
+			series: 'Ряд {index}'
+		}
 	}
-} as const;
+} as const satisfies MessageCatalog;

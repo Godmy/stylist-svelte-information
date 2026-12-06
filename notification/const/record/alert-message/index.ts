@@ -1,9 +1,17 @@
+import type { MessageCatalog } from '$stylist/localization/type/object/message-catalog';
+
 /** Messages of Alert. */
 export const NOTIFICATION_ALERT_MESSAGE = {
-	en: {
-		close: 'Close alert'
+	id: 'notification/component/atom/alert',
+	role: {
+		close: 'aria-label'
 	},
-	ru: {
-		close: 'Закрыть уведомление'
+	text: {
+		en: {
+			close: 'Close alert'
+		},
+		ru: {
+			close: 'Закрыть уведомление'
+		}
 	}
-} as const;
+} as const satisfies MessageCatalog;

@@ -26,7 +26,7 @@
 		onToggle,
 		...restProps
 	}));
-	const t = useMessage('row-expandable', TABLE_ROW_EXPANDABLE_MESSAGE);
+	const t = useMessage(TABLE_ROW_EXPANDABLE_MESSAGE);
 </script>
 
 <tr class="c-row-expandable {hostClass}" data-expanded={state.expanded || undefined} {...restProps}>

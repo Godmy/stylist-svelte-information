@@ -8,7 +8,7 @@
 
 	let props: RecipeColumnManager & HTMLAttributes<HTMLDivElement> = $props();
 	const state = createColumnManagerState(() => props);
-	const t = useMessage('column-manager', TABLE_COLUMN_MANAGER_MESSAGE);
+	const t = useMessage(TABLE_COLUMN_MANAGER_MESSAGE);
 </script>
 
 <div class="c-column-manager {props.class ?? ''}">

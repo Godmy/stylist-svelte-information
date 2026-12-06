@@ -1,13 +1,23 @@
+import type { MessageCatalog } from '$stylist/localization/type/object/message-catalog';
+
 /** Messages of ComparisonTable; featureColumnLabel overrides the feature column. */
 export const TABLE_COMPARISON_TABLE_MESSAGE = {
-	en: {
-		feature: 'Features',
-		yes: 'Included',
-		no: 'Not included'
+	id: 'table/component/molecule/comparison-table',
+	role: {
+		feature: 'label',
+		yes: 'aria-label',
+		no: 'aria-label'
 	},
-	ru: {
-		feature: 'Возможности',
-		yes: 'Есть',
-		no: 'Нет'
+	text: {
+		en: {
+			feature: 'Features',
+			yes: 'Included',
+			no: 'Not included'
+		},
+		ru: {
+			feature: 'Возможности',
+			yes: 'Есть',
+			no: 'Нет'
+		}
 	}
-} as const;
+} as const satisfies MessageCatalog;

@@ -10,7 +10,7 @@
 
 	let props: RecipeBarChart = $props();
 	const state = createBarChartState(() => props);
-	const t = useMessage('bar-chart', CHART_BAR_CHART_MESSAGE);
+	const t = useMessage(CHART_BAR_CHART_MESSAGE);
 	const format = useFormat();
 </script>
 
