@@ -10,7 +10,12 @@ export function buildCatalogTree(
 	rows: readonly Record<string, unknown>[],
 	options: { idKey?: string; parentKey?: string; labelKey?: string; weightKey?: string } = {}
 ): CatalogTreeNode[] {
-	const { idKey = 'id', parentKey = 'parent_id', labelKey = 'caption', weightKey = 'weight' } = options;
+	const {
+		idKey = 'id',
+		parentKey = 'parent_id',
+		labelKey = 'caption',
+		weightKey = 'weight'
+	} = options;
 	const weight = (node: CatalogTreeNode) => {
 		const value = Number(node.row[weightKey]);
 		return Number.isFinite(value) ? value : 0;
