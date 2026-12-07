@@ -9,7 +9,7 @@
 
 	let props: RecipeLegendBandDiagram = $props();
 	const state = createLegendBandDiagramState(() => props);
-	const t = useMessage('legend-band-diagram', CHART_LEGEND_BAND_DIAGRAM_MESSAGE);
+	const t = useMessage(CHART_LEGEND_BAND_DIAGRAM_MESSAGE);
 	const activeItemId = writable<string | null>(null);
 	const hoverColor = '#f59e0b';
 </script>

@@ -6,7 +6,7 @@
 	import { useMessage } from '$stylist/localization/function/hook/use-message';
 
 	let props: RecipeMediaThumbnail = $props();
-	const t = useMessage('media-thumbnail', IMAGE_MEDIA_THUMBNAIL_MESSAGE);
+	const t = useMessage(IMAGE_MEDIA_THUMBNAIL_MESSAGE);
 </script>
 
 <figure class="media-thumbnail {props.class ?? ''}">

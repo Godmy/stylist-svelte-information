@@ -7,7 +7,7 @@
 
 	let props: RecipeImageCaption = $props();
 	const state = createImageCaptionState(() => props);
-	const t = useMessage('image-caption', IMAGE_IMAGE_CAPTION_MESSAGE);
+	const t = useMessage(IMAGE_IMAGE_CAPTION_MESSAGE);
 </script>
 
 <div class={state.hostClasses} {...state.restProps}>

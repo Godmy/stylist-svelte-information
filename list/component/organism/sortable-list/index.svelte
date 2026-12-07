@@ -31,12 +31,12 @@
 		variant,
 		...restProps
 	}));
-	const t = useMessage('sortable-list', LIST_SORTABLE_LIST_MESSAGE);
+	const t = useMessage(LIST_SORTABLE_LIST_MESSAGE);
 </script>
 
 <div class={state.rootClass} {...restProps}>
 	<div class="c-sortable-list__items" role="list">
-		{#each items as item, index}
+		{#each items as item, index (item.id)}
 			<div
 				class="c-sortable-list__item"
 				data-variant={variant}

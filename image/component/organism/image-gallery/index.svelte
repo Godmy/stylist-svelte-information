@@ -8,7 +8,7 @@
 
 	let props: RecipeImageGallery = $props();
 	const state = createImageGalleryState(() => props);
-	const t = useMessage('image-gallery', IMAGE_IMAGE_GALLERY_MESSAGE);
+	const t = useMessage(IMAGE_IMAGE_GALLERY_MESSAGE);
 </script>
 
 <div class={state.containerClass} {...state.restProps}>
@@ -70,7 +70,7 @@
 			<!-- Thumbnails -->
 			{#if state.showThumbnails && state.images.length > 1}
 				<div class="image-gallery__thumbnails-container">
-					{#each state.images as img, index}
+					{#each state.images as img, index (img.id)}
 						<div
 							class={state.getThumbnailClasses(index)}
 							onclick={() => state.goToImage(index)}

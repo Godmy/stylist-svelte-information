@@ -10,7 +10,7 @@
 
 	let props: RecipeNotificationCenter = $props();
 	const state = createNotificationCenterState(() => props);
-	const t = useMessage('notification-center', NOTIFICATION_NOTIFICATION_CENTER_MESSAGE);
+	const t = useMessage(NOTIFICATION_NOTIFICATION_CENTER_MESSAGE);
 </script>
 
 <div class={state.containerClasses} {...state.restProps}>

@@ -1,13 +1,23 @@
+import type { MessageCatalog } from '$stylist/localization/type/object/message-catalog';
+
 /** Messages of RiskImpactMap; the axis names are content, overridden by labels. */
 export const CHART_RISK_IMPACT_MAP_MESSAGE = {
-	en: {
-		label: 'Risk impact map',
-		probability: 'Probability',
-		impact: 'Impact'
+	id: 'chart/component/organism/risk-impact-map',
+	role: {
+		label: 'aria-label',
+		probability: 'value',
+		impact: 'value'
 	},
-	ru: {
-		label: 'Карта рисков',
-		probability: 'Вероятность',
-		impact: 'Влияние'
+	text: {
+		en: {
+			label: 'Risk impact map',
+			probability: 'Probability',
+			impact: 'Impact'
+		},
+		ru: {
+			label: 'Карта рисков',
+			probability: 'Вероятность',
+			impact: 'Влияние'
+		}
 	}
-} as const;
+} as const satisfies MessageCatalog;

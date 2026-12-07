@@ -7,7 +7,7 @@
 
 	let props: RecipeNotificationBadge = $props();
 	const state = createNotificationBadgeState(() => props);
-	const t = useMessage('notification-badge', NOTIFICATION_NOTIFICATION_BADGE_MESSAGE);
+	const t = useMessage(NOTIFICATION_NOTIFICATION_BADGE_MESSAGE);
 </script>
 
 {#if state.shouldShow}

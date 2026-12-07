@@ -6,7 +6,7 @@ import type { RecipeToastStack } from '$stylist/notification/interface/recipe/to
 
 export function createToastStackState(getProps: () => RecipeToastStack) {
 	const props = $derived(getProps());
-	const t = useMessage('toast-stack', NOTIFICATION_TOAST_STACK_MESSAGE);
+	const t = useMessage(NOTIFICATION_TOAST_STACK_MESSAGE);
 	const position = $derived(props.position ?? 'bottom-right');
 	const maxToasts = $derived(props.maxToasts ?? 5);
 	const toasts = $derived(props.toasts ?? []);

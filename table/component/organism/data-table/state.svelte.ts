@@ -27,7 +27,7 @@ export function createDataTableState(getProps: () => RecipeDataTable<Row>) {
 	const className = $derived(props.class ?? '');
 	const rowNumbers = $derived(props.rowNumbers ?? false);
 	const stickyHeader = $derived(props.stickyHeader ?? false);
-	const t = useMessage('data-table', TABLE_DATA_TABLE_MESSAGE);
+	const t = useMessage(TABLE_DATA_TABLE_MESSAGE);
 	const emptyText = $derived(props.emptyText ?? t('empty'));
 	const visibleSchema = $derived(schema.filter((col) => !col.hidden));
 	const sortedData = $derived(ObjectManagerTableControls.sortData(data, sortKey, sortDirection));

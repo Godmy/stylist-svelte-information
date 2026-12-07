@@ -7,7 +7,7 @@
 
 	let props: RecipeExpertSpreadMatrix = $props();
 	const state = createExpertSpreadMatrixState(() => props);
-	const t = useMessage('expert-spread-matrix', CHART_EXPERT_SPREAD_MATRIX_MESSAGE);
+	const t = useMessage(CHART_EXPERT_SPREAD_MATRIX_MESSAGE);
 </script>
 
 <section class={state.className} aria-label={props.ariaLabel ?? props.text ?? t('label')}>

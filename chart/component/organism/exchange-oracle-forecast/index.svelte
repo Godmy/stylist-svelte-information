@@ -7,7 +7,7 @@
 
 	let props: RecipeExchangeOracleForecast = $props();
 	const state = createExchangeOracleForecastState(() => props);
-	const t = useMessage('exchange-oracle-forecast', CHART_EXCHANGE_ORACLE_FORECAST_MESSAGE);
+	const t = useMessage(CHART_EXCHANGE_ORACLE_FORECAST_MESSAGE);
 	// Content texts: the catalog gives defaults, `labels` overrides them.
 	const label = (key: keyof NonNullable<RecipeExchangeOracleForecast['labels']>) =>
 		props.labels?.[key] ?? t(key);

@@ -11,7 +11,7 @@
 
 	let props: RecipeLineChart = $props();
 	const state = createLineChartState(() => props);
-	const t = useMessage('line-chart', CHART_LINE_CHART_MESSAGE);
+	const t = useMessage(CHART_LINE_CHART_MESSAGE);
 	const format = useFormat();
 </script>
 

@@ -7,7 +7,7 @@
 
 	let props: RecipeOutlierConstellation = $props();
 	const state = createOutlierConstellationState(() => props);
-	const t = useMessage('outlier-constellation', CHART_OUTLIER_CONSTELLATION_MESSAGE);
+	const t = useMessage(CHART_OUTLIER_CONSTELLATION_MESSAGE);
 </script>
 
 <section class={state.className} aria-label={props.ariaLabel ?? props.text ?? t('label')}>

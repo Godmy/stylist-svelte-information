@@ -1,11 +1,20 @@
+import type { MessageCatalog } from '$stylist/localization/type/object/message-catalog';
+
 /** Messages of TreeNodeItem. */
 export const TREE_TREE_NODE_ITEM_MESSAGE = {
-	en: {
-		expand: 'Expand',
-		collapse: 'Collapse'
+	id: 'tree/component/molecule/tree-node-item',
+	role: {
+		expand: 'action',
+		collapse: 'aria-label'
 	},
-	ru: {
-		expand: 'Развернуть',
-		collapse: 'Свернуть'
+	text: {
+		en: {
+			expand: 'Expand',
+			collapse: 'Collapse'
+		},
+		ru: {
+			expand: 'Развернуть',
+			collapse: 'Свернуть'
+		}
 	}
-} as const;
+} as const satisfies MessageCatalog;

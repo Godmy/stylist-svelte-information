@@ -8,7 +8,7 @@
 
 	let props: RecipeCriticalPathTimeline = $props();
 	const state = createCriticalPathTimelineState(() => props);
-	const t = useMessage('critical-path-timeline', CHART_CRITICAL_PATH_TIMELINE_MESSAGE);
+	const t = useMessage(CHART_CRITICAL_PATH_TIMELINE_MESSAGE);
 	const format = useFormat();
 	const DAY: Intl.DateTimeFormatOptions = { month: 'short', day: 'numeric' };
 	// Content texts: the catalog gives defaults, `labels` overrides them.

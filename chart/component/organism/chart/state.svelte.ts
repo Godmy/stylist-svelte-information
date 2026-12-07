@@ -40,7 +40,7 @@ export function createChartState(getProps: () => RecipeChart) {
 		ClassNamesManager.merge('c-chart', resolveClassName(props.class))
 	);
 	const series = $derived(ManagerChart.resolveSeries(props.series));
-	const t = useMessage('chart', CHART_CHART_MESSAGE);
+	const t = useMessage(CHART_CHART_MESSAGE);
 	const legendItems = $derived(
 		ManagerChart.resolveLegendItems(series, (index) => t('series', { index }))
 	);

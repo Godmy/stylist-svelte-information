@@ -1,9 +1,17 @@
+import type { MessageCatalog } from '$stylist/localization/type/object/message-catalog';
+
 /** Default label of ExpertSpreadMatrix. */
 export const CHART_EXPERT_SPREAD_MATRIX_MESSAGE = {
-	en: {
-		label: 'Expert spread matrix'
+	id: 'chart/component/organism/expert-spread-matrix',
+	role: {
+		label: 'aria-label'
 	},
-	ru: {
-		label: 'Матрица разброса экспертов'
+	text: {
+		en: {
+			label: 'Expert spread matrix'
+		},
+		ru: {
+			label: 'Матрица разброса экспертов'
+		}
 	}
-} as const;
+} as const satisfies MessageCatalog;

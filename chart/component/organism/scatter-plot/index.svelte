@@ -31,7 +31,7 @@
 		class: className,
 		onPointClick
 	}));
-	const t = useMessage('scatter-plot', CHART_SCATTER_PLOT_MESSAGE);
+	const t = useMessage(CHART_SCATTER_PLOT_MESSAGE);
 	const format = useFormat();
 </script>
 

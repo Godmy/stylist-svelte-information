@@ -1,9 +1,17 @@
+import type { MessageCatalog } from '$stylist/localization/type/object/message-catalog';
+
 /** Messages of SortableList. */
 export const LIST_SORTABLE_LIST_MESSAGE = {
-	en: {
-		actions: 'Actions for {title}'
+	id: 'list/component/organism/sortable-list',
+	role: {
+		actions: 'aria-label'
 	},
-	ru: {
-		actions: 'Действия: {title}'
+	text: {
+		en: {
+			actions: 'Actions for {title}'
+		},
+		ru: {
+			actions: 'Действия: {title}'
+		}
 	}
-} as const;
+} as const satisfies MessageCatalog;

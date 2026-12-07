@@ -7,7 +7,7 @@ import { AudioRecorderManager } from '$stylist/audio/class/manager/audio-recorde
 
 export function createAudioRecordButtonState(getProps: () => RecipeAudioRecordButton) {
 	const props = $derived(getProps());
-	const t = useMessage('audio-record-button', AUDIO_AUDIO_RECORD_BUTTON_MESSAGE);
+	const t = useMessage(AUDIO_AUDIO_RECORD_BUTTON_MESSAGE);
 	const recorder = new AudioRecorderManager();
 	let recording = $state<SlotAudioRecording | null>(null);
 	let isRecording = $state(false);

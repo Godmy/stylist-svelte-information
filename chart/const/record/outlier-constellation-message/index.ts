@@ -1,9 +1,17 @@
+import type { MessageCatalog } from '$stylist/localization/type/object/message-catalog';
+
 /** Default label of OutlierConstellation. */
 export const CHART_OUTLIER_CONSTELLATION_MESSAGE = {
-	en: {
-		label: 'Outlier constellation'
+	id: 'chart/component/organism/outlier-constellation',
+	role: {
+		label: 'aria-label'
 	},
-	ru: {
-		label: 'Созвездие выбросов'
+	text: {
+		en: {
+			label: 'Outlier constellation'
+		},
+		ru: {
+			label: 'Созвездие выбросов'
+		}
 	}
-} as const;
+} as const satisfies MessageCatalog;

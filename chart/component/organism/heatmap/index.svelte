@@ -11,7 +11,7 @@
 
 	let props: RecipeHeatmap = $props();
 	const state = createHeatmapState(() => props);
-	const t = useMessage('heatmap', CHART_HEATMAP_MESSAGE);
+	const t = useMessage(CHART_HEATMAP_MESSAGE);
 	const format = useFormat();
 </script>
 

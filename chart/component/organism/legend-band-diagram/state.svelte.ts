@@ -6,7 +6,7 @@ import type { RecipeLegendBandDiagram } from '$stylist/chart/interface/recipe/le
 
 export default function createLegendBandDiagramState(getProps: () => RecipeLegendBandDiagram) {
 	const props = $derived(getProps());
-	const t = useMessage('legend-band-diagram', CHART_LEGEND_BAND_DIAGRAM_MESSAGE);
+	const t = useMessage(CHART_LEGEND_BAND_DIAGRAM_MESSAGE);
 	const className = $derived(ClassNamesManager.merge('legend-band-diagram', props.class));
 	const layout = $derived.by(() =>
 		ManagerChartLegendBand.createLayout(props.items, {

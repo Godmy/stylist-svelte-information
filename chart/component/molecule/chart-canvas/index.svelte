@@ -16,7 +16,7 @@
 	import { useMessage } from '$stylist/localization/function/hook/use-message';
 
 	let props: RecipeAnalyticsChartCanvas & HTMLAttributes<HTMLDivElement> = $props();
-	const t = useMessage('chart-canvas', CHART_CHART_CANVAS_MESSAGE);
+	const t = useMessage(CHART_CHART_CANVAS_MESSAGE);
 	const state = createChartCanvasState(
 		() =>
 			({

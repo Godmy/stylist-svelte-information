@@ -8,7 +8,7 @@
 
 	let props: RecipeMetricBar = $props();
 	const state = createMetricBarState(() => props);
-	const t = useMessage('metric-bar', CHART_METRIC_BAR_MESSAGE);
+	const t = useMessage(CHART_METRIC_BAR_MESSAGE);
 	const format = useFormat();
 </script>
 
