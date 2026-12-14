@@ -5,6 +5,9 @@ import type { HTMLAttributes } from 'svelte/elements';
 export interface RecipeTree extends ComputeIntersectAll<[HTMLAttributes<HTMLDivElement>]> {
 	nodes: TreeNode[];
 	selectedId?: string;
+	/** Omit for internal expansion; supply to control expansion externally. */
+	expandedIds?: readonly string[];
+	onExpandedChange?: (ids: string[]) => void;
 	onSelect?: (node: TreeNode) => void;
 	onToggle?: (node: TreeNode, expanded: boolean) => void;
 	/** Custom label renderer: (node, depth, selected). */

@@ -1,124 +1,49 @@
 import type { RecipeTreeNodeItem } from '$stylist/tree/interface/recipe/tree-node-item';
-import type { TokenIconName } from '$stylist/svg/type/alias/icon-name';
-import { toSet } from '$stylist/theme/function/script/collection/to-set';
+import type { TreeNode } from '$stylist/tree/type/object/tree-node';
+import { normalizeTreeViewerNode } from '$stylist/tree/function/script/normalize-tree-viewer-node';
+import { resolveTreeViewerNode } from '$stylist/tree/function/resolve/tree-viewer-node';
 
+/** Compatibility adapter; rendering and selection are owned by the shared tree. */
 export function createTreeNodeItemState(getProps: () => RecipeTreeNodeItem) {
 	const props = $derived(getProps());
-	const ChevronRight: TokenIconName = 'chevron-right';
-	const ChevronDown: TokenIconName = 'chevron-down';
-
-	const expandedNodes = $derived(props.expandedNodes ?? toSet<string>());
-	const node = $derived(props.node);
-	const className = $derived(props.class ?? '');
-	const faIcon = $derived(props.faIcon ?? false);
-	const secondaryIcon = $derived(props.secondaryIcon);
-
-	const expanded = $derived(node.key ? expandedNodes.has(node.key) : false);
-	const hasChildren = $derived(node.child !== undefined && node.child.length > 0);
-
-	const containerClasses = 'c-tree-node';
-	const headerClasses = $derived(
-		['c-tree-node__header', expanded ? 'c-tree-node__header--expanded' : '']
-			.filter(Boolean)
-			.join(' ')
-	);
-	const toggleIconClasses = 'c-tree-node__toggle';
-	const noToggleClasses = 'c-tree-node__no-toggle';
-	const textClasses = 'c-tree-node__text';
-	const secondaryIconClasses = 'c-tree-node__icon';
-	const secondaryIconImageClasses = 'c-tree-node__icon-img';
-	const childrenClasses = 'c-tree-node__children';
-
-	function handleSelect() {
-		if (node.key) {
-			props.onSelectCallback?.(node.key);
-			props.onNodeSelect?.(node);
-		}
-	}
-
-	function toggleExpand(e: Event) {
-		e.stopPropagation();
-		if (node.key) {
-			if (expandedNodes.has(node.key)) {
-				expandedNodes.delete(node.key);
-			} else {
-				expandedNodes.add(node.key);
-			}
-			props.onNodeToggle?.(node);
-		}
-	}
-
-	const filteredRestProps = $derived.by(() => {
-		const {
-			node: _node,
-			onSelectCallback: _onSelectCallback,
-			secondaryIcon: _secondaryIcon,
-			faIcon: _faIcon,
-			expandedNodes: _expandedNodes,
-			class: _class,
-			children: _children,
-			onNodeSelect: _onNodeSelect,
-			onNodeToggle: _onNodeToggle,
-			...rest
-		} = props;
-		return rest;
-	});
-
+	let revision = $state(0);
 	return {
-		get node() {
-			return node;
+		get rest() {
+			const {
+				node: _node,
+				expandedNodes: _expandedNodes,
+				class: _class,
+				faIcon: _faIcon,
+				secondaryIcon: _secondaryIcon,
+				onSelectCallback: _onSelectCallback,
+				onNodeSelect: _onNodeSelect,
+				onNodeToggle: _onNodeToggle,
+				...attrs
+			} = props;
+			return attrs;
 		},
-		get className() {
-			return className;
+		get nodes() {
+			return [normalizeTreeViewerNode(props.node, 0)];
 		},
-		get faIcon() {
-			return faIcon;
+		get expandedIds() {
+			void revision;
+			return props.expandedNodes ? [...props.expandedNodes] : undefined;
 		},
-		get secondaryIcon() {
-			return secondaryIcon;
+		select(node: TreeNode) {
+			const original = resolveTreeViewerNode([props.node], node.id);
+			if (!original) return;
+			if (original.key) props.onSelectCallback?.(original.key);
+			props.onNodeSelect?.(original);
 		},
-		get expandedNodes() {
-			return expandedNodes;
-		},
-		get expanded() {
-			return expanded;
-		},
-		get hasChildren() {
-			return hasChildren;
-		},
-		get containerClasses() {
-			return containerClasses;
-		},
-		get headerClasses() {
-			return headerClasses;
-		},
-		get toggleIconClasses() {
-			return toggleIconClasses;
-		},
-		get noToggleClasses() {
-			return noToggleClasses;
-		},
-		get textClasses() {
-			return textClasses;
-		},
-		get secondaryIconClasses() {
-			return secondaryIconClasses;
-		},
-		get secondaryIconImageClasses() {
-			return secondaryIconImageClasses;
-		},
-		get childrenClasses() {
-			return childrenClasses;
-		},
-		ChevronRight,
-		ChevronDown,
-		handleSelect,
-		toggleExpand,
-		get filteredRestProps() {
-			return filteredRestProps;
-		},
-		get children() {
-			return props.children;
+		toggle(node: TreeNode, expanded: boolean) {
+			const original = resolveTreeViewerNode([props.node], node.id);
+			if (!original) return;
+			if (original.key && props.expandedNodes) {
+				if (expanded) props.expandedNodes.add(original.key);
+				else props.expandedNodes.delete(original.key);
+				revision += 1;
+			}
+			props.onNodeToggle?.(original);
 		}
 	};
 }

@@ -2,6 +2,8 @@
 export {
 	Catalog,
 	FlatTree,
+	TreeComponent,
+	TreeComposite,
 	TreeNodeItem,
 	TreeViewer
 } from './component';
@@ -12,9 +14,14 @@ export {
 export {
 	buildCatalogTree,
 	createTreeExpansionState,
+	createTreeNodeState,
+	createTreeState,
 	filterCatalogTree,
+	handleTreeKeydown,
+	isTreeInteraction,
 	normalizeTreeViewerNode,
-	prettyJson
+	prettyJson,
+	resolveTreeViewerNode
 } from './function';
 export type {
 	CatalogField,
@@ -23,8 +30,13 @@ export type {
 	TreeNodeItemNode
 } from './type';
 export type {
+	BehaviorTreeNode,
+	ContractTreeController,
 	RecipeCatalog,
 	RecipeTree,
+	RecipeTreeComponent,
 	RecipeTreeNodeItem,
-	RecipeTreeViewer
+	RecipeTreeViewer,
+	SlotTreeContent,
+	SlotTreeNode
 } from './interface';
