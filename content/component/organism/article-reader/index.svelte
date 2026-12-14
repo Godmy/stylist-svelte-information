@@ -6,6 +6,18 @@
 	import { createArticleReaderState } from '$stylist/content/component/organism/article-reader/state.svelte';
 	let props: RecipeArticleReader = $props();
 	const state = createArticleReaderState(() => props);
+	// The width a photo takes, for `srcset`: a hero spans the page, a gallery photo half the column.
+	const sizes = (classes: string[]) =>
+		classes.includes('article-photo--portrait')
+			? '(max-width: 560px) 100vw, 480px'
+			: classes.includes('article-photo--hero')
+				? '(max-width: 1200px) 100vw, 1200px'
+				: classes.length
+					? '(max-width: 760px) 100vw, 760px'
+					: '(max-width: 640px) 100vw, 380px';
+	// A square or upright drawing stays a picture, not a wall: `--portrait` keeps it 480 px wide.
+	const portrait = (item: CreditedImage) =>
+		item.height >= item.width ? ['article-photo--portrait'] : [];
 </script>
 
 {#snippet photo(item: CreditedImage, eager: boolean, classes: string[] = [])}
@@ -18,6 +30,8 @@
 		>
 			<img
 				src={item.src}
+				srcset={item.srcset}
+				sizes={item.srcset ? sizes(classes) : undefined}
 				alt={item.alt}
 				width={item.width}
 				height={item.height}
@@ -48,9 +62,14 @@
 	<header class="article-header">
 		{@render props.beforeTitle?.()}
 		{#if props.eyebrow}<p class="article-header__eyebrow">{props.eyebrow}</p>{/if}
-		<h1 class="article-header__title" id="section-1">{props.article.headline}</h1>
-		<p class="article-header__lead">{@html normalizeArticleHtml(props.article.lead)}</p>
+		{#if !props.ownTitle}<h1 class="article-header__title" id="section-1">
+				{props.article.headline}
+			</h1>{/if}
+		{#if props.article.lead}<p class="article-header__lead">
+				{@html normalizeArticleHtml(props.article.lead)}
+			</p>{/if}
 	</header>
+	{@render props.afterHeader?.()}
 	{#if state.wide}
 		{@render photo(state.wide, true, ['article-photo--hero'])}
 	{/if}
@@ -95,7 +114,9 @@
 							...(block.variant === 'hero' || block.variant === 'illustration'
 								? ['article-photo--hero']
 								: []),
-							...(block.variant === 'illustration' ? ['article-photo--illustration'] : []),
+							...(block.variant === 'illustration'
+								? ['article-photo--illustration', ...portrait(block.photos[0])]
+								: []),
 							...(block.variant === 'infographic' ? ['article-photo--infographic'] : [])
 						])}
 					{:else}

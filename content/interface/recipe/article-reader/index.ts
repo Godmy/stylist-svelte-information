@@ -13,6 +13,10 @@ export interface RecipeArticleReader extends ComputeIntersectAll<
 			style?: string;
 			eyebrow?: string;
 			beforeTitle?: Snippet;
+			/** Host content at the article's width right after the title and lead, before the hero photo and the reading column. */
+			afterHeader?: Snippet;
+			/** The host renders the title (h1 with id `section-1`) itself, e.g. in afterHeader; the header keeps the rest. */
+			ownTitle?: boolean;
 			afterArticle?: Snippet;
 			/** Host content after a block of the reading column (block, its index), e.g. cards closing a section. */
 			afterBlock?: Snippet<[ArticleBlock, number]>;
