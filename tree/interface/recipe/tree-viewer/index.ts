@@ -7,8 +7,11 @@ export interface RecipeTreeViewer extends ComputeIntersectAll<[]> {
 	onToggleCallback?: (key: string | undefined) => void;
 	onExpand?: (detail: { node: TreeNodeItemNode }) => void;
 	onCollapse?: (detail: { node: TreeNodeItemNode }) => void;
+	/** @deprecated Reserved legacy option; virtualization is not implemented. */
 	itemHeight?: number;
+	/** @deprecated Reserved legacy option; virtualization is not implemented. */
 	visibleItemCount?: number;
+	/** @deprecated Reserved legacy option; virtualization is not implemented. */
 	bufferSize?: number;
 	class?: string;
 }

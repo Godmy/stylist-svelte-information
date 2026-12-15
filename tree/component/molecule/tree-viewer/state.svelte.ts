@@ -1,5 +1,6 @@
 import type { TreeNodeItemNode } from '$stylist/tree/type/object/tree-node-item-node';
 import type { RecipeTreeViewer } from '$stylist/tree/interface/recipe/tree-viewer';
+import { resolveTreeViewerNode } from '$stylist/tree/function/resolve/tree-viewer-node';
 
 export function createTreeViewerState(getProps: () => RecipeTreeViewer) {
 	const props = $derived(getProps());
@@ -14,21 +15,13 @@ export function createTreeViewerState(getProps: () => RecipeTreeViewer) {
 		props.onSelectCallback?.(node.key);
 	};
 
-	function findNodeByKey(nodes: TreeNodeItemNode[], key: string): TreeNodeItemNode | undefined {
-		for (const node of nodes) {
-			if (node.key === key) return node;
-			const child = findNodeByKey(node.child ?? [], key);
-			if (child) return child;
-		}
-	}
-
 	const handleTreeNodeSelect = (id: string) => {
-		const node = findNodeByKey(tree, id);
+		const node = resolveTreeViewerNode(tree, id);
 		if (node) handleNodeSelect(node);
 	};
 
 	const handleTreeNodeToggle = (id: string, expanded: boolean) => {
-		const node = findNodeByKey(tree, id);
+		const node = resolveTreeViewerNode(tree, id);
 		if (!node) return;
 		props.onToggleCallback?.(node.key);
 		if (expanded) {
