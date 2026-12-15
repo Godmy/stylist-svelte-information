@@ -399,6 +399,29 @@
 			position: static;
 			max-height: none;
 		}
+		/* Phone: the whole table fits the column (the month weather tables, 5 columns):
+		   a smaller type, tight cells, words hyphenate and the last column wraps. */
+		:global(.article-reader__prose table) {
+			font-size: 12px;
+			line-height: 1.35;
+			hyphens: auto;
+		}
+		:global(.article-reader__prose th),
+		:global(.article-reader__prose td) {
+			padding: 7px 4px;
+		}
+		:global(.article-reader__prose th:first-child),
+		:global(.article-reader__prose td:first-child) {
+			padding-left: 0;
+		}
+		:global(.article-reader__prose th:last-child),
+		:global(.article-reader__prose td:last-child) {
+			padding-right: 0;
+			white-space: normal;
+		}
+		:global(.article-reader__prose th) {
+			overflow-wrap: normal;
+		}
 	}
 	:global(.article-reader__links) {
 		display: flex;
