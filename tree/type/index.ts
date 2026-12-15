@@ -2,6 +2,5 @@
 export type {
 	CatalogField,
 	CatalogTreeNode,
-	TreeNode,
-	TreeNodeItemNode
+	TreeNode
 } from './object';

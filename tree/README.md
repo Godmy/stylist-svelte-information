@@ -17,11 +17,10 @@ editable content and `[data-tree-interactive]` retain their own behavior. Arrow
 keys, Home, End, Enter and Space operate on focused tree nodes. Tab reaches editing
 controls. Applications own editing data and persistence.
 
-FlatTree is the root tree and owns the shared controller. TreeViewer and
-TreeNodeItem adapt `key/desc/child` payloads to it; they do not render another tree.
-Provide keys for payloads that can be reordered: generated path identifiers are
-only stable while a keyless node retains its position. Legacy virtualization
-parameters on TreeViewer remain unsupported.
+FlatTree is the root tree and owns the shared controller for a `nodes` array.
+
+Catalog is a separate organism: it renders searchable catalog fields with its own
+markup and reuses only `createTreeExpansionState`.
 
 HTML content can inherit the existing `[data-html-skin]` skin; the tree shell uses
 theme tokens and does not replace the HTML stylesheet.

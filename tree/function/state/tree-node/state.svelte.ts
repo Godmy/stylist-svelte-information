@@ -2,12 +2,12 @@ import type { RecipeTreeComponent } from '$stylist/tree/interface/recipe/tree-co
 import createTreeState from '$stylist/tree/function/state/tree/state.svelte';
 import { isTreeInteraction } from '$stylist/tree/function/check/tree-interaction';
 import { handleTreeKeydown } from '$stylist/tree/function/script/tree-keydown';
-import { TREE_TREE_NODE_ITEM_MESSAGE } from '$stylist/tree/const/record/tree-node-item-message';
+import { TREE_TREE_COMPONENT_MESSAGE } from '$stylist/tree/const/record/tree-component-message';
 import { useMessage } from '$stylist/localization/function/hook/use-message';
 
 export function createTreeNodeState(getProps: () => RecipeTreeComponent) {
 	const props = $derived(getProps());
-	const message = useMessage(TREE_TREE_NODE_ITEM_MESSAGE);
+	const message = useMessage(TREE_TREE_COMPONENT_MESSAGE);
 	const local = createTreeState(() => ({
 		nodes: [props.node],
 		selectedId: props.selectedId,

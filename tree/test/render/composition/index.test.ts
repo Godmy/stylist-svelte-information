@@ -4,8 +4,6 @@ import { createRawSnippet } from 'svelte';
 import FlatTree from '$stylist/tree/component/molecule/flat-tree/index.svelte';
 import TreeComponent from '$stylist/tree/component/molecule/tree-component/index.svelte';
 import TreeComposite from '$stylist/tree/component/molecule/tree-composite/index.svelte';
-import TreeViewer from '$stylist/tree/component/molecule/tree-viewer/index.svelte';
-import TreeNodeItem from '$stylist/tree/component/molecule/tree-node-item/index.svelte';
 import createTreeState from '$stylist/tree/function/state/tree/state.svelte';
 
 afterEach(cleanup);
@@ -100,29 +98,5 @@ describe('shared tree composition', () => {
 		expect(view.getByRole('treeitem', { name: 'Child' }).getAttribute('aria-selected')).toBe(
 			'true'
 		);
-	});
-
-	it('resolves keyless adapter nodes to original payloads', async () => {
-		const child = { desc: 'Child' };
-		const onSelect = vi.fn();
-		const view = render(TreeViewer, { tree: [{ desc: 'Root', child: [child] }], onSelect });
-		await fireEvent.click(view.getByRole('button', { name: 'Expand' }));
-		await fireEvent.click(view.getByText('Child'));
-		expect(onSelect).toHaveBeenCalledWith({ node: child });
-	});
-
-	it('adapts a legacy plain Set and forwards descendant events', async () => {
-		const expandedNodes = new Set<string>();
-		const onNodeSelect = vi.fn();
-		const child = { key: 'child', desc: 'Child' };
-		const view = render(TreeNodeItem, {
-			node: { key: 'root', desc: 'Root', child: [child] },
-			expandedNodes,
-			onNodeSelect
-		});
-		await fireEvent.click(view.getByRole('button', { name: 'Expand' }));
-		expect(expandedNodes.has('root')).toBe(true);
-		await fireEvent.click(view.getByText('Child'));
-		expect(onNodeSelect).toHaveBeenCalledWith(child);
 	});
 });

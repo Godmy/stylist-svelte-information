@@ -2,8 +2,6 @@
 export {
 	FlatTree,
 	TreeComponent,
-	TreeComposite,
-	TreeNodeItem,
-	TreeViewer
+	TreeComposite
 } from './molecule';
 export { Catalog } from './organism';

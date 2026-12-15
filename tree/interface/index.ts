@@ -4,9 +4,7 @@ export type { ContractTreeController } from './contract';
 export type {
 	RecipeCatalog,
 	RecipeTree,
-	RecipeTreeComponent,
-	RecipeTreeNodeItem,
-	RecipeTreeViewer
+	RecipeTreeComponent
 } from './recipe';
 export type {
 	SlotTreeContent,

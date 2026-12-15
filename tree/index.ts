@@ -3,13 +3,11 @@ export {
 	Catalog,
 	FlatTree,
 	TreeComponent,
-	TreeComposite,
-	TreeNodeItem,
-	TreeViewer
+	TreeComposite
 } from './component';
 export {
 	TREE_CATALOG_MESSAGE,
-	TREE_TREE_NODE_ITEM_MESSAGE
+	TREE_TREE_COMPONENT_MESSAGE
 } from './const';
 export {
 	buildCatalogTree,
@@ -19,15 +17,12 @@ export {
 	filterCatalogTree,
 	handleTreeKeydown,
 	isTreeInteraction,
-	normalizeTreeViewerNode,
-	prettyJson,
-	resolveTreeViewerNode
+	prettyJson
 } from './function';
 export type {
 	CatalogField,
 	CatalogTreeNode,
-	TreeNode,
-	TreeNodeItemNode
+	TreeNode
 } from './type';
 export type {
 	BehaviorTreeNode,
@@ -35,8 +30,6 @@ export type {
 	RecipeCatalog,
 	RecipeTree,
 	RecipeTreeComponent,
-	RecipeTreeNodeItem,
-	RecipeTreeViewer,
 	SlotTreeContent,
 	SlotTreeNode
 } from './interface';
