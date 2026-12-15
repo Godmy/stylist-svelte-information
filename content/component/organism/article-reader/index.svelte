@@ -41,7 +41,7 @@
 			/>
 		</a>
 		{#if item.credit}
-			<!-- The attribution a free licence requires (TASL); archive photos have no caption. -->
+			<!-- Explicit attribution required by a free licence (TASL) takes precedence over archive credit. -->
 			<figcaption class="article-photo__credit">
 				Фото: <a href={item.credit.source} target="_blank" rel="noopener noreferrer"
 					>«{item.credit.title}»</a
@@ -50,6 +50,8 @@
 					>{item.credit.license}</a
 				>
 			</figcaption>
+		{:else if props.photoCredit?.(item)}
+			<figcaption class="article-photo__credit">{props.photoCredit(item)}</figcaption>
 		{/if}
 	</figure>
 {/snippet}
@@ -697,7 +699,7 @@
 		}
 	}
 
-	/* Credit of a Commons photo: small print under the frame, the frame link stays the photo. */
+	/* Photo attribution: small print under the frame, the frame link stays the photo. */
 	:global(.article-photo__credit) {
 		margin-top: 8px;
 		color: #5f6b64;
