@@ -23,5 +23,5 @@ export {
 	DataTableShell,
 	TableListPanel
 } from './organism';
-export { DatabaseStylist } from './page';
+export { DatabaseTables } from './page';
 export { DatabaseExplorer } from './template';

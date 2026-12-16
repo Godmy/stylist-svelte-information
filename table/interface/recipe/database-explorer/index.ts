@@ -8,6 +8,10 @@ export interface RecipeDatabaseExplorer extends ComputeIntersectAll<
 			/** JSON endpoint returning { tables: DatabaseTable[] }. */
 			src?: string;
 			title?: string;
+			/** Hide the heading when the host viewer already identifies the page. */
+			showTitle?: boolean;
+			/** Fit the viewer height and scroll the table and sidebar independently. */
+			fill?: boolean;
 			initialTable?: string;
 			groups?: Readonly<Record<string, string>>;
 			class?: string;

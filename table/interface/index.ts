@@ -12,7 +12,7 @@ export type {
 	RecipeDataTable,
 	RecipeDataTableShell,
 	RecipeDatabaseExplorer,
-	RecipeDatabaseStylist,
+	RecipeDatabaseTables,
 	RecipeFilterBar,
 	RecipeFilterPills,
 	RecipeFilterText,

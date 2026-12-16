@@ -10,8 +10,12 @@
 	const t = useMessage(DATABASE_EXPLORER_MESSAGE);
 </script>
 
-<section class="c-database-explorer {props.class ?? ''}" aria-busy={state.loading}>
-	<h2>{props.title ?? t('title')}</h2>
+<section
+	class="c-database-explorer {props.class ?? ''}"
+	class:c-database-explorer--fill={props.fill}
+	aria-busy={state.loading}
+>
+	{#if props.showTitle !== false}<h2>{props.title ?? t('title')}</h2>{/if}
 	{#if state.loading}
 		<p role="status">{t('loading')}</p>
 	{:else if state.error}
@@ -35,6 +39,8 @@
 							title={state.current.name}
 							showColumnManager
 							columnManagerToggle
+							fill={props.fill}
+							class="c-database-explorer__shell"
 						/>
 					{/key}
 					{#if state.current.rowCount > state.current.rows.length}
@@ -68,9 +74,41 @@
 	.c-database-explorer__table {
 		min-width: 0;
 	}
+	.c-database-explorer--fill {
+		box-sizing: border-box;
+		display: flex;
+		flex-direction: column;
+		height: 100dvh;
+		min-height: 0;
+		padding: 1rem;
+		overflow: hidden;
+	}
+	.c-database-explorer--fill .c-database-explorer__body {
+		flex: 1;
+		min-height: 0;
+	}
+	.c-database-explorer--fill aside {
+		min-height: 0;
+	}
+	.c-database-explorer--fill .c-database-explorer__table {
+		display: flex;
+		flex-direction: column;
+		min-height: 0;
+	}
+	.c-database-explorer--fill :global(.c-database-explorer__shell) {
+		flex: 1;
+		min-height: 0;
+	}
+	.c-database-explorer--fill .c-database-explorer__table > p {
+		flex-shrink: 0;
+		margin: 0.5rem 0 0;
+	}
 	@media (max-width: 700px) {
 		.c-database-explorer__body {
 			grid-template-columns: minmax(0, 1fr);
+		}
+		.c-database-explorer--fill .c-database-explorer__body {
+			grid-template-rows: minmax(8rem, 30%) minmax(0, 1fr);
 		}
 	}
 </style>

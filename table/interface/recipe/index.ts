@@ -11,7 +11,7 @@ export type { RecipeComparisonTable } from './comparison-table';
 export type { RecipeDataTable } from './data-table';
 export type { RecipeDataTableShell } from './data-table-shell';
 export type { RecipeDatabaseExplorer } from './database-explorer';
-export type { RecipeDatabaseStylist } from './database-stylist';
+export type { RecipeDatabaseTables } from './database-tables';
 export type { RecipeFilterBar } from './filter-bar';
 export type { RecipeFilterPills } from './filter-pills';
 export type { RecipeFilterText } from './filter-text';
