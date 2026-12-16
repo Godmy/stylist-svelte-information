@@ -1,6 +1,6 @@
 /** AREA: STYLIST CODER MODEL -> AUTO-GENERATED */
 export {
-	FlatTree,
+	Concept,
 	TreeComponent,
 	TreeComposite
 } from './molecule';

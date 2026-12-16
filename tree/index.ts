@@ -1,7 +1,7 @@
 /** AREA: STYLIST CODER MODEL -> AUTO-GENERATED */
 export {
 	Catalog,
-	FlatTree,
+	Concept,
 	TreeComponent,
 	TreeComposite
 } from './component';
@@ -22,12 +22,17 @@ export {
 export type {
 	CatalogField,
 	CatalogTreeNode,
+	ConceptDefinition,
+	ConceptProperty,
+	ConceptRecord,
+	ConceptText,
 	TreeNode
 } from './type';
 export type {
 	BehaviorTreeNode,
 	ContractTreeController,
 	RecipeCatalog,
+	RecipeConcept,
 	RecipeTree,
 	RecipeTreeComponent,
 	SlotTreeContent,

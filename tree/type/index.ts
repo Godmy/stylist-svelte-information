@@ -2,5 +2,9 @@
 export type {
 	CatalogField,
 	CatalogTreeNode,
+	ConceptDefinition,
+	ConceptProperty,
+	ConceptRecord,
 	TreeNode
 } from './object';
+export type { ConceptText } from './record';
