@@ -15,6 +15,8 @@ export {
 	ComparisonTable,
 	DataTable,
 	DataTableShell,
+	DatabaseExplorer,
+	DatabaseStylist,
 	FilterBar,
 	FilterPills,
 	FilterText,
@@ -24,6 +26,8 @@ export {
 	TableListPanel
 } from './component';
 export {
+	DATABASE_EXAMPLE,
+	DATABASE_EXPLORER_MESSAGE,
 	PresetCellHeader,
 	TABLE_ALIGNMENT_CLASSES,
 	TABLE_COLUMN_MANAGER_MESSAGE,
@@ -47,6 +51,7 @@ export type {
 	ComparisonCardItem,
 	ComparisonTableFeature,
 	ComparisonTableProduct,
+	DatabaseTable,
 	FilterSchema,
 	FilterType,
 	TableSchema,
@@ -64,6 +69,8 @@ export type {
 	RecipeComparisonTable,
 	RecipeDataTable,
 	RecipeDataTableShell,
+	RecipeDatabaseExplorer,
+	RecipeDatabaseStylist,
 	RecipeFilterBar,
 	RecipeFilterPills,
 	RecipeFilterText,

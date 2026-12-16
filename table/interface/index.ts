@@ -11,6 +11,8 @@ export type {
 	RecipeComparisonTable,
 	RecipeDataTable,
 	RecipeDataTableShell,
+	RecipeDatabaseExplorer,
+	RecipeDatabaseStylist,
 	RecipeFilterBar,
 	RecipeFilterPills,
 	RecipeFilterText,

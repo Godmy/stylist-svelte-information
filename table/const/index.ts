@@ -1,7 +1,9 @@
 /** AREA: STYLIST CODER MODEL -> AUTO-GENERATED */
 export { TOKEN_SORT_DIRECTION } from './array';
+export { DATABASE_EXAMPLE } from './object';
 export { PresetCellHeader } from './preset';
 export {
+	DATABASE_EXPLORER_MESSAGE,
 	TABLE_ALIGNMENT_CLASSES,
 	TABLE_COLUMN_MANAGER_MESSAGE,
 	TABLE_COMPARISON_TABLE_MESSAGE,

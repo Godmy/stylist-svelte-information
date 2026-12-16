@@ -6,6 +6,7 @@ export type {
 	ComparisonCardItem,
 	ComparisonTableFeature,
 	ComparisonTableProduct,
+	DatabaseTable,
 	FilterSchema,
 	FilterType,
 	TableSchema
