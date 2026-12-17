@@ -8,7 +8,7 @@ type Row = Record<string, unknown>;
 
 export function createDataTableShellState(props: RecipeDataTableShell<Row>) {
 	let searchTerm = $state('');
-	let pageSize = $state(props.defaultPageSize ?? 10);
+	let pageSize = $state(props.defaultPageSize ?? 50);
 	let currentPage = $state(1);
 	let sortKey = $state<string | null>(null);
 	let sortDirection = $state<'asc' | 'desc'>('asc');

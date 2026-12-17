@@ -17,8 +17,8 @@
 		searchPlaceholder,
 		showSearch = true,
 		showColumnManager = false,
-		pageSizeOptions = [10, 25, 50],
-		defaultPageSize = 10,
+		pageSizeOptions = [10, 25, 50, 100],
+		defaultPageSize = 50,
 		loading = false,
 		onExport,
 		onRowClick,
@@ -90,7 +90,7 @@
 </script>
 
 <div class="c-data-table-shell {className}" class:c-data-table-shell--fill={fill} {...restProps}>
-	{#if title || onExport || toggleable}
+	{#if title || onExport || toggleable || showSearch}
 		<div class="c-data-table-shell__header">
 			{#if title}<h3 class="c-data-table-shell__title">{title}</h3>{/if}
 			<div class="c-data-table-shell__controls">
@@ -111,16 +111,21 @@
 						>{t('export')}</button
 					>
 				{/if}
-				<select
-					class="c-data-table-shell__select"
-					aria-label={t('pageSize')}
-					value={state.pageSize}
-					onchange={(e) => state.setPageSize(Number((e.target as HTMLSelectElement).value))}
-				>
-					{#each pageSizeOptions as size, sizeIndex (sizeIndex)}
-						<option value={size}>{t('perPage', { size })}</option>
-					{/each}
-				</select>
+				{#if showSearch}
+					<FilterBar
+						class="c-data-table-shell__filters"
+						searchValue={state.searchTerm}
+						{searchPlaceholder}
+						pillGroups={Object.entries(state.pillOptions).map(([key, options]) => ({
+							columnKey: key,
+							label: schema.find((c) => String(c.key) === key)?.header ?? key,
+							options,
+							active: state.pillFilters[key] ?? []
+						}))}
+						onSearch={state.setSearch}
+						onTogglePill={state.togglePill}
+					/>
+				{/if}
 			</div>
 		</div>
 	{/if}
@@ -140,21 +145,6 @@
 		{/if}
 
 		<div class="c-data-table-shell__main">
-			{#if showSearch}
-				<FilterBar
-					searchValue={state.searchTerm}
-					{searchPlaceholder}
-					pillGroups={Object.entries(state.pillOptions).map(([key, options]) => ({
-						columnKey: key,
-						label: schema.find((c) => String(c.key) === key)?.header ?? key,
-						options,
-						active: state.pillFilters[key] ?? []
-					}))}
-					onSearch={state.setSearch}
-					onTogglePill={state.togglePill}
-				/>
-			{/if}
-
 			{#if loading}
 				<div class="c-data-table-shell__loading">{t('loading')}</div>
 			{:else}
@@ -166,25 +156,33 @@
 					class={fill ? 'c-data-table-shell__table' : ''}
 				/>
 
-				{#if state.totalPages > 1}
-					<div class="c-data-table-shell__pagination">
-						<button
-							type="button"
-							class="c-data-table-shell__btn"
-							onclick={state.goPrev}
-							disabled={state.currentPage <= 1}>{t('previous')}</button
-						>
-						<span class="c-data-table-shell__page-info">
-							{state.currentPage} / {state.totalPages}
-						</span>
-						<button
-							type="button"
-							class="c-data-table-shell__btn"
-							onclick={state.goNext}
-							disabled={state.currentPage >= state.totalPages}>{t('next')}</button
-						>
-					</div>
-				{/if}
+				<div class="c-data-table-shell__pagination">
+					<select
+						class="c-data-table-shell__select"
+						aria-label={t('pageSize')}
+						value={state.pageSize}
+						onchange={(e) => state.setPageSize(Number((e.target as HTMLSelectElement).value))}
+					>
+						{#each pageSizeOptions as size, sizeIndex (sizeIndex)}
+							<option value={size}>{t('perPage', { size })}</option>
+						{/each}
+					</select>
+					<button
+						type="button"
+						class="c-data-table-shell__btn"
+						onclick={state.goPrev}
+						disabled={state.currentPage <= 1}>{t('previous')}</button
+					>
+					<span class="c-data-table-shell__page-info">
+						{state.currentPage} / {state.totalPages}
+					</span>
+					<button
+						type="button"
+						class="c-data-table-shell__btn"
+						onclick={state.goNext}
+						disabled={state.currentPage >= state.totalPages}>{t('next')}</button
+					>
+				</div>
 			{/if}
 		</div>
 	</div>
@@ -202,7 +200,9 @@
 	.c-data-table-shell__header {
 		display: flex;
 		align-items: center;
-		justify-content: space-between;
+		gap: 0.75rem;
+		flex-wrap: wrap;
+		flex-shrink: 0;
 		padding: 0.65rem 0.9rem;
 		border-bottom: 1px solid var(--color-border-primary);
 	}
@@ -217,6 +217,13 @@
 		display: flex;
 		gap: 0.5rem;
 		align-items: center;
+		flex-wrap: wrap;
+		min-width: 0;
+	}
+	.c-data-table-shell__header :global(.c-data-table-shell__filters) {
+		padding: 0;
+		border: 0;
+		min-width: 0;
 	}
 
 	.c-data-table-shell__btn {
@@ -296,7 +303,7 @@
 		flex: 1;
 		min-width: 0;
 		display: grid;
-		grid-template-rows: auto 1fr auto;
+		grid-template-rows: minmax(0, 1fr) auto;
 	}
 
 	.c-data-table-shell__loading {
@@ -308,11 +315,16 @@
 
 	.c-data-table-shell__pagination {
 		display: flex;
+		flex-shrink: 0;
+		flex-wrap: wrap;
 		align-items: center;
 		justify-content: center;
-		gap: 0.75rem;
+		gap: 0.375rem;
 		padding: 0.5rem;
 		border-top: 1px solid var(--color-border-primary);
+	}
+	.c-data-table-shell--fill .c-data-table-shell__pagination {
+		margin-top: auto;
 	}
 
 	.c-data-table-shell__page-info {
