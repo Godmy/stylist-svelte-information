@@ -3,6 +3,7 @@ import type { BehaviorArticleReader } from '$stylist/content/interface/behavior/
 import type { Snippet } from 'svelte';
 import type { ArticleDocument } from '$stylist/content/type/struct/article-document';
 import type { ArticleBlock } from '$stylist/content/type/alias/article-block';
+import type { CreditedImage } from '$stylist/image/type/object/credited-image';
 
 export interface RecipeArticleReader extends ComputeIntersectAll<
 	[
@@ -24,6 +25,8 @@ export interface RecipeArticleReader extends ComputeIntersectAll<
 			afterReading?: Snippet;
 			contentsLabel?: string;
 			linksLabel?: string;
+			/** Optional archive credit; explicit image licence attribution always takes precedence. */
+			photoCredit?: (image: CreditedImage) => string | undefined;
 		},
 		BehaviorArticleReader
 	]
