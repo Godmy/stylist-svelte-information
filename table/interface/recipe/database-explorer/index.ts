@@ -13,6 +13,8 @@ export interface RecipeDatabaseExplorer extends ComputeIntersectAll<
 			/** Fit the viewer height and scroll the table and sidebar independently. */
 			fill?: boolean;
 			initialTable?: string;
+			/** Rows per page when a table opens; defaults to 50. */
+			pageSize?: number;
 			groups?: Readonly<Record<string, string>>;
 			class?: string;
 		}

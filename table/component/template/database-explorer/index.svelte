@@ -37,6 +37,7 @@
 							data={state.current.rows}
 							schema={state.current.schema}
 							title={state.current.name}
+							defaultPageSize={props.pageSize ?? 50}
 							showColumnManager
 							columnManagerToggle
 							fill={props.fill}

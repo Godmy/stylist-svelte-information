@@ -7,6 +7,16 @@ export interface RecipeCatalog extends ComputeIntersectAll<
 > {
 	/** Flat rows; the tree is built from `idKey` and `parentKey`. */
 	rows: Record<string, unknown>[];
+	/**
+	 * URL answering `{ rows }`. Its rows replace `rows` once loaded; while loading or when the
+	 * request fails, `rows` is shown.
+	 */
+	src?: string;
+	/**
+	 * URL taking `PATCH { id, changes }` and answering the saved row (or `{ error }`). Used as the
+	 * save handler when `onSave` is not given.
+	 */
+	saveSrc?: string;
 	/** Columns of a row; omitted, every column of the first row becomes a text field. */
 	fields?: CatalogField[];
 	idKey?: string;

@@ -16,6 +16,8 @@
 	const restProps = $derived.by(() => {
 		const {
 			rows: _rows,
+			src: _src,
+			saveSrc: _saveSrc,
 			fields: _fields,
 			idKey: _idKey,
 			parentKey: _parentKey,
@@ -123,6 +125,13 @@
 		<div class="c-catalog__heading">
 			<h2 class="c-catalog__title">{props.title ?? t('title')}</h2>
 			<span class="c-catalog__total">{t('records', { count: state.total })}</span>
+			{#if state.loading}
+				<span class="c-catalog__total" role="status">{t('loading')}</span>
+			{:else if state.loadError}
+				<span class="c-catalog__total" role="status" title={state.loadError}
+					>{t('unavailable', { name: props.src ?? '' })}</span
+				>
+			{/if}
 		</div>
 		<label class="c-catalog__search">
 			<span class="c-catalog__sr">{t('search')}</span>

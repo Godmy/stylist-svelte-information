@@ -118,4 +118,39 @@ describe('Catalog', () => {
 		expect(view.queryByRole('button', { name: /Show|Hide/ })).toBeNull();
 		expect(view.getAllByRole('img', { name: 'Hidden' })).toHaveLength(1);
 	});
+
+	it('loads rows from src, saves through saveSrc and keeps the given rows on failure', async () => {
+		const live = [
+			{ id: 'lib', parent_id: null, caption: 'stylist-svelte', catalog_id: null, is_visible: 1 },
+			{ id: 'mod', parent_id: 'lib', caption: 'information', catalog_id: null, is_visible: 1 }
+		];
+		const fetch = vi
+			.fn()
+			.mockResolvedValueOnce(new Response(JSON.stringify({ rows: live })))
+			.mockResolvedValueOnce(
+				new Response(JSON.stringify({ ...live[1], caption: 'Information' }), { status: 200 })
+			);
+		vi.stubGlobal('fetch', fetch);
+		const view = render(Catalog, {
+			props: { rows, fields, src: '/rows', saveSrc: '/rows', selectedId: 'mod' }
+		});
+		await waitFor(() => expect(labels(view.container)).toEqual(['stylist-svelte']));
+		const caption = editor(view.container).getByLabelText(/Caption/) as HTMLInputElement;
+		await fireEvent.input(caption, { target: { value: 'Information' } });
+		await fireEvent.click(editor(view.container).getByRole('button', { name: 'Save' }));
+		await waitFor(() => expect(fetch).toHaveBeenCalledTimes(2));
+		const [url, init] = fetch.mock.calls[1];
+		expect(url).toBe('/rows');
+		expect(init.method).toBe('PATCH');
+		expect(JSON.parse(init.body)).toEqual({ id: 'mod', changes: { caption: 'Information' } });
+		await fireEvent.click(view.getByText('Expand all'));
+		await waitFor(() => expect(labels(view.container)).toContain('Information'));
+
+		cleanup();
+		fetch.mockResolvedValueOnce(new Response('Not found', { status: 404 }));
+		const failed = render(Catalog, { props: { rows, fields, src: '/rows' } });
+		expect(await failed.findByRole('status')).toBeTruthy();
+		expect(labels(failed.container)).toEqual(['VPS', 'Проект']);
+		vi.unstubAllGlobals();
+	});
 });

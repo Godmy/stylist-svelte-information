@@ -30,10 +30,53 @@ export function createCatalogState(getProps: () => RecipeCatalog) {
 	const idKey = $derived(props.idKey ?? 'id');
 	const parentKey = $derived(props.parentKey ?? 'parent_id');
 	const labelKey = $derived(props.labelKey ?? 'caption');
+	let loaded = $state<Record<string, unknown>[] | undefined>();
+	let loading = $state(false);
+	let loadError = $state('');
+	$effect(() => {
+		const src = props.src;
+		loaded = undefined;
+		loadError = '';
+		if (!src) return;
+		const controller = new AbortController();
+		loading = true;
+		fetch(src, { signal: controller.signal, headers: { accept: 'application/json' } })
+			.then(async (response) => {
+				if (!response.ok) throw new Error(`${response.status} ${response.statusText}`.trim());
+				const body = (await response.json()) as { rows?: unknown };
+				if (!Array.isArray(body.rows)) throw new Error('No rows in the answer');
+				loaded = body.rows as Record<string, unknown>[];
+			})
+			.catch((reason: unknown) => {
+				if (!controller.signal.aborted)
+					loadError = reason instanceof Error ? reason.message : String(reason);
+			})
+			.finally(() => {
+				if (!controller.signal.aborted) loading = false;
+			});
+		return () => controller.abort();
+	});
+	const rows = $derived(loaded ?? props.rows);
+
+	/** PATCH `{ id, changes }` to `saveSrc`; the saved row replaces the loaded one. */
+	async function saveRemote(id: string, changes: Record<string, unknown>) {
+		const response = await fetch(props.saveSrc!, {
+			method: 'PATCH',
+			headers: { 'content-type': 'application/json', accept: 'application/json' },
+			body: JSON.stringify({ id, changes })
+		});
+		const body = (await response.json().catch(() => null)) as Record<string, unknown> | null;
+		if (!response.ok)
+			return typeof body?.error === 'string'
+				? body.error
+				: `${response.status} ${response.statusText}`.trim();
+		if (body && loaded) loaded = loaded.map((row) => (String(row[idKey]) === id ? body : row));
+	}
+	const onSave = $derived(props.onSave ?? (props.saveSrc ? saveRemote : undefined));
 
 	const fields: CatalogField[] = $derived(
 		props.fields ??
-			Object.keys(props.rows[0] ?? {}).map((key) => ({
+			Object.keys(rows[0] ?? {}).map((key) => ({
 				key,
 				header: key,
 				editable: key !== idKey
@@ -86,7 +129,7 @@ export function createCatalogState(getProps: () => RecipeCatalog) {
 		persist();
 	}
 
-	const tree = $derived(buildCatalogTree(props.rows, { idKey, parentKey, labelKey }));
+	const tree = $derived(buildCatalogTree(rows, { idKey, parentKey, labelKey }));
 	const nodes = $derived.by(() => {
 		const flatten = (list: CatalogTreeNode[]): CatalogTreeNode[] =>
 			list.flatMap((node) => [node, ...flatten(node.children)]);
@@ -165,7 +208,7 @@ export function createCatalogState(getProps: () => RecipeCatalog) {
 		return toSet(selected ? subtree(selected) : []);
 	});
 	const editable = (field: CatalogField) =>
-		!(props.readonly || !props.onSave) && field.editable !== false;
+		!(props.readonly || !onSave) && field.editable !== false;
 	const options = (field: CatalogField) =>
 		outline.filter(({ node }) => field.key !== parentKey || !blockedParents.has(node.id));
 
@@ -190,10 +233,10 @@ export function createCatalogState(getProps: () => RecipeCatalog) {
 	/** Flips the visibility column of one row through `onSave`, without the editor form. */
 	async function toggleActive(node: CatalogTreeNode) {
 		const key = props.activeKey;
-		if (key === undefined || !props.onSave || props.readonly || toggling) return;
+		if (key === undefined || !onSave || props.readonly || toggling) return;
 		toggling = node.id;
 		try {
-			const result = await props.onSave(node.id, { [key]: inactive(node) ? 1 : 0 });
+			const result = await onSave(node.id, { [key]: inactive(node) ? 1 : 0 });
 			if (typeof result === 'string') status = { tone: 'error', text: result };
 		} catch (cause) {
 			status = { tone: 'error', text: cause instanceof Error ? cause.message : String(cause) };
@@ -203,7 +246,7 @@ export function createCatalogState(getProps: () => RecipeCatalog) {
 	}
 
 	async function save(messages: { required: (name: string) => string; saved: string }) {
-		if (!selected || !props.onSave || saving || !changedKeys.length) return;
+		if (!selected || !onSave || saving || !changedKeys.length) return;
 		const missing = fields.find(
 			(field) =>
 				field.required &&
@@ -221,7 +264,7 @@ export function createCatalogState(getProps: () => RecipeCatalog) {
 		);
 		saving = true;
 		try {
-			const result = await props.onSave(selected.id, changes);
+			const result = await onSave(selected.id, changes);
 			status =
 				typeof result === 'string'
 					? { tone: 'error', text: result }
@@ -279,8 +322,17 @@ export function createCatalogState(getProps: () => RecipeCatalog) {
 		get status() {
 			return status;
 		},
+		/** True while src is being fetched. */
+		get loading() {
+			return loading;
+		},
+		/** Why src could not be loaded; 
+ows is shown instead. */
+		get loadError() {
+			return loadError;
+		},
 		get readonly() {
-			return props.readonly || !props.onSave;
+			return props.readonly || !onSave;
 		},
 		get labelsOpen() {
 			return labelsOpen;
