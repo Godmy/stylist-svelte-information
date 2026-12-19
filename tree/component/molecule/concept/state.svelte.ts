@@ -3,6 +3,7 @@ import type { TreeNode } from '$stylist/tree/type/object/tree-node';
 import type { ConceptRecord } from '$stylist/tree/type/object/concept-record';
 import type { ConceptText } from '$stylist/tree/type/record/concept-text';
 import createTreeState from '$stylist/tree/function/state/tree/state.svelte';
+import { treeText } from '$stylist/tree/function/script/tree-text';
 
 /** Builds the concept tree from `parentId` and resolves the language columns for display. */
 export function createConceptState(getProps: () => RecipeConcept) {
@@ -195,6 +196,10 @@ export function createConceptState(getProps: () => RecipeConcept) {
 	return {
 		get nodes() {
 			return nodes;
+		},
+		/** The tree as plain text of concept ids, every level (plainText mode). */
+		get idsText() {
+			return treeText(nodes);
 		},
 		get controller() {
 			return controller;

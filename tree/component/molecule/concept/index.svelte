@@ -13,6 +13,7 @@
 		showDefinitions = true,
 		showProperties = true,
 		showIds = false,
+		plainText = false,
 		checkable,
 		checked,
 		oncheck,
@@ -118,6 +119,16 @@
 	</div>
 {/snippet}
 
+{#if plainText}
+	<pre {...rest} class="c-concept c-concept__text {className}" aria-label={rest['aria-label'] ?? 'Concept ids'}>{state.idsText}</pre>
+	{#if src && (state.loading || state.error)}
+		<p class="c-concept__status" role="status">
+			{state.loading
+				? 'Loading concepts…'
+				: `Concepts from ${src} are unavailable (${state.error}); showing the given rows.`}
+		</p>
+	{/if}
+{:else}
 {#if projects?.length}
 	<label class="c-concept__project">
 		<span>Project</span>
@@ -158,6 +169,7 @@
 		<p class="c-concept__empty">No concepts yet.</p>
 	{/if}
 </div>
+{/if}
 
 <style>
 	.c-concept__project {
@@ -331,6 +343,16 @@
 		background: var(--color-background-secondary, #f0f1f5);
 		color: var(--color-text-secondary, #6b7280);
 		font-variant-numeric: tabular-nums;
+	}
+
+	.c-concept__text {
+		margin: 0;
+		overflow-x: auto;
+		font-family: var(--font-family-mono, ui-monospace, SFMono-Regular, Consolas, monospace);
+		font-size: 0.875rem;
+		line-height: 1.45;
+		white-space: pre;
+		tab-size: 2;
 	}
 
 	.c-concept__id {

@@ -119,4 +119,12 @@ describe('Concept', () => {
 		expect(view.queryByRole('checkbox', { name: 'Жидкость' })).toBeNull();
 		vi.unstubAllGlobals();
 	});
+
+	it('shows the tree as plain text of ids in plainText mode', () => {
+		const view = render(Concept, { concepts, locale: 'ru', plainText: true });
+		const text = view.getByLabelText('Concept ids');
+		expect(text.tagName).toBe('PRE');
+		expect(text.textContent).toBe(['liquid', '├─ water', '└─ oil'].join('\n'));
+		expect(view.queryByRole('tree')).toBeNull();
+	});
 });

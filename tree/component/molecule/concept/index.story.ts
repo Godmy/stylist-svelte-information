@@ -89,6 +89,7 @@ export default {
 		showDefinitions: { type: 'boolean' },
 		showProperties: { type: 'boolean' },
 		showIds: { type: 'boolean' },
+		plainText: { type: 'boolean', description: 'The tree as plain text of concept ids' },
 		selectedId: { type: 'text', description: 'Concept id to highlight, e.g. water' },
 		checkable: {
 			type: 'text',
@@ -104,6 +105,8 @@ export default {
 		English: { locale: 'en' },
 		'Names only': { showDefinitions: false, showProperties: false },
 		'With ids': { showIds: true },
+		'Ids as text': { plainText: true },
+		'Demo ids as text': { src: '', plainText: true },
 		// Portfolio metrics chosen here become the columns of management/portfolio (site table
 		// portfolio_column, one choice per program of the concept `software`).
 		'Portfolio columns': {

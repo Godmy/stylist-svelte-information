@@ -24,6 +24,11 @@ export interface RecipeConcept extends ComputeIntersectAll<[Omit<RecipeTree, 'no
 	/** Show the concept id next to its name. */
 	showIds?: boolean;
 	/**
+	 * Show the whole tree as plain text instead: one concept id per line at every depth, with
+	 * tree guides, ready to copy.
+	 */
+	plainText?: boolean;
+	/**
 	 * Id of the concept whose children can be checked, e.g. `task-stage` to choose the task
 	 * stages shown as Portfolio columns. Without it no checkboxes are shown.
 	 */
