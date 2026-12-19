@@ -17,7 +17,8 @@ export {
 	filterCatalogTree,
 	handleTreeKeydown,
 	isTreeInteraction,
-	prettyJson
+	prettyJson,
+	treeText
 } from './function';
 export type {
 	CatalogField,

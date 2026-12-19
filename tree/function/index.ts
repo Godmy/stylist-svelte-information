@@ -4,7 +4,8 @@ export {
 	buildCatalogTree,
 	filterCatalogTree,
 	handleTreeKeydown,
-	prettyJson
+	prettyJson,
+	treeText
 } from './script';
 export {
 	createTreeExpansionState,
