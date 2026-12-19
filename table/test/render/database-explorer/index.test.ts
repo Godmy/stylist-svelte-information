@@ -48,3 +48,41 @@ it('reads a snapshot and reports the server row limit', async () => {
 	await waitFor(() => expect(view.getByText('Live row')).toBeTruthy());
 	expect(view.getByRole('status').textContent).toContain('900');
 });
+
+it('switches the database through the panel icon and requests its tables', async () => {
+	const snapshot = (databaseId: string, name: string) =>
+		new Response(
+			JSON.stringify({
+				databases: [
+					{ id: 'translation', title: 'Translation' },
+					{ id: 'hackathon', title: 'Hackathon' }
+				],
+				databaseId,
+				tables: [
+					{
+						name,
+						rowCount: 1,
+						hasSoftDelete: false,
+						schema: [{ key: 'name', header: 'name', cell: 'text' }],
+						rows: [{ name: `${name} row` }]
+					}
+				]
+			})
+		);
+	const fetch = vi
+		.fn()
+		.mockImplementation((url: string) =>
+			Promise.resolve(
+				url.includes('database=hackathon')
+					? snapshot('hackathon', 'team')
+					: snapshot('translation', 'locale')
+			)
+		);
+	vi.stubGlobal('fetch', fetch);
+	const view = render(DatabaseExplorer, { props: { src: '/api/database' } });
+	await waitFor(() => expect(view.getByText('locale row')).toBeTruthy());
+	await fireEvent.click(view.getByRole('button', { name: 'Choose a database' }));
+	await fireEvent.click(view.getByRole('button', { name: /Hackathon/ }));
+	await waitFor(() => expect(view.getByText('team row')).toBeTruthy());
+	expect(fetch).toHaveBeenLastCalledWith('/api/database?database=hackathon', expect.anything());
+});

@@ -28,6 +28,9 @@
 					selectedName={state.current?.name ?? null}
 					onSelect={state.select}
 					groups={props.groups}
+					databases={state.databases}
+					databaseId={state.databaseId}
+					onDatabaseSelect={state.selectDatabase}
 				/>
 			</aside>
 			<div class="c-database-explorer__table">

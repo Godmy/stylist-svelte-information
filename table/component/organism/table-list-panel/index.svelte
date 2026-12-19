@@ -5,11 +5,14 @@
 	const state = createTableListPanelState(() => props);
 </script>
 
+<svelte:window onclick={state.closeOutside} onkeydown={state.closeWithKeyboard} />
+
 <div class="c-table-list-panel {props.class ?? ''}">
-	<div class="c-table-list-panel__header">
+	<div class="c-table-list-panel__header" bind:this={state.root}>
 		{#if props.showMetadata !== false}<div class="c-table-list-panel__meta">
-				<div class="c-table-list-panel__icon">
+				{#snippet icon()}
 					<svg
+						aria-hidden="true"
 						xmlns="http://www.w3.org/2000/svg"
 						width="20"
 						height="20"
@@ -23,13 +26,59 @@
 							d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"
 						/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" /></svg
 					>
-				</div>
+				{/snippet}
+				{#if state.choosable}
+					<button
+						type="button"
+						class="c-table-list-panel__icon c-table-list-panel__icon--button"
+						aria-label={state.t('database')}
+						aria-haspopup="true"
+						aria-expanded={state.menuOpen}
+						onclick={state.toggleMenu}
+					>
+						{@render icon()}
+						<svg
+							class="c-table-list-panel__caret"
+							xmlns="http://www.w3.org/2000/svg"
+							width="10"
+							height="10"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="3"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg
+						>
+					</button>
+				{:else}
+					<div class="c-table-list-panel__icon">{@render icon()}</div>
+				{/if}
 				<div>
 					<h2 class="c-table-list-panel__title">{state.t('title')}</h2>
 					<p class="c-table-list-panel__count">
-						{state.t('tables', { count: props.items.length })}
+						{state.database ? `${state.database.title} · ` : ''}{state.t('tables', {
+							count: props.items.length
+						})}
 					</p>
 				</div>
+				{#if state.choosable && state.menuOpen}
+					<ul class="c-table-list-panel__menu" aria-label={state.t('database')}>
+						{#each props.databases ?? [] as item (item.id)}
+							<li>
+								<button
+									type="button"
+									class="c-table-list-panel__menu-item"
+									aria-current={item.id === props.databaseId ? 'true' : undefined}
+									onclick={() => state.chooseDatabase(item.id)}
+								>
+									<span>{item.title}</span>
+									<code>{item.id}</code>
+								</button>
+							</li>
+						{/each}
+					</ul>
+				{/if}
 			</div>
 		{/if}
 		<div class="c-table-list-panel__search">
@@ -132,6 +181,7 @@
 		padding: 1rem;
 	}
 	.c-table-list-panel__meta {
+		position: relative;
 		display: flex;
 		align-items: center;
 		gap: 0.75rem;
@@ -144,9 +194,99 @@
 		width: 2.25rem;
 		height: 2.25rem;
 		border-radius: var(--radius-1-5, 0.375rem);
-		background: var(--color-primary-50, #eef2ff);
-		color: var(--color-primary-600, #4f46e5);
+		/* Tinted from the theme background, so the icon follows the light and dark modes. */
+		background: color-mix(
+			in srgb,
+			var(--color-primary-600, #4f46e5) 16%,
+			var(--color-background-primary, #fff)
+		);
+		color: color-mix(
+			in srgb,
+			var(--color-primary-600, #4f46e5) 70%,
+			var(--color-text-primary, #111827)
+		);
 		flex-shrink: 0;
+	}
+	.c-table-list-panel__icon--button {
+		position: relative;
+		padding: 0;
+		border: 1px solid transparent;
+		cursor: pointer;
+		font: inherit;
+	}
+	.c-table-list-panel__icon--button:hover,
+	.c-table-list-panel__icon--button[aria-expanded='true'] {
+		border-color: color-mix(
+			in srgb,
+			var(--color-primary-600, #4f46e5) 45%,
+			var(--color-background-primary, #fff)
+		);
+	}
+	.c-table-list-panel__icon--button:focus-visible {
+		outline: 2px solid var(--color-primary-500, #6366f1);
+		outline-offset: 2px;
+	}
+	.c-table-list-panel__caret {
+		position: absolute;
+		right: 1px;
+		bottom: 1px;
+	}
+	.c-table-list-panel__menu {
+		position: absolute;
+		top: calc(100% + 0.25rem);
+		left: 0;
+		right: 0;
+		z-index: 10;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0.125rem;
+		margin: 0;
+		padding: 0.25rem;
+		list-style: none;
+		background: var(--color-background-primary, #fff);
+		border: 1px solid var(--color-border-primary, #e5e7eb);
+		border-radius: var(--radius-1-5, 0.375rem);
+		box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+	}
+	.c-table-list-panel__menu-item {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.75rem;
+		width: 100%;
+		padding: 0.45rem 0.6rem;
+		border: none;
+		border-radius: var(--radius-1, 0.25rem);
+		background: transparent;
+		color: var(--color-text-primary, #111827);
+		font: inherit;
+		font-size: 0.875rem;
+		text-align: left;
+		cursor: pointer;
+	}
+	.c-table-list-panel__menu-item span {
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.c-table-list-panel__menu-item code {
+		flex-shrink: 0;
+		font-size: 0.75rem;
+		color: var(--color-text-secondary, #6b7280);
+	}
+	.c-table-list-panel__menu-item:hover,
+	.c-table-list-panel__menu-item:focus-visible {
+		background: var(--color-background-secondary, #f9fafb);
+		outline: none;
+	}
+	.c-table-list-panel__menu-item[aria-current='true'] {
+		background: color-mix(
+			in srgb,
+			var(--color-primary-600, #4f46e5) 16%,
+			var(--color-background-primary, #fff)
+		);
+		font-weight: 600;
 	}
 	.c-table-list-panel__title {
 		font-size: 1rem;
@@ -223,9 +363,14 @@
 		background: var(--color-background-secondary, #f9fafb);
 	}
 	.c-table-list-panel__item--active {
-		background: var(--color-primary-50, #eef2ff);
-		color: var(--color-primary-900, #1e1b4b);
-		box-shadow: 0 0 0 1px var(--color-primary-200, #c7d2fe);
+		background: color-mix(
+			in srgb,
+			var(--color-primary-600, #4f46e5) 12%,
+			var(--color-background-primary, #fff)
+		);
+		color: var(--color-text-primary, #1e1b4b);
+		box-shadow: 0 0 0 1px
+			color-mix(in srgb, var(--color-primary-600, #4f46e5) 35%, var(--color-background-primary, #fff));
 	}
 	.c-table-list-panel__item-left {
 		flex: 1;

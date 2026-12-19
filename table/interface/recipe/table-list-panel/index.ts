@@ -14,6 +14,12 @@ export interface RecipeTableListPanel extends ComputeIntersectAll<
 			}[];
 			selectedName: string | null;
 			onSelect: (name: string) => void;
+			/** Databases the icon offers in a drop-down list; the list appears with two or more and onDatabaseSelect. */
+			databases?: { id: string; title: string }[];
+			/** Id of the database whose tables are listed. */
+			databaseId?: string;
+			/** Load the tables of another database. */
+			onDatabaseSelect?: (id: string) => void;
 			/** Open the named table, for example in a schema diagram. */
 			onOpen?: (name: string) => void;
 		}

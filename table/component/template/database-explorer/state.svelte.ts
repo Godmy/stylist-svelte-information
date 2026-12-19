@@ -8,15 +8,23 @@ export default function createDatabaseExplorerState(getProps: () => RecipeDataba
 	let loading = $state(false);
 	let error = $state('');
 	let selected = $state<string>();
+	let databases = $state<{ id: string; title: string }[]>([]);
+	let databaseId = $state<string>();
+	// The database the user picked; until then the endpoint's default.
+	let chosen = $state<string>();
 	$effect(() => {
 		const src = props.src;
+		const database = chosen;
 		loaded = undefined;
 		error = '';
 		loading = false;
 		if (!src) return;
 		loading = true;
 		const controller = new AbortController();
-		fetch(src, { signal: controller.signal, headers: { accept: 'application/json' } })
+		const url = database
+			? `${src}${src.includes('?') ? '&' : '?'}database=${encodeURIComponent(database)}`
+			: src;
+		fetch(url, { signal: controller.signal, headers: { accept: 'application/json' } })
 			.then(async (response) => {
 				if (!response.ok) throw new Error(`${response.status} ${response.statusText}`.trim());
 				const body = await response.json();
@@ -31,7 +39,15 @@ export default function createDatabaseExplorerState(getProps: () => RecipeDataba
 					)
 				)
 					throw new Error('Invalid database snapshot');
-				if (!controller.signal.aborted) loaded = body.tables;
+				if (controller.signal.aborted) return;
+				loaded = body.tables;
+				databases = Array.isArray(body.databases)
+					? body.databases.filter(
+							(item: { id?: unknown; title?: unknown }) =>
+								typeof item?.id === 'string' && typeof item.title === 'string'
+						)
+					: [];
+				databaseId = typeof body.databaseId === 'string' ? body.databaseId : database;
 			})
 			.catch((reason: unknown) => {
 				if (!controller.signal.aborted)
@@ -62,6 +78,16 @@ export default function createDatabaseExplorerState(getProps: () => RecipeDataba
 		},
 		get error() {
 			return error;
+		},
+		get databases() {
+			return databases;
+		},
+		get databaseId() {
+			return databaseId;
+		},
+		selectDatabase(id: string) {
+			selected = undefined;
+			chosen = id;
 		},
 		select(name: string) {
 			selected = name;

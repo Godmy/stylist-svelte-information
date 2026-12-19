@@ -72,3 +72,44 @@ test('legacy callers retain a flat list and metadata by default', () => {
 	expect(view.queryByRole('heading', { level: 3 })).toBeNull();
 	expect(view.getByText('3 tables')).not.toBeNull();
 });
+test('the icon opens a database list when several databases are offered', async () => {
+	const onDatabaseSelect = vi.fn(),
+		view = render(Panel, {
+			items,
+			selectedName: null,
+			onSelect: vi.fn(),
+			databases: [
+				{ id: 'translation', title: 'Translation' },
+				{ id: 'hackathon', title: 'Hackathon' }
+			],
+			databaseId: 'translation',
+			onDatabaseSelect
+		});
+	expect(view.container.querySelector('.c-table-list-panel__count')?.textContent).toContain(
+		'Translation'
+	);
+	const toggle = view.getByRole('button', { name: 'Choose a database' });
+	expect(toggle.getAttribute('aria-expanded')).toBe('false');
+	await fireEvent.click(toggle);
+	expect(toggle.getAttribute('aria-expanded')).toBe('true');
+	expect(view.getByRole('button', { name: /Translation/ }).getAttribute('aria-current')).toBe(
+		'true'
+	);
+	await fireEvent.click(view.getByRole('button', { name: /Hackathon/ }));
+	expect(onDatabaseSelect).toHaveBeenCalledWith('hackathon');
+	expect(view.queryByRole('button', { name: /Hackathon/ })).toBeNull();
+	await fireEvent.click(toggle);
+	await fireEvent.keyDown(window, { key: 'Escape' });
+	expect(toggle.getAttribute('aria-expanded')).toBe('false');
+});
+test('a single database keeps the icon decorative', () => {
+	const view = render(Panel, {
+		items,
+		selectedName: null,
+		onSelect: vi.fn(),
+		databases: [{ id: 'translation', title: 'Translation' }],
+		databaseId: 'translation',
+		onDatabaseSelect: vi.fn()
+	});
+	expect(view.queryByRole('button', { name: 'Choose a database' })).toBeNull();
+});

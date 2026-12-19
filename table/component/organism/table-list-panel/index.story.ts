@@ -7,7 +7,7 @@ export default {
 	component: TableListPanel,
 	title: 'TableListPanel',
 	description:
-		'Searchable database tables, optional non-interactive group headings and optional metadata.',
+		'Searchable database tables, optional non-interactive group headings and optional metadata; with several databases the icon opens a list to switch between them.',
 	args: {
 		selectedName: 'users',
 		items: [
@@ -28,6 +28,14 @@ export default {
 				audit_log: 'Operations'
 			},
 			showMetadata: false
+		},
+		Databases: {
+			databases: [
+				{ id: 'translation', title: 'Translation · catalog' },
+				{ id: 'hackathon', title: 'Hackathon' },
+				{ id: 'coordination', title: 'Coordination · agent work' }
+			],
+			databaseId: 'translation'
 		},
 		'No selection': { selectedName: null },
 		Empty: { items: [] }

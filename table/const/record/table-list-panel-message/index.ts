@@ -10,7 +10,8 @@ export const TABLE_TABLE_LIST_PANEL_MESSAGE = {
 		rows: 'status',
 		search: 'placeholder',
 		empty: 'empty',
-		softDelete: 'value'
+		softDelete: 'value',
+		database: 'label'
 	},
 	text: {
 		en: {
@@ -26,7 +27,8 @@ export const TABLE_TABLE_LIST_PANEL_MESSAGE = {
 			},
 			search: 'Search tables...',
 			empty: 'No tables found',
-			softDelete: 'Soft Delete'
+			softDelete: 'Soft Delete',
+			database: 'Choose a database'
 		},
 		ru: {
 			title: 'Таблицы базы данных',
@@ -45,7 +47,8 @@ export const TABLE_TABLE_LIST_PANEL_MESSAGE = {
 			},
 			search: 'Поиск таблиц…',
 			empty: 'Таблицы не найдены',
-			softDelete: 'Мягкое удаление'
+			softDelete: 'Мягкое удаление',
+			database: 'Выбрать базу данных'
 		}
 	}
 } as const satisfies MessageCatalog;

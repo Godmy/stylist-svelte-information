@@ -6,6 +6,24 @@ export function createTableListPanelState(getProps: () => RecipeTableListPanel) 
 	const props = $derived(getProps());
 	const t = useMessage(TABLE_TABLE_LIST_PANEL_MESSAGE);
 	let searchQuery = $state('');
+	let menuOpen = $state(false);
+	let root = $state<HTMLElement>();
+	const choosable = $derived((props.databases?.length ?? 0) > 1 && !!props.onDatabaseSelect);
+	const database = $derived(props.databases?.find((item) => item.id === props.databaseId));
+	function chooseDatabase(id: string) {
+		menuOpen = false;
+		if (id !== props.databaseId) props.onDatabaseSelect?.(id);
+	}
+	// Closes the database list on a click outside the panel header.
+	function closeOutside(event: MouseEvent) {
+		if (menuOpen && root && !root.contains(event.target as Node)) menuOpen = false;
+	}
+	function closeWithKeyboard(event: KeyboardEvent) {
+		if (menuOpen && event.key === 'Escape') {
+			menuOpen = false;
+			root?.querySelector<HTMLElement>('.c-table-list-panel__icon')?.focus();
+		}
+	}
 	const filteredItems = $derived.by(() => {
 		const query = searchQuery.trim().toLowerCase();
 		return query
@@ -44,6 +62,27 @@ export function createTableListPanelState(getProps: () => RecipeTableListPanel) 
 		set searchQuery(value: string) {
 			searchQuery = value;
 		},
+		get choosable() {
+			return choosable;
+		},
+		get database() {
+			return database;
+		},
+		get menuOpen() {
+			return menuOpen;
+		},
+		get root() {
+			return root;
+		},
+		set root(value: HTMLElement | undefined) {
+			root = value;
+		},
+		toggleMenu() {
+			menuOpen = !menuOpen;
+		},
+		chooseDatabase,
+		closeOutside,
+		closeWithKeyboard,
 		openWithKeyboard
 	};
 }
