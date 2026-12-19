@@ -6,14 +6,14 @@ import type { CatalogField } from '$stylist/tree/type/object/catalog-field';
 afterEach(cleanup);
 
 const rows = [
-	{ id: 'kind:project', parent_id: null, caption: 'Проект', catalog_id: null, is_visible: 1 },
+	{ id: 'project', parent_id: null, caption: 'Проект', catalog_id: null, is_visible: 1 },
 	{ id: 'vps', parent_id: null, caption: 'VPS', catalog_id: null, is_visible: 1 },
 	{ id: 'aeza', parent_id: 'vps', caption: 'aeza', catalog_id: null, is_visible: 0 },
 	{
 		id: 'site',
 		parent_id: 'aeza',
 		caption: 'myspanish.space',
-		catalog_id: 'kind:project',
+		catalog_id: 'project',
 		is_visible: 1
 	}
 ];

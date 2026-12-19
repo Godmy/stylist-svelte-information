@@ -92,7 +92,7 @@ export default {
 		selectedId: { type: 'text', description: 'Concept id to highlight, e.g. water' },
 		checkable: {
 			type: 'text',
-			description: 'Concept whose children get checkboxes, e.g. enum:task-stage'
+			description: 'Concept whose children get checkboxes, e.g. task-stage'
 		},
 		checkedSrc: {
 			type: 'text',
@@ -112,11 +112,11 @@ export default {
 			selectedId: 'portfolio-metric',
 			showDefinitions: false,
 			projects: [
-				{ id: 'software:stylist-svelte', label: 'stylist-svelte' },
-				{ id: 'software:stylist-svelte.online', label: 'stylist-svelte.online' },
-				{ id: 'software:stylist-indexation', label: 'stylist-indexation' },
-				{ id: 'software:stylist-samo-analyze', label: 'stylist-samo-analyze' },
-				{ id: 'software:vibe-manager', label: 'vibe-manager' }
+				{ id: 'stylist-svelte', label: 'stylist-svelte' },
+				{ id: 'stylist-svelte.online', label: 'stylist-svelte.online' },
+				{ id: 'stylist-indexation', label: 'stylist-indexation' },
+				{ id: 'stylist-samo-analyze', label: 'stylist-samo-analyze' },
+				{ id: 'vibe-manager', label: 'vibe-manager' }
 			]
 		},
 		'Demo checks': { src: '', checkable: 'liquid', checked: ['water'], selectedId: 'water' }

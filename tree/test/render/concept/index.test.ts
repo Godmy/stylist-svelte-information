@@ -102,14 +102,14 @@ describe('Concept', () => {
 			checkable: 'liquid',
 			checkedSrc: '/columns?project={project}',
 			projects: [
-				{ id: 'software:a', label: 'A' },
-				{ id: 'software:b', label: 'B' }
+				{ id: 'a', label: 'A' },
+				{ id: 'b', label: 'B' }
 			],
 			oncheck
 		});
 		const water = (await view.findByRole('checkbox', { name: 'Вода' })) as HTMLInputElement;
 		await vi.waitFor(() => expect(water.checked).toBe(true));
-		expect(calls[0].url).toBe('/columns?project=software%3Aa');
+		expect(calls[0].url).toBe('/columns?project=a');
 		const oil = view.getByRole('checkbox', { name: 'Oil' }) as HTMLInputElement;
 		oil.click();
 		await vi.waitFor(() => expect(calls.some((call) => call.init?.method === 'PUT')).toBe(true));

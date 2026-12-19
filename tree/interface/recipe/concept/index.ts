@@ -24,7 +24,7 @@ export interface RecipeConcept extends ComputeIntersectAll<[Omit<RecipeTree, 'no
 	/** Show the concept id next to its name. */
 	showIds?: boolean;
 	/**
-	 * Id of the concept whose children can be checked, e.g. `enum:task-stage` to choose the task
+	 * Id of the concept whose children can be checked, e.g. `task-stage` to choose the task
 	 * stages shown as Portfolio columns. Without it no checkboxes are shown.
 	 */
 	checkable?: string;
