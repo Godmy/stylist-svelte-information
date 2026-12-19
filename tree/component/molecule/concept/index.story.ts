@@ -104,12 +104,12 @@ export default {
 		English: { locale: 'en' },
 		'Names only': { showDefinitions: false, showProperties: false },
 		'With ids': { showIds: true },
-		// Task stages chosen here become the columns of management/portfolio (site table
+		// Portfolio metrics chosen here become the columns of management/portfolio (site table
 		// portfolio_column, one choice per program of the concept `software`).
 		'Portfolio columns': {
-			checkable: 'enum:task-stage',
+			checkable: 'portfolio-metric',
 			checkedSrc: '/api/portfolio/columns?project={project}',
-			selectedId: 'enum:task-stage:new',
+			selectedId: 'portfolio-metric',
 			showDefinitions: false,
 			projects: [
 				{ id: 'software:stylist-svelte', label: 'stylist-svelte' },
