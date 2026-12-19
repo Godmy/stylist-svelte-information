@@ -7,7 +7,7 @@ export type { SlotChartAxis } from './chart-axis';
 export type { ChartLegendItem } from './chart-legend-item';
 export type { ChartFunctionPoint } from './chart-point';
 export type { ChartSeries } from './chart-series';
-export type { IHeatmapCell } from './heatmap';
+export type { IHeatmapCell } from './heatmap-cell';
 export type { InformationPieChartSegment } from './information-pie-chart-segment';
 export type { LineChartPoint } from './line-chart';
 export type { LineChartData } from './line-chart-data';

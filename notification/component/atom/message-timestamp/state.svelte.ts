@@ -3,9 +3,9 @@ import { NOTIFICATION_MESSAGE_TIMESTAMP_MESSAGE } from '$stylist/notification/co
 import { useMessage } from '$stylist/localization/function/hook/use-message';
 import { useFormat } from '$stylist/localization/function/hook/use-format';
 import type { RecipeMessageTimestamp } from '$stylist/notification/interface/recipe/message-timestamp';
-import { toDate } from '$stylist/calendar/function/script/date/to-date';
-import { addDays } from '$stylist/calendar/function/script/date/add-days';
-import { now } from '$stylist/calendar/function/script/date/now';
+import { toDate } from '$stylist/calendar/function/datetime/to-date';
+import { addDays } from '$stylist/calendar/function/datetime/add-days';
+import { now } from '$stylist/calendar/function/datetime/now';
 
 export function createMessageTimestampState(getProps: () => RecipeMessageTimestamp) {
 	const props = $derived(getProps());

@@ -4,8 +4,8 @@ import type { CatalogTreeNode } from '$stylist/tree/type/object/catalog-tree-nod
 import { buildCatalogTree } from '$stylist/tree/function/script/build-catalog-tree';
 import { filterCatalogTree } from '$stylist/tree/function/script/filter-catalog-tree';
 import createTreeExpansionState from '$stylist/tree/function/state/tree-expansion/state.svelte';
-import { indexBy } from '$stylist/theme/function/script/collection/index-by';
-import { toSet } from '$stylist/theme/function/script/collection/to-set';
+import { indexBy } from '$stylist/theme/function/collection/index-by';
+import { toSet } from '$stylist/theme/function/collection/to-set';
 
 type Draft = Record<string, string | boolean | null>;
 

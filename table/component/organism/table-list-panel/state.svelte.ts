@@ -1,7 +1,7 @@
 import { TABLE_TABLE_LIST_PANEL_MESSAGE } from '$stylist/table/const/record/table-list-panel-message';
 import { useMessage } from '$stylist/localization/function/hook/use-message';
 import type { RecipeTableListPanel } from '$stylist/table/interface/recipe/table-list-panel';
-import { groupBy } from '$stylist/theme/function/script/collection/group-by';
+import { groupBy } from '$stylist/theme/function/collection/group-by';
 export function createTableListPanelState(getProps: () => RecipeTableListPanel) {
 	const props = $derived(getProps());
 	const t = useMessage(TABLE_TABLE_LIST_PANEL_MESSAGE);

@@ -1,8 +1,8 @@
 import { untrack } from 'svelte';
 import type { RecipeDataTableShell } from '$stylist/table/interface/recipe/data-table-shell';
 import { ObjectManagerTableControls } from '$stylist/table/class/manager/table-controls';
-import { toSet } from '$stylist/theme/function/script/collection/to-set';
-import { unique } from '$stylist/theme/function/script/collection/unique';
+import { toSet } from '$stylist/theme/function/collection/to-set';
+import { unique } from '$stylist/theme/function/collection/unique';
 
 type Row = Record<string, unknown>;
 

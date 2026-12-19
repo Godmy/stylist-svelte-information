@@ -7,7 +7,7 @@ import type { BehaviorLegendable } from '$stylist/chart/interface/behavior/legen
 import type { SlotText } from '$stylist/typography/interface/slot/text';
 import type { BehaviorChartColorable } from '$stylist/chart/interface/behavior/chart-colorable';
 import type { BehaviorChartAxis } from '$stylist/chart/interface/behavior/chart-axis';
-import type { IHeatmapCell } from '$stylist/chart/interface/slot/heatmap/cell';
+import type { IHeatmapCell } from '$stylist/chart/interface/slot/heatmap-cell';
 export interface RecipeHeatmap extends ComputeIntersectAll<
 	[
 		SlotTheme,

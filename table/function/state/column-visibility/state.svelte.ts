@@ -1,4 +1,4 @@
-import { unique } from '$stylist/theme/function/script/collection/unique';
+import { unique } from '$stylist/theme/function/collection/unique';
 /**
  * Hidden table columns remembered in this browser (localStorage) under `storageKey`.
  * Call `restore()` on the client after mount; without storage (private mode, SSR) the
