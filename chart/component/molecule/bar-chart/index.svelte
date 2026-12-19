@@ -19,10 +19,7 @@
 		<div class={state.titleContainerClasses}>
 			<h3 class={state.titleClasses}>{props.title}</h3>
 			{#if props.showTooltip}
-				<Tooltip
-					content="This is a bar chart showing categorical data with rectangular bars proportional to the values they represent."
-					placement="top"
-				>
+				<Tooltip content={t('description')} placement="top">
 					<BaseIcon name="info" class={state.infoIconClasses} />
 				</Tooltip>
 			{/if}

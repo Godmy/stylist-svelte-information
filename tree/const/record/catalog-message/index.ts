@@ -4,6 +4,7 @@ import type { MessageCatalog } from '$stylist/localization/type/object/message-c
 export const TREE_CATALOG_MESSAGE = {
 	id: 'tree/component/organism/catalog',
 	role: {
+		invalidResponse: 'status',
 		title: 'aria-label',
 		records: 'action',
 		search: 'action',
@@ -40,6 +41,7 @@ export const TREE_CATALOG_MESSAGE = {
 	},
 	text: {
 		en: {
+			invalidResponse: 'No rows in the answer',
 			title: 'Catalog',
 			records: 'Records: {count}',
 			search: 'Search the catalog',
@@ -75,6 +77,7 @@ export const TREE_CATALOG_MESSAGE = {
 			hidden: 'Hidden'
 		},
 		ru: {
+			invalidResponse: 'В ответе нет строк',
 			title: 'Каталог',
 			records: 'Записей: {count}',
 			search: 'Поиск по каталогу',

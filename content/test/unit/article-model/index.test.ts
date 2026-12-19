@@ -5,8 +5,24 @@ import { splitArticleSections } from '$stylist/content/function/script/split-art
 import { normalizeArticleHtml } from '$stylist/content/function/transform/article-html';
 import { articleHtmlText } from '$stylist/content/function/transform/article-plain-text';
 import type { ArticleBlock } from '$stylist/content/type/alias/article-block';
+import { articleBlockLabel } from '$stylist/content/function/resolve/article-block-label';
 
 describe('shared article model', () => {
+	it('localizes labels, newly created column titles and validation without changing existing content', () => {
+		expect(articleBlockLabel('heading', 'en')).toBe('Heading');
+		expect(articleBlockLabel('heading', 'ru')).toBe('Заголовок');
+		expect(createArticleBlock('comparison', [], 'en')).toMatchObject({
+			columns: [{ title: 'Cons' }, { title: 'Pros' }]
+		});
+		expect(
+			checkArticleBlocks([{ type: 'heading', level: 2, id: 'x', text: '', contents: '' }], 'en')[0]
+				?.text
+		).toBe('Block 1 (heading): empty heading');
+		const overrides = new Map([['content/const/record/article-block-message#pros', 'Benefits']]);
+		expect(createArticleBlock('comparison', [], 'en', overrides)).toMatchObject({
+			columns: [{ title: 'Cons' }, { title: 'Benefits' }]
+		});
+	});
 	it('creates stable new heading anchors without changing existing ones', () => {
 		const blocks: ArticleBlock[] = [
 			{ type: 'heading', level: 2, id: 'section-9', text: 'Title', contents: 'Title' },

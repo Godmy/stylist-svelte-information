@@ -4,18 +4,28 @@ import type { ConceptRecord } from '$stylist/tree/type/object/concept-record';
 import type { ConceptText } from '$stylist/tree/type/record/concept-text';
 import createTreeState from '$stylist/tree/function/state/tree/state.svelte';
 import { treeText } from '$stylist/tree/function/script/tree-text';
+import { useLocale } from '$stylist/localization/function/hook/use-locale';
+import { useMessage } from '$stylist/localization/function/hook/use-message';
+import { TREE_CONCEPT_MESSAGE } from '$stylist/tree/const/record/concept-message';
 
 /** Builds the concept tree from `parentId` and resolves the language columns for display. */
 export function createConceptState(getProps: () => RecipeConcept) {
+	const context = useLocale();
+	const t = useMessage(TREE_CONCEPT_MESSAGE);
 	const props = $derived(getProps());
 	const order = $derived([
-		...new Set([props.locale, ...(props.fallbackLocales ?? []), 'en'].filter(Boolean) as string[])
+		...new Set(
+			[props.locale ?? context.locale, ...(props.fallbackLocales ?? []), 'en'].filter(
+				Boolean
+			) as string[]
+		)
 	]);
 	let loaded = $state<ConceptRecord[] | undefined>();
 	let loading = $state(false);
 	let error = $state('');
+	const sourceUrl = $derived(props.src);
 	$effect(() => {
-		const src = props.src;
+		const src = sourceUrl;
 		loaded = undefined;
 		error = '';
 		if (!src) return;
@@ -25,7 +35,7 @@ export function createConceptState(getProps: () => RecipeConcept) {
 			.then(async (response) => {
 				if (!response.ok) throw new Error(`${response.status} ${response.statusText}`.trim());
 				const body = (await response.json()) as { concepts?: unknown };
-				if (!Array.isArray(body.concepts)) throw new Error('No concepts in the answer');
+				if (!Array.isArray(body.concepts)) throw new Error('concepts-invalid-response');
 				loaded = body.concepts as ConceptRecord[];
 			})
 			.catch((reason: unknown) => {
@@ -143,7 +153,7 @@ export function createConceptState(getProps: () => RecipeConcept) {
 			.then(async (response) => {
 				if (!response.ok) throw new Error(`${response.status} ${response.statusText}`.trim());
 				const body = (await response.json()) as { checked?: unknown };
-				if (!Array.isArray(body.checked)) throw new Error('No checked ids in the answer');
+				if (!Array.isArray(body.checked)) throw new Error('concepts-invalid-checked');
 				checkedLoaded = body.checked.map(String);
 			})
 			.catch((reason: unknown) => {
@@ -213,7 +223,7 @@ export function createConceptState(getProps: () => RecipeConcept) {
 		},
 		/** Why `src` could not be loaded; `concepts` is shown instead. */
 		get error() {
-			return error;
+			return error === 'concepts-invalid-response' ? t('invalidResponse') : error;
 		},
 		/** Rows come from `src`, not from `concepts`. */
 		get live() {
@@ -235,7 +245,7 @@ export function createConceptState(getProps: () => RecipeConcept) {
 			checkedIds.has(id) && checkableIds.filter((item) => checkedIds.has(item)).length === 1,
 		/** Why the stored choice could not be read or saved. */
 		get checkedError() {
-			return checkedError;
+			return checkedError === 'concepts-invalid-checked' ? t('invalidChecked') : checkedError;
 		},
 		/** True while a change of the choice is being saved. */
 		get saving() {

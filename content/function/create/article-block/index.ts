@@ -1,7 +1,12 @@
 import type { ArticleBlock } from '$stylist/content/type/alias/article-block';
+import { resolveArticleMessage } from '$stylist/content/function/resolve/article-message';
+import type { LocaleCode } from '$stylist/localization/type/alias/locale-code';
+import type { MessageValue } from '$stylist/localization/type/alias/message-value';
 export function createArticleBlock(
 	type: ArticleBlock['type'],
-	blocks: readonly ArticleBlock[]
+	blocks: readonly ArticleBlock[],
+	locale: LocaleCode = 'ru',
+	overrides?: ReadonlyMap<string, MessageValue>
 ): ArticleBlock {
 	if (type === 'heading')
 		return {
@@ -19,8 +24,16 @@ export function createArticleBlock(
 		return {
 			type,
 			columns: [
-				{ title: 'Минусы', tone: 'negative', items: [] },
-				{ title: 'Плюсы', tone: 'positive', items: [] }
+				{
+					title: resolveArticleMessage('cons', locale, undefined, overrides),
+					tone: 'negative',
+					items: []
+				},
+				{
+					title: resolveArticleMessage('pros', locale, undefined, overrides),
+					tone: 'positive',
+					items: []
+				}
 			]
 		};
 	return { type: 'paragraph', html: '' };

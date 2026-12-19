@@ -6,6 +6,8 @@ import { filterCatalogTree } from '$stylist/tree/function/script/filter-catalog-
 import createTreeExpansionState from '$stylist/tree/function/state/tree-expansion/state.svelte';
 import { indexBy } from '$stylist/theme/function/collection/index-by';
 import { toSet } from '$stylist/theme/function/collection/to-set';
+import { useMessage } from '$stylist/localization/function/hook/use-message';
+import { TREE_CATALOG_MESSAGE } from '$stylist/tree/const/record/catalog-message';
 
 type Draft = Record<string, string | boolean | null>;
 
@@ -26,6 +28,7 @@ function storedValue(field: CatalogField, value: string | boolean | null): unkno
 }
 
 export function createCatalogState(getProps: () => RecipeCatalog) {
+	const t = useMessage(TREE_CATALOG_MESSAGE);
 	const props = $derived(getProps());
 	const idKey = $derived(props.idKey ?? 'id');
 	const parentKey = $derived(props.parentKey ?? 'parent_id');
@@ -44,7 +47,7 @@ export function createCatalogState(getProps: () => RecipeCatalog) {
 			.then(async (response) => {
 				if (!response.ok) throw new Error(`${response.status} ${response.statusText}`.trim());
 				const body = (await response.json()) as { rows?: unknown };
-				if (!Array.isArray(body.rows)) throw new Error('No rows in the answer');
+				if (!Array.isArray(body.rows)) throw new Error('catalog-invalid-response');
 				loaded = body.rows as Record<string, unknown>[];
 			})
 			.catch((reason: unknown) => {
@@ -329,7 +332,7 @@ export function createCatalogState(getProps: () => RecipeCatalog) {
 		/** Why src could not be loaded; 
 ows is shown instead. */
 		get loadError() {
-			return loadError;
+			return loadError === 'catalog-invalid-response' ? t('invalidResponse') : loadError;
 		},
 		get readonly() {
 			return props.readonly || !onSave;

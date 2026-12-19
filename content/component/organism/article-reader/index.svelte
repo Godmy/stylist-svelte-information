@@ -4,6 +4,9 @@
 	import ComparisonCard from '$stylist/table/component/molecule/comparison-card/index.svelte';
 	import { normalizeArticleHtml } from '$stylist/content/function/transform/article-html';
 	import { createArticleReaderState } from '$stylist/content/component/organism/article-reader/state.svelte';
+	import { CONTENT_ARTICLE_READER_MESSAGE } from '$stylist/content/const/record/article-reader-message';
+	import { useMessage } from '$stylist/localization/function/hook/use-message';
+	const t = useMessage(CONTENT_ARTICLE_READER_MESSAGE);
 	let props: RecipeArticleReader = $props();
 	const state = createArticleReaderState(() => props);
 	// The width a photo takes, for `srcset`: a hero spans the page, a gallery photo half the column.
@@ -26,7 +29,7 @@
 			href={item.src}
 			target="_blank"
 			rel="noopener noreferrer"
-			aria-label={item.alt ? `Открыть изображение: ${item.alt}` : 'Открыть изображение'}
+			aria-label={item.alt ? t('openNamedImage', { name: item.alt }) : t('openImage')}
 		>
 			<img
 				src={item.src}
@@ -43,9 +46,11 @@
 		{#if item.credit}
 			<!-- Explicit attribution required by a free licence (TASL) takes precedence over archive credit. -->
 			<figcaption class="article-photo__credit">
-				Фото: <a href={item.credit.source} target="_blank" rel="noopener noreferrer"
+				{t('photo')}
+				<a href={item.credit.source} target="_blank" rel="noopener noreferrer"
 					>«{item.credit.title}»</a
-				>, автор {item.credit.author},
+				>, {t('author')}
+				{item.credit.author},
 				<a href={item.credit.licenseUrl} target="_blank" rel="noopener noreferrer license"
 					>{item.credit.license}</a
 				>
@@ -76,10 +81,10 @@
 		{@render photo(state.wide, true, ['article-photo--hero'])}
 	{/if}
 	<div class="article-reader__reading-layout" use:state.contentsAction={state.contentsKey}>
-		<nav class="article-reader__contents" aria-label={props.contentsLabel ?? 'Содержание статьи'}>
+		<nav class="article-reader__contents" aria-label={props.contentsLabel ?? t('contents')}>
 			<details class="article-contents">
 				<summary class="article-reader__contents-title"
-					>{props.contentsLabel ?? 'В этой статье'}</summary
+					>{props.contentsLabel ?? t('inArticle')}</summary
 				>
 				<ul>
 					{#each state.contents as entry (entry.id)}
@@ -121,7 +126,7 @@
 								: []),
 							...(block.variant === 'infographic' ? ['article-photo--infographic'] : [])
 						])}
-					{:else}
+					{:else if block.photos.length > 1}
 						<div
 							class="article-gallery"
 							class:article-gallery--three={block.photos.length % 3 === 0}
@@ -174,7 +179,7 @@
 	</div>
 	{@render props.afterReading?.()}
 	{#if props.article.links.length}
-		<nav class="article-reader__links" aria-label={props.linksLabel ?? 'Другие разделы'}>
+		<nav class="article-reader__links" aria-label={props.linksLabel ?? t('links')}>
 			{#each props.article.links as link, n (n)}
 				<a href={link.href}>{link.label}</a>
 			{/each}

@@ -8,17 +8,28 @@ import type { ArticleEditorRun } from '$stylist/content/type/object/article-edit
 import { splitArticleSections } from '$stylist/content/function/script/split-article-sections';
 import { createArticleBlock } from '$stylist/content/function/create/article-block';
 import { ARTICLE_BLOCK_OPTIONS } from '$stylist/content/const/array/article-block-options';
-import { articleBlockLabel } from '$stylist/content/function/resolve/article-block-label';
+import { CONTENT_ARTICLE_BLOCK_EDITOR_MESSAGE } from '$stylist/content/const/record/article-block-editor-message';
+import { CONTENT_ARTICLE_BLOCK_MESSAGE } from '$stylist/content/const/record/article-block-message';
+import { useMessage } from '$stylist/localization/function/hook/use-message';
+import { useLocale } from '$stylist/localization/function/hook/use-locale';
 
 export function createArticleBlockEditorState(
 	getProps: () => RecipeArticleBlockEditor,
 	getValue: () => ArticleBlock[]
 ) {
+	const t = useMessage(CONTENT_ARTICLE_BLOCK_EDITOR_MESSAGE);
+	const label = useMessage(CONTENT_ARTICLE_BLOCK_MESSAGE);
+	const locale = useLocale();
 	const blocks = $derived(getValue());
 	const open = new SvelteSet<string>();
 	let adding = $state<number | null>(null);
 	let uploading = $state(false);
-	let uploadError = $state.raw<{ block: ArticleBlock; text: string } | null>(null);
+	let uploadError = $state.raw<{
+		block: ArticleBlock;
+		text: string;
+		key?: 'uploadFailed' | 'photoMissing';
+		src?: string;
+	} | null>(null);
 	let root: HTMLElement | undefined;
 	let active = true;
 	onDestroy(() => {
@@ -38,8 +49,10 @@ export function createArticleBlockEditorState(
 		const request = getProps().revealRequest;
 		if (request) void reveal(request.index);
 	});
-	const TYPES = ARTICLE_BLOCK_OPTIONS;
-	const typeLabel = articleBlockLabel;
+	const TYPES = $derived(
+		ARTICLE_BLOCK_OPTIONS.map((item) => ({ ...item, label: label(item.type) }))
+	);
+	const typeLabel = (type: ArticleBlock['type']) => label(type);
 
 	// Sections: every heading starts one; blocks before the first heading are the intro.
 
@@ -89,7 +102,7 @@ export function createArticleBlockEditorState(
 		}));
 		blocks.splice(run.start, run.end - run.start, ...replacements);
 	}
-	const paragraphs = (n: number) => `${n} ${plural(n, 'абзац', 'абзаца', 'абзацев')}`;
+	const paragraphs = (count: number) => t('paragraphs', { count });
 
 	const plain = (html: string) =>
 		html
@@ -111,13 +124,7 @@ export function createArticleBlockEditorState(
 		}
 		return '';
 	}
-	function plural(n: number, one: string, few: string, many: string) {
-		const tens = n % 100;
-		const units = n % 10;
-		if (tens >= 11 && tens <= 14) return many;
-		return units === 1 ? one : units >= 2 && units <= 4 ? few : many;
-	}
-	const blockCount = (n: number) => `${n} ${plural(n, 'блок', 'блока', 'блоков')}`;
+	const blockCount = (count: number) => t('blocks', { count });
 
 	function toggle(key: string) {
 		if (open.has(key)) open.delete(key);
@@ -145,7 +152,7 @@ export function createArticleBlockEditorState(
 	/** The next free `section-N`: anchors of existing headings never change. */
 
 	function insert(index: number, type: ArticleBlock['type']) {
-		const block = createArticleBlock(type, blocks);
+		const block = createArticleBlock(type, blocks, locale.locale, locale.messages);
 		blocks.splice(index, 0, block);
 		adding = null;
 		if (block.type === 'heading') open.add(block.id);
@@ -174,11 +181,10 @@ export function createArticleBlockEditorState(
 	}
 	function remove(run: ArticleEditorRun) {
 		const count = run.end - run.start;
-		const what = isText(blocks[run.start])
-			? `текст (${paragraphs(count)})`
-			: `блок «${typeLabel(blocks[run.start].type)}»`;
-		if ((getProps().confirmRemove ?? window.confirm)(`Удалить ${what}?`))
-			blocks.splice(run.start, count);
+		const question = isText(blocks[run.start])
+			? t('removeText', { paragraphs: paragraphs(count) })
+			: t('removeBlock', { type: typeLabel(blocks[run.start].type) });
+		if ((getProps().confirmRemove ?? window.confirm)(question)) blocks.splice(run.start, count);
 	}
 
 	// Lists and tables are edited as plain text: one item or row per line, cells split by «|».
@@ -229,7 +235,10 @@ export function createArticleBlockEditorState(
 			}
 		} catch (error) {
 			if (active)
-				uploadError = { block, text: error instanceof Error ? error.message : 'Фото не загружено' };
+				uploadError =
+					error instanceof Error
+						? { block, text: error.message }
+						: { block, text: '', key: 'uploadFailed' };
 		} finally {
 			if (active) {
 				uploading = false;
@@ -253,7 +262,10 @@ export function createArticleBlockEditorState(
 			getProps().onImageAdded?.(image);
 		} catch (error) {
 			if (active)
-				uploadError = { block, text: error instanceof Error ? error.message : `Нет фото ${src}` };
+				uploadError =
+					error instanceof Error
+						? { block, text: error.message }
+						: { block, text: '', key: 'photoMissing', src };
 		}
 	}
 
@@ -271,7 +283,6 @@ export function createArticleBlockEditorState(
 		setText,
 		paragraphs,
 		preview,
-		plural,
 		blockCount,
 		toggle,
 		reveal,
@@ -298,7 +309,9 @@ export function createArticleBlockEditorState(
 			return open;
 		},
 		get uploadError() {
-			return uploadError;
+			return uploadError?.key
+				? { ...uploadError, text: t(uploadError.key, { src: uploadError.src ?? '' }) }
+				: uploadError;
 		},
 		get busy() {
 			return uploading || getProps().disabled;

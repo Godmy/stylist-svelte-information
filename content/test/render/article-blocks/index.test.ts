@@ -112,7 +112,7 @@ describe('article block editor uses the same live document', () => {
 			})
 		);
 		flushSync();
-		const textarea = document.querySelector<HTMLTextAreaElement>('textarea[aria-label^="Текст,"]')!;
+		const textarea = document.querySelector<HTMLTextAreaElement>('textarea[aria-label^="Text,"]')!;
 		expect(textarea.value).toBe('First\n\nSecond');
 		textarea.value = 'One\n\nTwo\n\nThree';
 		textarea.dispatchEvent(new Event('change', { bubbles: true }));
@@ -125,19 +125,19 @@ describe('article block editor uses the same live document', () => {
 	it('adds a structural block without creating a nested form', async () => {
 		mounted.push(mount(EditorStory, { target: document.body, props: { value: [] } }));
 		flushSync();
-		click('Добавить блок здесь');
+		click('Add a block here');
 		[...document.querySelectorAll('button')]
-			.find((button) => button.textContent === 'Заголовок')!
+			.find((button) => button.textContent === 'Heading')!
 			.click();
 		flushSync();
 		await tick();
-		const input = document.querySelector<HTMLInputElement>('input[aria-label="Заголовок"]')!;
+		const input = document.querySelector<HTMLInputElement>('input[aria-label="Heading"]')!;
 		input.value = 'New section';
 		input.dispatchEvent(new Event('input', { bubbles: true }));
 		flushSync();
 		expect(document.querySelector('.article-reader__prose h2')?.textContent).toBe('New section');
 		const contents = document.querySelector<HTMLInputElement>(
-			'input[placeholder="пусто — не показывать"]'
+			'input[placeholder="Leave empty to hide"]'
 		)!;
 		contents.value = 'New section';
 		contents.dispatchEvent(new Event('input', { bubbles: true }));
@@ -166,7 +166,7 @@ describe('article block editor uses the same live document', () => {
 			})
 		);
 		flushSync();
-		click('Ниже');
+		click('Move down');
 		expect(document.querySelector('.article-reader__prose')?.firstElementChild?.className).toBe(
 			'article-note'
 		);
@@ -189,7 +189,7 @@ describe('article block editor uses the same live document', () => {
 			})
 		);
 		flushSync();
-		click('Удалить блок');
+		click('Delete block');
 		expect(confirmRemove).toHaveBeenCalledOnce();
 		expect(document.querySelectorAll('.article-reader__prose > p')).toHaveLength(0);
 	});
@@ -231,9 +231,7 @@ describe('article block editor uses the same live document', () => {
 			})
 		);
 		flushSync();
-		const input = document.querySelector<HTMLInputElement>(
-			'[aria-label="Путь к опубликованному фото"]'
-		)!;
+		const input = document.querySelector<HTMLInputElement>('[aria-label="Published photo path"]')!;
 		input.value = image.src;
 		input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
 		await vi.waitFor(() => expect(onImageAdded).toHaveBeenCalledWith(image));

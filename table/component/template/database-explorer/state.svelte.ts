@@ -1,8 +1,11 @@
 import type { RecipeDatabaseExplorer } from '$stylist/table/interface/recipe/database-explorer';
 import type { DatabaseTable } from '$stylist/table/type/object/database-table';
 import { DATABASE_EXAMPLE } from '$stylist/table/const/object/database-example';
+import { DATABASE_EXPLORER_MESSAGE } from '$stylist/table/const/record/database-explorer-message';
+import { useMessage } from '$stylist/localization/function/hook/use-message';
 
 export default function createDatabaseExplorerState(getProps: () => RecipeDatabaseExplorer) {
+	const t = useMessage(DATABASE_EXPLORER_MESSAGE);
 	const props = $derived(getProps());
 	let loaded = $state<DatabaseTable[]>();
 	let loading = $state(false);
@@ -38,7 +41,7 @@ export default function createDatabaseExplorerState(getProps: () => RecipeDataba
 							!Array.isArray(table.rows)
 					)
 				)
-					throw new Error('Invalid database snapshot');
+					throw new Error('database-invalid-snapshot');
 				if (controller.signal.aborted) return;
 				loaded = body.tables;
 				databases = Array.isArray(body.databases)
@@ -77,7 +80,7 @@ export default function createDatabaseExplorerState(getProps: () => RecipeDataba
 			return loading;
 		},
 		get error() {
-			return error;
+			return error === 'database-invalid-snapshot' ? t('invalidSnapshot') : error;
 		},
 		get databases() {
 			return databases;

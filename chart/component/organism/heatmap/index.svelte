@@ -24,10 +24,7 @@
 		<div class="hm-title-row">
 			<h3 class={state.titleClasses}>{props.title}</h3>
 			{#if props.showTooltip}
-				<Tooltip
-					content="This is a heatmap showing data density through color variations in a matrix format."
-					placement="top"
-				>
+				<Tooltip content={t('description')} placement="top">
 					<Icon name="info" size="sm" class={state.tooltipButtonClasses} />
 				</Tooltip>
 			{/if}

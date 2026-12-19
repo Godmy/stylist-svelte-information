@@ -4,6 +4,9 @@
 	import Icon from '$stylist/svg/component/atom/icon/index.svelte';
 	import TreeComposite from '$stylist/tree/component/molecule/tree-composite/index.svelte';
 	import createConceptState from '$stylist/tree/component/molecule/concept/state.svelte';
+	import { TREE_CONCEPT_MESSAGE } from '$stylist/tree/const/record/concept-message';
+	import { useMessage } from '$stylist/localization/function/hook/use-message';
+	const t = useMessage(TREE_CONCEPT_MESSAGE);
 	let {
 		concepts,
 		src,
@@ -79,8 +82,9 @@
 			</span>
 			<span class="c-concept__name" lang={name?.locale}>{name?.text ?? item.id}</span>
 			{#if name && name.locale !== state.locale}
-				<span class="c-concept__fallback" title="No {state.locale} text, shown in {name.locale}"
-					>{name.locale}</span
+				<span
+					class="c-concept__fallback"
+					title={t('fallback', { locale: state.locale, fallback: name.locale })}>{name.locale}</span
 				>
 			{/if}
 			{#if showIds}<code class="c-concept__id">{item.id}</code>{/if}
@@ -91,7 +95,7 @@
 				{/each}
 			{/if}
 			{#if below}
-				<span class="c-concept__count" title="{below} nested concepts">{below}</span>
+				<span class="c-concept__count" title={t('nested', { count: below })}>{below}</span>
 			{/if}
 		</div>
 		{#if showDefinitions && record?.definitions?.length}
@@ -120,55 +124,55 @@
 {/snippet}
 
 {#if plainText}
-	<pre {...rest} class="c-concept c-concept__text {className}" aria-label={rest['aria-label'] ?? 'Concept ids'}>{state.idsText}</pre>
+	<div {...rest}>
+		<pre
+			class="c-concept c-concept__text {className}"
+			aria-label={rest['aria-label'] ?? t('ids')}>{state.idsText}</pre>
+	</div>
 	{#if src && (state.loading || state.error)}
 		<p class="c-concept__status" role="status">
-			{state.loading
-				? 'Loading concepts…'
-				: `Concepts from ${src} are unavailable (${state.error}); showing the given rows.`}
+			{state.loading ? t('loading') : t('unavailable', { src, error: state.error })}
 		</p>
 	{/if}
 {:else}
-{#if projects?.length}
-	<label class="c-concept__project">
-		<span>Project</span>
-		<select bind:value={state.project}>
-			{#each projects as option (option.id)}
-				<option value={option.id}>{option.label}</option>
-			{/each}
-		</select>
-	</label>
-{/if}
+	{#if projects?.length}
+		<label class="c-concept__project">
+			<span>{t('project')}</span>
+			<select bind:value={state.project}>
+				{#each projects as option (option.id)}
+					<option value={option.id}>{option.label}</option>
+				{/each}
+			</select>
+		</label>
+	{/if}
 
-<div
-	{...rest}
-	class="c-concept {className}"
-	role="tree"
-	aria-label={rest['aria-label'] ?? 'Concepts'}
->
-	{#each state.nodes as item (item.id)}
-		<TreeComposite
-			node={item}
-			controller={state.controller}
-			content={nodeContent ?? (state.hasConcepts ? conceptContent : undefined)}
-		/>
-	{/each}
-	{#if src && (state.loading || state.error)}
-		<p class="c-concept__status" role="status">
-			{state.loading
-				? 'Loading concepts…'
-				: `Concepts from ${src} are unavailable (${state.error}); showing the given rows.`}
-		</p>
-	{/if}
-	{#if state.checkedError}
-		<p class="c-concept__status" role="alert">
-			The choice could not be read or saved ({state.checkedError}).
-		</p>
-	{/if}
-	{#if state.hasConcepts && state.nodes.length === 0}
-		<p class="c-concept__empty">No concepts yet.</p>
-	{/if}
-</div>
+	<div
+		{...rest}
+		class="c-concept {className}"
+		role="tree"
+		aria-label={rest['aria-label'] ?? t('title')}
+	>
+		{#each state.nodes as item (item.id)}
+			<TreeComposite
+				node={item}
+				controller={state.controller}
+				content={nodeContent ?? (state.hasConcepts ? conceptContent : undefined)}
+			/>
+		{/each}
+		{#if src && (state.loading || state.error)}
+			<p class="c-concept__status" role="status">
+				{state.loading ? t('loading') : t('unavailable', { src, error: state.error })}
+			</p>
+		{/if}
+		{#if state.checkedError}
+			<p class="c-concept__status" role="alert">
+				{t('choiceFailed', { error: state.checkedError })}
+			</p>
+		{/if}
+		{#if state.hasConcepts && state.nodes.length === 0}
+			<p class="c-concept__empty">{t('empty')}</p>
+		{/if}
+	</div>
 {/if}
 
 <style>

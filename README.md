@@ -4,6 +4,18 @@ Source module extracted from stylist-svelte (afb6258628fba28b6a9bfec6b959f1ea9dd
 
 Domains: `list`, `tree`, `table`, `chart`, `image`, `audio`, `video`, `notification`, `content`.
 
+Interface text uses EN/RU message catalogs and the shared `LocaleProvider`. Changes to the
+provider locale or database message overrides update labels without replacing user content.
+The public translation seed includes these catalogs and can be exported to a translation database.
+
+Article reader/editor labels, confirmation prompts, counts and block options are localized,
+as are chart descriptions and concept loading, fallback and selection messages. Pure article
+functions `articleBlockLabel`, `createArticleBlock` and `checkArticleBlocks` accept a locale
+and optional message overrides; their default locale remains `ru` for existing callers.
+`ARTICLE_BLOCK_OPTIONS` preserves its Russian default labels; the editor resolves its current
+labels from the provider. Authored article text, supplied data labels, server errors and story
+sample content belong to their callers and are preserved.
+
 `content` owns the shared article document, block reader and block editor. Image
 dimensions and attribution belong to `image`; site routes, publishing, storage,
 SEO and product relationships remain in application adapters.

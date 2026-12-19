@@ -7,6 +7,7 @@ export {
 } from './component';
 export {
 	TREE_CATALOG_MESSAGE,
+	TREE_CONCEPT_MESSAGE,
 	TREE_TREE_COMPONENT_MESSAGE
 } from './const';
 export {

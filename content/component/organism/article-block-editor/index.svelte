@@ -1,6 +1,9 @@
 <script lang="ts">
 	import type { RecipeArticleBlockEditor } from '$stylist/content/interface/recipe/article-block-editor';
 	import { createArticleBlockEditorState } from '$stylist/content/component/organism/article-block-editor/state.svelte';
+	import { CONTENT_ARTICLE_BLOCK_EDITOR_MESSAGE } from '$stylist/content/const/record/article-block-editor-message';
+	import { useMessage } from '$stylist/localization/function/hook/use-message';
+	const t = useMessage(CONTENT_ARTICLE_BLOCK_EDITOR_MESSAGE);
 	let { value = $bindable([]), ...props }: RecipeArticleBlockEditor = $props();
 	const state = createArticleBlockEditorState(
 		() => props,
@@ -9,39 +12,39 @@
 </script>
 
 <fieldset class="blocks" use:state.connect>
-	<legend>Текст статьи</legend>
+	<legend>{t('legend')}</legend>
 	{#snippet adder(index: number)}
 		<div class="adder" class:adder--open={state.adding === index}>
 			{#if state.adding === index}
-				<span>Добавить:</span>
+				<span>{t('add')}</span>
 				{#each state.types as item (item.type)}
 					<button type="button" onclick={() => state.insert(index, item.type)}>{item.label}</button>
 				{/each}
-				<button type="button" class="quiet" onclick={() => (state.adding = null)}>Отмена</button>
+				<button type="button" class="quiet" onclick={() => (state.adding = null)}
+					>{t('cancel')}</button
+				>
 			{:else}
 				<button
 					type="button"
 					class="plus"
 					onclick={() => (state.adding = index)}
-					aria-label="Добавить блок здесь"
-					title="Добавить блок здесь">+</button
+					aria-label={t('insert')}
+					title={t('insert')}>+</button
 				>
 			{/if}
 		</div>
 	{/snippet}
 	<div class="outline">
 		<small>
-			{state.blockCount(value.length)}, {state.sections.length}
-			{state.plural(state.sections.length, 'раздел', 'раздела', 'разделов')}. Нажмите на раздел,
-			чтобы открыть его.
+			{state.blockCount(value.length)}, {t('sections', { count: state.sections.length })}
 		</small>
 		<span class="tools">
 			<button
 				type="button"
 				onclick={() => state.sections.forEach((section) => state.open.add(section.key))}
-				>Развернуть все</button
+				>{t('expandAll')}</button
 			>
-			<button type="button" onclick={() => state.open.clear()}>Свернуть все</button>
+			<button type="button" onclick={() => state.open.clear()}>{t('collapseAll')}</button>
 		</span>
 	</div>
 	{#if !value.length}{@render adder(0)}{/if}
@@ -56,9 +59,7 @@
 			>
 				<span class="chevron" aria-hidden="true">{expanded ? '▾' : '▸'}</span>
 				<span class="part-title">
-					{section.heading
-						? section.heading.text.trim() || 'Заголовок без текста'
-						: 'Начало статьи'}
+					{section.heading ? section.heading.text.trim() || t('untitled') : t('intro')}
 				</span>
 				<small>{state.blockCount(section.end - section.start)}</small>
 			</button>
@@ -75,7 +76,7 @@
 						<header>
 							<strong>
 								{index + 1}{count > 1 ? `–${run.end}` : ''}.
-								{block.type === 'paragraph' ? 'Текст' : state.typeLabel(block.type)}
+								{block.type === 'paragraph' ? t('text') : state.typeLabel(block.type)}
 							</strong>
 							{#if block.type === 'heading'}<code>#{block.id}</code>{/if}
 							{#if block.type === 'paragraph'}<small>{state.paragraphs(count)}</small>{/if}
@@ -84,74 +85,72 @@
 									type="button"
 									disabled={index === 0}
 									onclick={() => state.move(run, -1)}
-									aria-label="Выше">↑</button
+									aria-label={t('up')}>↑</button
 								>
 								<button
 									type="button"
 									disabled={run.end === value.length}
 									onclick={() => state.move(run, 1)}
-									aria-label="Ниже">↓</button
+									aria-label={t('down')}>↓</button
 								>
-								<button type="button" onclick={() => state.remove(run)} aria-label="Удалить блок"
+								<button type="button" onclick={() => state.remove(run)} aria-label={t('remove')}
 									>✕</button
 								>
 							</span>
 						</header>
 						{#if block.type === 'heading'}
 							<div class="row">
-								<select bind:value={block.level} aria-label="Уровень">
-									<option value={2}>Раздел (H2)</option>
-									<option value={3}>Подраздел (H3)</option>
+								<select bind:value={block.level} aria-label={t('level')}>
+									<option value={2}>{t('h2')}</option>
+									<option value={3}>{t('h3')}</option>
 								</select>
-								<input bind:value={block.text} aria-label="Заголовок" maxlength="200" />
+								<input bind:value={block.text} aria-label={t('heading')} maxlength="200" />
 							</div>
 							<label>
-								Пункт «В этой статье»
+								{t('contents')}
 								<input
 									bind:value={block.contents}
 									maxlength="120"
-									placeholder="пусто — не показывать"
+									placeholder={t('contentsPlaceholder')}
 								/>
 							</label>
 						{:else if block.type === 'paragraph'}
 							<textarea
 								rows="3"
-								aria-label="Текст, абзацы разделяются пустой строкой"
+								aria-label={t('paragraphsLabel')}
 								value={state.runHtml(run)}
 								use:state.autosize
 								oninput={(event) => state.typeText(run, event.currentTarget.value)}
 								onchange={(event) => state.setText(run, event.currentTarget.value)}></textarea>
-							<small>Пустая строка — новый абзац.</small>
+							<small>{t('paragraphHint')}</small>
 						{:else if block.type === 'list'}
 							<label class="check"
-								><input type="checkbox" bind:checked={block.ordered} /> Нумерованный</label
+								><input type="checkbox" bind:checked={block.ordered} /> {t('ordered')}</label
 							>
 							<textarea
 								rows="3"
-								aria-label="Пункты списка, по одному в строке"
+								aria-label={t('itemsLabel')}
 								value={block.items.join('\n')}
 								use:state.autosize
 								onchange={(event) => (block.items = state.lines(event.currentTarget.value))}
 							></textarea>
-							<small>Один пункт — одна строка.</small>
+							<small>{t('itemsHint')}</small>
 						{:else if block.type === 'note'}
 							<label class="check">
-								<input type="checkbox" bind:checked={block.emergency} /> Экстренные номера
+								<input type="checkbox" bind:checked={block.emergency} />
+								{t('emergency')}
 							</label>
-							<textarea
-								bind:value={block.html}
-								rows="3"
-								aria-label="Текст врезки"
-								use:state.autosize></textarea>
-							<small>Можно &lt;p&gt;, &lt;ul&gt;/&lt;li&gt; и ссылки.</small>
+							<textarea bind:value={block.html} rows="3" aria-label={t('note')} use:state.autosize
+							></textarea>
+							<small>{t('noteHint')}</small>
 						{:else if block.type === 'table'}
 							<textarea
 								rows="3"
-								aria-label="Таблица"
+								aria-label={t('table')}
 								value={state.tableText(block)}
 								use:state.autosize
 								onchange={(event) => state.setTable(block, event.currentTarget.value)}></textarea>
-							<small>Первая строка — шапка, ячейки разделяются «|».</small>
+							<small>{t('tableHint')}</small>
 						{:else if block.type === 'comparison'}
 							<div class="comparison">
 								{#each block.columns as column, n (n)}
@@ -159,25 +158,28 @@
 										<div class="row">
 											<input
 												bind:value={column.title}
-												aria-label="Заголовок колонки {n + 1}"
+												aria-label={t('columnTitle', { number: n + 1 })}
 												maxlength="80"
 											/>
-											<select bind:value={column.tone} aria-label="Цвет колонки {n + 1}">
-												<option value="positive">Зелёный (плюсы)</option>
-												<option value="negative">Красный (минусы)</option>
-												<option value="neutral">Нейтральный</option>
+											<select
+												bind:value={column.tone}
+												aria-label={t('columnColor', { number: n + 1 })}
+											>
+												<option value="positive">{t('positive')}</option>
+												<option value="negative">{t('negative')}</option>
+												<option value="neutral">{t('neutral')}</option>
 											</select>
 											{#if block.columns.length > 2}
 												<button
 													type="button"
 													onclick={() => block.columns.splice(n, 1)}
-													aria-label="Убрать колонку {n + 1}">✕</button
+													aria-label={t('removeColumn', { number: n + 1 })}>✕</button
 												>
 											{/if}
 										</div>
 										<textarea
 											rows="3"
-											aria-label="Пункты колонки {n + 1}, по одному в строке"
+											aria-label={t('columnItems', { number: n + 1 })}
 											value={column.items.join('\n')}
 											use:state.autosize
 											onchange={(event) => (column.items = state.lines(event.currentTarget.value))}
@@ -185,20 +187,20 @@
 									</div>
 								{/each}
 							</div>
-							<small>Один пункт — одна строка, без «;» в конце.</small>
+							<small>{t('columnHint')}</small>
 							{#if block.columns.length < 4}
 								<button
 									type="button"
 									onclick={() => block.columns.push({ title: '', tone: 'neutral', items: [] })}
-									>+ Колонка</button
+									>{t('addColumn')}</button
 								>
 							{/if}
 						{:else if block.type === 'photos'}
-							<select bind:value={block.variant} aria-label="Вид">
-								<option value="photo">Фото (два и больше — в ряд)</option>
-								<option value="hero">Широкое фото над текстом (первым блоком)</option>
-								<option value="illustration">Иллюстрация-обложка</option>
-								<option value="infographic">Инфографика</option>
+							<select bind:value={block.variant} aria-label={t('variant')}>
+								<option value="photo">{t('photo')}</option>
+								<option value="hero">{t('hero')}</option>
+								<option value="illustration">{t('illustration')}</option>
+								<option value="infographic">{t('infographic')}</option>
 							</select>
 							<ul class="photos">
 								{#each block.photos as item, n (item.src)}
@@ -213,26 +215,26 @@
 										<input
 											bind:value={item.alt}
 											maxlength="300"
-											aria-label="Описание фото для поиска и экранного диктора"
-											placeholder="Описание (не показывается на странице)"
+											aria-label={t('alt')}
+											placeholder={t('altPlaceholder')}
 										/>
 										<span class="tools">
 											<button
 												type="button"
 												disabled={n === 0}
 												onclick={() => state.movePhoto(block.photos, n, -1)}
-												aria-label="Левее">←</button
+												aria-label={t('left')}>←</button
 											>
 											<button
 												type="button"
 												disabled={n === block.photos.length - 1}
 												onclick={() => state.movePhoto(block.photos, n, 1)}
-												aria-label="Правее">→</button
+												aria-label={t('right')}>→</button
 											>
 											<button
 												type="button"
 												onclick={() => block.photos.splice(n, 1)}
-												aria-label="Убрать фото">✕</button
+												aria-label={t('removePhoto')}>✕</button
 											>
 										</span>
 									</li>
@@ -240,7 +242,7 @@
 							</ul>
 							<div class="row">
 								{#if props.uploadImage}<label class="file">
-										Загрузить фото
+										{t('upload')}
 										<input
 											type="file"
 											accept="image/jpeg,image/png,image/webp"
@@ -250,9 +252,9 @@
 										/>
 									</label>{/if}
 								<input
-									placeholder="Адрес опубликованного фото"
+									placeholder={t('photoUrl')}
 									disabled={!props.resolveImage}
-									aria-label="Путь к опубликованному фото"
+									aria-label={t('photoPath')}
 									onkeydown={(event) => {
 										if (event.key === 'Enter') {
 											event.preventDefault();

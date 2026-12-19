@@ -1,7 +1,10 @@
 /** AREA: STYLIST CODER MODEL -> AUTO-GENERATED */
 export { checkArticleBlocks } from './check';
 export { createArticleBlock } from './create';
-export { articleBlockLabel } from './resolve';
+export {
+	articleBlockLabel,
+	resolveArticleMessage
+} from './resolve';
 export {
 	enhanceArticleContents,
 	splitArticleSections

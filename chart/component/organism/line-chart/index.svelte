@@ -24,10 +24,7 @@
 		<div class={state.titleContainerClasses}>
 			<h3 class={state.titleClasses}>{props.title}</h3>
 			{#if props.showTooltip}
-				<Tooltip
-					content="This is a line chart showing trends over time with data points connected by lines."
-					placement="top"
-				>
+				<Tooltip content={t('description')} placement="top">
 					<Icon name="info" size="sm" class={state.infoIconClasses} />
 				</Tooltip>
 			{/if}

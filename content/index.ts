@@ -3,7 +3,12 @@ export {
 	ArticleBlockEditor,
 	ArticleReader
 } from './component';
-export { ARTICLE_BLOCK_OPTIONS } from './const';
+export {
+	ARTICLE_BLOCK_OPTIONS,
+	CONTENT_ARTICLE_BLOCK_EDITOR_MESSAGE,
+	CONTENT_ARTICLE_BLOCK_MESSAGE,
+	CONTENT_ARTICLE_READER_MESSAGE
+} from './const';
 export {
 	articleBlockLabel,
 	articleHtmlText,
@@ -11,6 +16,7 @@ export {
 	createArticleBlock,
 	enhanceArticleContents,
 	normalizeArticleHtml,
+	resolveArticleMessage,
 	splitArticleSections
 } from './function';
 export type {
