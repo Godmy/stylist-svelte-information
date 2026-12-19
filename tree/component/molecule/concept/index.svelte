@@ -342,7 +342,6 @@
 		display: grid;
 		gap: 0.15rem;
 		margin: 0;
-		max-width: 72ch;
 		padding-left: 2.9rem;
 		color: var(--color-text-secondary, #6b7280);
 		font-size: 0.925rem;
