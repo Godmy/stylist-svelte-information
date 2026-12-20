@@ -14,6 +14,7 @@ export {
 	ChartLegend,
 	ChartLegendBand,
 	ChartLegendBar,
+	LegendItem,
 	MetricBarsCard,
 	PieChart,
 	RangeBarsChart,

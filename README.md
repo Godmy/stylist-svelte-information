@@ -2,7 +2,10 @@
 
 Source module extracted from stylist-svelte (afb6258628fba28b6a9bfec6b959f1ea9dd3e4ea).
 
-Domains: `list`, `tree`, `table`, `chart`, `image`, `audio`, `video`, `notification`, `content`.
+Domains: `list`, `tree`, `table`, `chart`, `image`, `audio`, `video`, `notification`, `content`, `dashboard`.
+
+`dashboard` owns dashboard organisms: the dashboard layout shell, the performance dashboard and the
+status dashboard, together with their recipes, message catalogs and presets.
 
 Interface text uses EN/RU message catalogs and the shared `LocaleProvider`. Changes to the
 provider locale or database message overrides update labels without replacing user content.

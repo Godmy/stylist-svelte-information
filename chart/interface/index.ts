@@ -30,6 +30,7 @@ export type {
 	RecipeHeatmap,
 	RecipeLegendBandDiagram,
 	RecipeLegendBarDiagram,
+	RecipeLegendItem,
 	RecipeLineChart,
 	RecipeMetricBar,
 	RecipeMetricBarsCard,

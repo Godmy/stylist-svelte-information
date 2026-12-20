@@ -21,6 +21,7 @@ export type { RecipeExpertSpreadMatrix } from './expert-spread-matrix';
 export type { RecipeHeatmap } from './heatmap';
 export type { RecipeLegendBandDiagram } from './legend-band-diagram';
 export type { RecipeLegendBarDiagram } from './legend-bar-diagram';
+export type { RecipeLegendItem } from './legend-item';
 export type { RecipeLineChart } from './line-chart';
 export type { RecipeMetricBar } from './metric-bar';
 export type { RecipeMetricBarsCard } from './metric-bars-card';
