@@ -9,6 +9,8 @@ import type { ContractStory } from '$stylist/html/interface/contract/story';
 export default {
 	component: Conception,
 	title: 'Conception',
+	// A whole page: no sandbox padding, from the top left corner, full height.
+	layout: 'fullscreen',
 	description:
 		'Full page of concept trees: the toolbar switches between tables like a pager and toggles ids, definitions, properties and the plain-text view.',
 	args: {
