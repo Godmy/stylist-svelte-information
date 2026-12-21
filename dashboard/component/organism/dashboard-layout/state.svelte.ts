@@ -12,22 +12,25 @@ export function createDashboardLayoutState(getProps: () => RecipeDashboardLayout
 
 	// SlotState
 	let isSidebarOpen = $derived(props.sidebarOpen ?? true);
+	// The drawer of narrow screens covers the content, so it starts closed.
+	let isDrawerOpen = $state(false);
 
 	// Computed
-	const variantClasses = $derived(
-		{
-			default: 'p-4',
-			compact: 'p-2',
-			spacious: 'p-6'
-		}[variant]
-	);
+	const variantClasses = $derived(`dashboard-layout__content--${variant}`);
 
-	const sidebarWidthClass = $derived(isSidebarOpen ? 'w-64' : 'w-16');
+	const sidebarWidthClass = $derived(
+		isSidebarOpen ? 'dashboard-layout__sidebar--open' : 'dashboard-layout__sidebar--collapsed'
+	);
 
 	// Methods
 	function toggleSidebar(): void {
 		isSidebarOpen = !isSidebarOpen;
 		onSidebarToggle?.(isSidebarOpen);
+	}
+
+	function toggleDrawer(): void {
+		isDrawerOpen = !isDrawerOpen;
+		onSidebarToggle?.(isDrawerOpen);
 	}
 
 	// Rest props
@@ -57,6 +60,9 @@ export function createDashboardLayoutState(getProps: () => RecipeDashboardLayout
 		get isSidebarOpen() {
 			return isSidebarOpen;
 		},
+		get isDrawerOpen() {
+			return isDrawerOpen;
+		},
 		get collapsibleSidebar() {
 			return collapsibleSidebar;
 		},
@@ -78,7 +84,8 @@ export function createDashboardLayoutState(getProps: () => RecipeDashboardLayout
 		get restProps() {
 			return restProps;
 		},
-		toggleSidebar
+		toggleSidebar,
+		toggleDrawer
 	};
 }
 

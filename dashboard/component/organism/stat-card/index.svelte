@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { RecipeStatCard } from '$stylist/dashboard/interface/recipe/stat-card';
 	import createStatCardState from '$stylist/dashboard/component/organism/stat-card/state.svelte';
+	import Icon from '$stylist/svg/component/atom/icon/index.svelte';
 	import AnimatedDigit from '$stylist/animation/component/atom/animated-digit/index.svelte';
 
 	import { useFormat } from '$stylist/localization/function/hook/use-format';
@@ -10,10 +11,10 @@
 	const format = useFormat();
 </script>
 
-<div class="c-stat-card ${state.classes}">
+<div class={`c-stat-card stat-card__base ${state.classes ?? ''}`}>
 	{#if state.icon}
 		<div class="stat-card__icon-container">
-			<span class="_c1">{state.icon}</span>
+			<span class="stat-card__icon"><Icon name={state.icon} size="sm" /></span>
 		</div>
 	{/if}
 
@@ -21,10 +22,7 @@
 
 	<div class="stat-card__value">
 		{#if state.animated && typeof state.value === 'number'}
-			<AnimatedDigit
-				to={state.value}
-				format={(v) => format.number(Math.round(v))}
-			/>
+			<AnimatedDigit to={state.value} format={(v) => format.number(Math.round(v))} />
 		{:else if state.animated && typeof state.value === 'string' && state.numericValue !== null}
 			<AnimatedDigit to={state.numericValue} format={(v) => format.number(Math.round(v))} />
 		{:else}
@@ -67,15 +65,15 @@
 </div>
 
 <style>
-	._c1 {
+	.stat-card__icon {
 		display: inline-flex;
 		height: 2rem;
 		width: 2rem;
 		align-items: center;
 		justify-content: center;
 		border-radius: 9999px;
-		background-color: var(--color-primary-100);
-		color: var(--color-primary-600);
+		background-color: color-mix(in srgb, var(--color-primary-500) 15%, transparent);
+		color: var(--color-primary-500);
 	}
 
 	.stat-card__base {
