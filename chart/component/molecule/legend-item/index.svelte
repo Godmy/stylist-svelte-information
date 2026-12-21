@@ -36,12 +36,12 @@
 	}
 
 	.legend-item__variant {
-		background-color: var(--color-primary-50);
+		background-color: color-mix(in srgb, var(--color-primary-500) 12%, transparent);
 		border-color: var(--color-primary-500);
 		cursor: pointer;
 	}
 	.legend-item__variant:hover {
-		background-color: var(--color-background-hover);
+		background-color: color-mix(in srgb, var(--color-primary-500) 20%, transparent);
 	}
 
 	.legend-item__icon {
