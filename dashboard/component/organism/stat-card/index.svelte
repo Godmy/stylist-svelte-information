@@ -21,11 +21,14 @@
 
 	<div class="stat-card__value">
 		{#if state.animated && typeof state.value === 'number'}
-			<AnimatedDigit to={state.value} format={(v) => format.number(Math.round(v))} />
+			<AnimatedDigit
+				to={state.value}
+				format={(v) => format.number(Math.round(v))}
+			/>
 		{:else if state.animated && typeof state.value === 'string' && state.numericValue !== null}
 			<AnimatedDigit to={state.numericValue} format={(v) => format.number(Math.round(v))} />
 		{:else}
-			{state.value}
+			{typeof state.value === 'number' ? format.number(state.value) : state.value}
 		{/if}
 	</div>
 

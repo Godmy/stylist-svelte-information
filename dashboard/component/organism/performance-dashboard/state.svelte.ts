@@ -40,8 +40,6 @@ export function createPerformanceDashboardState(getProps: () => RecipePerformanc
 
 	function getTimeRangeLabel(range: TokenTimeRange): string {
 		return t(range);
-
-		return range;
 	}
 
 	const restProps = $derived.by(() => {

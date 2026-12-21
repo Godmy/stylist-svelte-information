@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { useFormat } from '$stylist/localization/function/hook/use-format';
 	import BaseIcon from '$stylist/svg/component/atom/icon/index.svelte';
 	import createStatsCardState from '$stylist/dashboard/component/molecule/stats-card/state.svelte';
 	import type { RecipeStatsCard } from '$stylist/dashboard/interface/recipe/stats-card';
@@ -6,13 +7,16 @@
 	let stateProps: RecipeStatsCard = $props();
 
 	const state = createStatsCardState(() => stateProps);
+	const format = useFormat();
 </script>
 
 <article class={state.containerClasses}>
 	<div class={state.headerClasses}>
 		<div>
 			<p class={state.labelClasses}>{state.text}</p>
-			<p class={state.valueClasses}>{state.value}</p>
+			<p class={state.valueClasses}>
+				{typeof state.value === 'number' ? format.number(state.value) : state.value}
+			</p>
 		</div>
 
 		{#if state.icon}

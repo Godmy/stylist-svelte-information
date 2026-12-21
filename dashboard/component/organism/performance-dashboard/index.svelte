@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { useFormat } from '$stylist/localization/function/hook/use-format';
 	import Icon from '$stylist/svg/component/atom/icon/index.svelte';
 	import createPerformanceDashboardState from '$stylist/dashboard/component/organism/performance-dashboard/state.svelte';
 	import type { RecipePerformanceDashboard } from '$stylist/dashboard/interface/recipe/performance-dashboard';
@@ -10,6 +11,7 @@
 	let props: RecipePerformanceDashboard = $props();
 	const state = createPerformanceDashboardState(() => props);
 	const t = useMessage(DASHBOARD_PERFORMANCE_DASHBOARD_MESSAGE);
+	const format = useFormat();
 </script>
 
 <div class={state.containerClass} {...state.restProps}>
@@ -31,6 +33,7 @@
 						{#each state.timeRanges as range, rangeIndex (rangeIndex)}
 							<button
 								type="button"
+								aria-pressed={state.selectedTimeRange === range}
 								class={state.selectedTimeRange === range
 									? state.activeTimeRangeButtonClass
 									: state.timeRangeButtonClass}
@@ -65,12 +68,19 @@
 						{:else}
 							<Icon name="trending-down" size="sm" class="_c9" />
 						{/if}
-						<span>{Math.abs(metric.change)}%</span>
+						<span
+							>{format.number(Math.abs(metric.change) / 100, {
+								style: 'percent',
+								maximumFractionDigits: 2
+							})}</span
+						>
 					</div>
 				</div>
 				<div class="_c10">
 					<h3 class={state.metricTitleClass}>{metric.title}</h3>
-					<p class={state.metricValueClass}>{metric.value}</p>
+					<p class={state.metricValueClass}>
+						{typeof metric.value === 'number' ? format.number(metric.value) : metric.value}
+					</p>
 				</div>
 			</div>
 		{/each}

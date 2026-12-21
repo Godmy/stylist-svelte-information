@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { useFormat } from '$stylist/localization/function/hook/use-format';
 	import type { RecipePerformanceMonitor } from '$stylist/dashboard/interface/recipe/performance-monitor';
 	import createPerformanceMonitorState from '$stylist/dashboard/component/molecule/performance-monitor/state.svelte';
 
@@ -31,12 +32,17 @@
 			return className;
 		}
 	});
+	const format = useFormat();
 </script>
 
 <div class="performance-monitor">
 	<div class="performance-monitor__header">
 		<h3 class="performance-monitor__title">{state.label}</h3>
-		<span class="performance-monitor__value">{state.percentage}{state.unit}</span>
+		<span class="performance-monitor__value"
+			>{state.unit === '%'
+				? format.number(state.percentage / 100, { style: 'percent' })
+				: format.number(state.percentage) + state.unit}</span
+		>
 	</div>
 	<div class="performance-monitor__track">
 		<div

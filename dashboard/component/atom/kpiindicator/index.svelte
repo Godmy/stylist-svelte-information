@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { useFormat } from '$stylist/localization/function/hook/use-format';
 	import type { RecipeKPIIndicator } from '$stylist/dashboard/interface/recipe/kpi-indicator';
 
 	import BaseIcon from '$stylist/svg/component/atom/icon/index.svelte';
@@ -8,6 +9,7 @@
 	let props: RecipeKPIIndicator = $props();
 
 	const state = createKPIIndicatorState(() => props);
+	const format = useFormat();
 </script>
 
 <div class={state.containerClasses} {...state.restProps}>
@@ -16,9 +18,9 @@
 			<h3 class={state.titleClasses}>{state.label}</h3>
 
 			<p class={state.valueClasses}>
-				{state.currentValue}{state.unit}
+				{format.number(state.currentValue)}{state.unit}
 
-				<span class="_c2">/ {state.targetValue}{state.unit}</span>
+				<span class="_c2">/ {format.number(state.targetValue)}{state.unit}</span>
 			</p>
 		</div>
 
@@ -34,7 +36,11 @@
 
 				{#if state.trendValue !== 0}
 					<span class={`${state.trendColorClasses} _c9`}>
-						{state.trendValue > 0 ? '+' : ''}{state.trendValue}%
+						{format.number(state.trendValue / 100, {
+							style: 'percent',
+							signDisplay: 'exceptZero',
+							maximumFractionDigits: 2
+						})}
 					</span>
 				{/if}
 			</div>
@@ -45,11 +51,14 @@
 		<div class="_c8">
 			<span>{state.statusText}</span>
 
-			<span>{state.percentage}%</span>
+			<span>{format.number(state.percentage / 100, { style: 'percent' })}</span>
 		</div>
 
 		<div class={state.progressTrackClasses}>
-			<div class={state.progressFillClasses} style={`width: ${state.percentage}%`}></div>
+			<div
+				class={state.progressFillClasses}
+				style={`width: ${format.number(state.percentage / 100, { style: 'percent' })}`}
+			></div>
 		</div>
 	</div>
 </div>
