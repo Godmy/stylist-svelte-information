@@ -5,6 +5,7 @@ export type {
 	ConceptDefinition,
 	ConceptProperty,
 	ConceptRecord,
+	ConceptionSource,
 	TreeNode
 } from './object';
 export type { ConceptText } from './record';

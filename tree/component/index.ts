@@ -5,3 +5,4 @@ export {
 	TreeComposite
 } from './molecule';
 export { Catalog } from './organism';
+export { Conception } from './page';
