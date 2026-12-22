@@ -64,15 +64,6 @@ export function createConceptionState(getProps: () => RecipeConception) {
 		get current(): ConceptionSource | undefined {
 			return sources[index];
 		},
-		/** Number of the page shown now, from 1. */
-		get page() {
-			return index + 1;
-		},
-		/** Shows the page with this number, from 1. */
-		goTo(page: number) {
-			const item = sources[page - 1];
-			if (item) choose(item.id);
-		},
 		choose,
 		get loading() {
 			return loading;

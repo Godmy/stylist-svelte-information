@@ -3,9 +3,9 @@ export const TREE_CONCEPTION_MESSAGE = {
 	id: 'tree/component/page/conception',
 	role: {
 		title: 'title',
-		toolbar: 'aria-label',
-		source: 'label',
-		page: 'status',
+		count: 'hint',
+		tabs: 'aria-label',
+		settings: 'aria-label',
 		ids: 'label',
 		definitions: 'label',
 		properties: 'label',
@@ -17,10 +17,13 @@ export const TREE_CONCEPTION_MESSAGE = {
 	},
 	text: {
 		en: {
-			title: 'Conception',
-			toolbar: 'Conception toolbar',
-			source: 'Table',
-			page: '{page} of {total}',
+			title: 'Concepts',
+			count: {
+				one: '{count} table to view',
+				other: '{count} tables to view'
+			},
+			tabs: 'Tables',
+			settings: 'Table settings',
 			ids: 'Ids',
 			definitions: 'Definitions',
 			properties: 'Properties',
@@ -31,10 +34,15 @@ export const TREE_CONCEPTION_MESSAGE = {
 			empty: 'No tables to show.'
 		},
 		ru: {
-			title: 'Концепция',
-			toolbar: 'Панель концепции',
-			source: 'Таблица',
-			page: '{page} из {total}',
+			title: 'Концепты',
+			count: {
+				one: '{count} таблица для просмотра',
+				few: '{count} таблицы для просмотра',
+				many: '{count} таблиц для просмотра',
+				other: '{count} таблицы для просмотра'
+			},
+			tabs: 'Таблицы',
+			settings: 'Настройки таблицы',
 			ids: 'Идентификаторы',
 			definitions: 'Определения',
 			properties: 'Свойства',

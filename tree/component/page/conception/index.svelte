@@ -1,7 +1,9 @@
 <script lang="ts">
 	import type { RecipeConception } from '$stylist/tree/interface/recipe/conception';
 	import Concept from '$stylist/tree/component/molecule/concept/index.svelte';
-	import Pagination from '$stylist/pager/component/organism/pagination/index.svelte';
+	import Badge from '$stylist/typography/component/atom/badge/index.svelte';
+	import Tabs from '$stylist/dialog/component/molecule/tabs/index.svelte';
+	import Tab from '$stylist/dialog/component/atom/tab/index.svelte';
 	import createConceptionState from '$stylist/tree/component/page/conception/state.svelte';
 	import { TREE_CONCEPTION_MESSAGE } from '$stylist/tree/const/record/conception-message';
 	import { useMessage } from '$stylist/localization/function/hook/use-message';
@@ -35,37 +37,16 @@
 
 <section {...rest} class="c-conception {className}">
 	<header class="c-conception__header">
-		<h1 class="c-conception__heading">{heading ?? t('title')}</h1>
-		<div class="c-conception__toolbar" role="toolbar" aria-label={t('toolbar')}>
-			<label class="c-conception__source">
-				<span>{t('source')}</span>
-				<select
-					value={state.current?.id ?? ''}
-					disabled={state.sources.length < 2}
-					onchange={(event) => state.choose(event.currentTarget.value)}
-				>
-					{#each state.sources as item (item.id)}
-						<option value={item.id}>{item.title}</option>
-					{/each}
-				</select>
-			</label>
-			{#if state.sources.length > 1}
-				<Pagination
-					class="c-conception__pager"
-					currentPage={state.page}
-					totalPages={state.sources.length}
-					showFirstLast={false}
-					maxVisible={7}
-					size="sm"
-					onPageChange={(page) => state.goTo(page)}
-				/>
-			{/if}
-			{#if state.sources.length}
-				<span class="c-conception__page" role="status">
-					{t('page', { page: state.page, total: state.sources.length })}
-				</span>
-			{/if}
-			<span class="c-conception__switches">
+		<div class="c-conception__count">
+			<Badge
+				label={String(state.sources.length)}
+				title={t('count', { count: state.sources.length })}
+				aria-label={t('count', { count: state.sources.length })}
+			/>
+		</div>
+		<div class="c-conception__title">
+			<h1 class="c-conception__heading">{heading ?? t('title')}</h1>
+			<div class="c-conception__settings" role="group" aria-label={t('settings')}>
 				<label><input type="checkbox" bind:checked={state.showIds} />{t('ids')}</label>
 				<label>
 					<input type="checkbox" bind:checked={state.showDefinitions} disabled={state.plainText} />
@@ -76,13 +57,20 @@
 					{t('properties')}
 				</label>
 				<label><input type="checkbox" bind:checked={state.plainText} />{t('text')}</label>
-			</span>
+			</div>
 		</div>
-		{#if state.current?.database || state.current?.table}
-			<p class="c-conception__origin">
-				{#if state.current.database}<span>{state.current.database}</span>{/if}
-				{#if state.current.table}<code>{state.current.table}</code>{/if}
-			</p>
+		{#if state.current}
+			<Tabs
+				class="c-conception__tabs"
+				role="tablist"
+				aria-label={t('tabs')}
+				selectedId={state.current.id}
+				onValueChange={(id) => state.choose(id)}
+			>
+				{#each state.sources as item (item.id)}
+					<Tab id={item.id}>{item.title}</Tab>
+				{/each}
+			</Tabs>
 		{/if}
 	</header>
 
@@ -92,24 +80,26 @@
 		</p>
 	{/if}
 
-	{#if state.current}
-		{#key state.current.id}
-			<Concept
-				class="c-conception__tree"
-				src={state.current.src}
-				concepts={state.current.concepts}
-				{locale}
-				{fallbackLocales}
-				showIds={state.showIds}
-				showDefinitions={state.showDefinitions}
-				showProperties={state.showProperties}
-				plainText={state.plainText}
-				aria-label={state.current.title}
-			/>
-		{/key}
-	{:else if !state.loading}
-		<p class="c-conception__empty">{t('empty')}</p>
-	{/if}
+	<div class="c-conception__body">
+		{#if state.current}
+			{#key state.current.id}
+				<Concept
+					class="c-conception__tree"
+					src={state.current.src}
+					concepts={state.current.concepts}
+					{locale}
+					{fallbackLocales}
+					showIds={state.showIds}
+					showDefinitions={state.showDefinitions}
+					showProperties={state.showProperties}
+					plainText={state.plainText}
+					aria-label={state.current.title}
+				/>
+			{/key}
+		{:else if !state.loading}
+			<p class="c-conception__empty">{t('empty')}</p>
+		{/if}
+	</div>
 </section>
 
 <style>
@@ -125,10 +115,15 @@
 		top: 0;
 		z-index: 1;
 		display: grid;
-		gap: 0.5rem;
-		padding: 1rem 1rem 0.75rem;
+		gap: 0.25rem;
+		padding: 0.75rem 1rem 0;
 		border-bottom: 1px solid var(--color-border-primary, #d8dbe3);
 		background: var(--color-background-primary, #fff);
+	}
+
+	.c-conception__count {
+		display: flex;
+		justify-content: flex-end;
 	}
 
 	.c-conception__heading {
@@ -138,50 +133,39 @@
 		letter-spacing: -0.015em;
 	}
 
-	.c-conception__toolbar {
+	.c-conception__header :global(.c-conception__tabs) {
+		margin-bottom: -1px;
+	}
+
+	.c-conception__body {
+		flex: 1 0 auto;
+	}
+
+	.c-conception__title {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: 0.5rem 1rem;
-		font-size: 0.925rem;
+		gap: 0.5rem 1.5rem;
 	}
 
-	.c-conception__source,
-	.c-conception__switches label {
+	.c-conception__settings {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 0.9rem;
+		font-size: 0.875rem;
+	}
+
+	.c-conception__settings label {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.4rem;
 		color: var(--color-text-secondary, #6b7280);
+		cursor: pointer;
 	}
 
-	.c-conception__source select {
-		font: inherit;
-		color: var(--color-text-primary, inherit);
-	}
-
-	.c-conception__page {
-		color: var(--color-text-secondary, #6b7280);
-		font-variant-numeric: tabular-nums;
-	}
-
-	.c-conception__switches {
-		display: inline-flex;
-		flex-wrap: wrap;
-		gap: 0.25rem 0.9rem;
-		margin-left: auto;
-	}
-
-	.c-conception__switches input {
+	.c-conception__settings input {
 		margin: 0;
 		accent-color: var(--color-primary-600, #4f46e5);
-	}
-
-	.c-conception__origin {
-		display: flex;
-		gap: 0.5rem;
-		margin: 0;
-		color: var(--color-text-secondary, #6b7280);
-		font-size: 0.8rem;
 	}
 
 	.c-conception__status,

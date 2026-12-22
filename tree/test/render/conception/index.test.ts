@@ -23,22 +23,30 @@ const sources: ConceptionSource[] = [
 ];
 
 describe('Conception', () => {
-	it('switches between tables with the pager and the selector', async () => {
+	it('counts the tables in a badge and switches between them with tabs', async () => {
 		const onSourceChange = vi.fn();
 		const view = render(Conception, { sources, locale: 'en', onSourceChange });
+		expect(view.getByLabelText('2 tables to view').textContent?.trim()).toBe('2');
+		expect(view.queryByRole('combobox')).toBeNull();
+		expect(view.queryByRole('navigation')).toBeNull();
 		expect(view.getByRole('treeitem', { name: 'Liquid' })).toBeTruthy();
-		expect(view.getByText('1 of 2')).toBeTruthy();
-		await fireEvent.click(view.getByRole('button', { name: /2/ }));
+		await fireEvent.click(view.getByRole('tab', { name: 'Coordination · taxonomy' }));
+		expect(
+			view.getByRole('tab', { name: 'Coordination · taxonomy' }).getAttribute('aria-selected')
+		).toBe('true');
 		expect(view.getByRole('treeitem', { name: 'stylist' })).toBeTruthy();
 		expect(view.queryByRole('treeitem', { name: 'Liquid' })).toBeNull();
 		expect(onSourceChange).toHaveBeenLastCalledWith('taxonomy');
-		await fireEvent.change(view.getByRole('combobox'), { target: { value: 'concept' } });
+		await fireEvent.click(view.getByRole('tab', { name: 'Translation · concept' }));
 		expect(view.getByRole('treeitem', { name: 'Liquid' })).toBeTruthy();
 	});
 
 	it('starts on the given page and shows the tree as text', async () => {
 		const view = render(Conception, { sources, source: 'taxonomy', locale: 'en' });
-		expect(view.getByText('2 of 2')).toBeTruthy();
+		expect(
+			view.getByRole('tab', { name: 'Coordination · taxonomy' }).getAttribute('aria-selected')
+		).toBe('true');
+		expect(view.getByRole('group', { name: 'Table settings' })).toBeTruthy();
 		await fireEvent.click(view.getByLabelText('As text'));
 		expect(view.container.querySelector('pre')?.textContent).toContain('stylist');
 	});
@@ -53,6 +61,6 @@ describe('Conception', () => {
 		const view = render(Conception, { sources, src: '/api/conception', locale: 'en' });
 		await waitFor(() => expect(view.getByRole('treeitem', { name: 'stylist' })).toBeTruthy());
 		expect(fetch.mock.calls[0][0]).toBe('/api/conception');
-		expect(view.queryByRole('navigation')).toBeNull();
+		expect(view.getAllByRole('tab')).toHaveLength(1);
 	});
 });
