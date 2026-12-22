@@ -37,15 +37,13 @@
 
 <section {...rest} class="c-conception {className}">
 	<header class="c-conception__header">
-		<div class="c-conception__count">
+		<div class="c-conception__title">
+			<h1 class="c-conception__heading">{heading ?? t('title')}</h1>
 			<Badge
 				label={String(state.sources.length)}
 				title={t('count', { count: state.sources.length })}
 				aria-label={t('count', { count: state.sources.length })}
 			/>
-		</div>
-		<div class="c-conception__title">
-			<h1 class="c-conception__heading">{heading ?? t('title')}</h1>
 			<div class="c-conception__settings" role="group" aria-label={t('settings')}>
 				<label><input type="checkbox" bind:checked={state.showIds} />{t('ids')}</label>
 				<label>
@@ -121,11 +119,6 @@
 		background: var(--color-background-primary, #fff);
 	}
 
-	.c-conception__count {
-		display: flex;
-		justify-content: flex-end;
-	}
-
 	.c-conception__heading {
 		margin: 0;
 		font-size: 1.5rem;
@@ -145,11 +138,12 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: 0.5rem 1.5rem;
+		gap: 0.5rem 0.75rem;
 	}
 
 	.c-conception__settings {
 		display: flex;
+		margin-left: 0.75rem;
 		flex-wrap: wrap;
 		gap: 0.25rem 0.9rem;
 		font-size: 0.875rem;
