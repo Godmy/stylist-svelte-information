@@ -1,10 +1,40 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/svelte';
 import DatabaseExplorer from '$stylist/table/component/template/database-explorer/index.svelte';
+import story from '$stylist/table/component/page/database-tables/index.story';
 
 afterEach(() => {
 	cleanup();
 	vi.unstubAllGlobals();
+});
+
+it('switches from empty Stalin to Localization without duplicating the preset database parameter', async () => {
+	const databases = [
+		{ id: 'localization', title: 'Localization' },
+		{ id: 'stalin', title: 'Stalin' }
+	];
+	const fetch = vi.fn(async (url: string) => {
+		const databaseId = new URL(url, 'http://localhost').searchParams.get('database');
+		const tables =
+			databaseId === 'localization'
+				? [
+						{
+							name: 'concept_nodes',
+							rowCount: 1,
+							hasSoftDelete: false,
+							schema: [{ key: 'id', header: 'id', cell: 'text' }],
+							rows: [{ id: '9223372036854775807' }]
+						}
+					]
+				: [];
+		return Response.json({ databases, databaseId, tables });
+	});
+	vi.stubGlobal('fetch', fetch);
+	const view = render(story.component, { props: story.presets.Stalin });
+	await fireEvent.click(await view.findByRole('button', { name: 'Choose a database' }));
+	await fireEvent.click(view.getByRole('button', { name: /Localization/ }));
+	expect(await view.findByText('9223372036854775807')).toBeTruthy();
+	expect(fetch).toHaveBeenLastCalledWith(story.presets.Localization.src, expect.anything());
 });
 
 it('switches the example tables and shows their rows', async () => {

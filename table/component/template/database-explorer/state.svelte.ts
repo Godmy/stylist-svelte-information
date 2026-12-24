@@ -24,9 +24,13 @@ export default function createDatabaseExplorerState(getProps: () => RecipeDataba
 		if (!src) return;
 		loading = true;
 		const controller = new AbortController();
-		const url = database
-			? `${src}${src.includes('?') ? '&' : '?'}database=${encodeURIComponent(database)}`
-			: src;
+		let url = src;
+		if (database) {
+			const [path, query] = src.split('#')[0].split(/\?(.*)/s);
+			const params = new URLSearchParams(query);
+			params.set('database', database);
+			url = `${path}?${params}`;
+		}
 		fetch(url, { signal: controller.signal, headers: { accept: 'application/json' } })
 			.then(async (response) => {
 				if (!response.ok) throw new Error(`${response.status} ${response.statusText}`.trim());

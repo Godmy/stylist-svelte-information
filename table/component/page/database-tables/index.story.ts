@@ -7,6 +7,10 @@ export default {
 	title: 'Database tables',
 	layout: 'fullscreen',
 	description:
-		'Reads database tables through the owner-only API, like the concept tree.',
-	args: { src: '/api/database' }
+		'Browse tables from the owner-only API. The local presets require the corresponding SQLite files.',
+	args: { src: '/api/database' },
+	presets: {
+		Localization: { src: '/api/database?database=localization' },
+		Stalin: { src: '/api/database?database=stalin' }
+	}
 } satisfies ContractStory<RecipeDatabaseTables>;

@@ -9,4 +9,6 @@
 	}: RecipeDatabaseTables = $props();
 </script>
 
-<DatabaseExplorer {src} {showTitle} {fill} {...rest} />
+{#key src}
+	<DatabaseExplorer {src} {showTitle} {fill} {...rest} />
+{/key}
