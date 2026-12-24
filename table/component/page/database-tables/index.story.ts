@@ -11,6 +11,7 @@ export default {
 	args: { src: '/api/database' },
 	presets: {
 		Localization: { src: '/api/database?database=localization' },
-		Stalin: { src: '/api/database?database=stalin' }
+		Stalin: { src: '/api/database?database=stalin' },
+		Science: { src: '/api/database?database=science' }
 	}
 } satisfies ContractStory<RecipeDatabaseTables>;
