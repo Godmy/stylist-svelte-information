@@ -2,7 +2,7 @@
 	import type { RecipeNotificationCenter } from '$stylist/notification/interface/recipe/notification-center';
 	import { createNotificationCenterState } from '$stylist/notification/component/organism/notification-center/state.svelte';
 	import Icon from '$stylist/svg/component/atom/icon/index.svelte';
-	import CountBadge from '$stylist/notification/component/atom/count-badge/index.svelte';
+	import Counter from '$stylist/notification/component/molecule/counter/index.svelte';
 	import Timestamp from '$stylist/calendar/component/atom/timestamp/index.svelte';
 
 	import { NOTIFICATION_NOTIFICATION_CENTER_MESSAGE } from '$stylist/notification/const/record/notification-center-message';
@@ -20,7 +20,7 @@
 			<h3 class="notification-center__title-text">{t('heading')}</h3>
 		</div>
 		{#if state.showUnreadCount}
-			<CountBadge count={state.unread} />
+			<Counter count={state.unread} showZero={false} variant="danger" size="sm" />
 		{/if}
 	</div>
 
