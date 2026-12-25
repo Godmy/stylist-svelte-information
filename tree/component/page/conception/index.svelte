@@ -1,7 +1,7 @@
 <script lang="ts">
+	import PageHeader from '$stylist/layout/component/molecule/page-header/index.svelte';
 	import type { RecipeConception } from '$stylist/tree/interface/recipe/conception';
 	import Concept from '$stylist/tree/component/molecule/concept/index.svelte';
-	import Badge from '$stylist/typography/component/atom/badge/index.svelte';
 	import Tabs from '$stylist/tab/component/molecule/tabs/index.svelte';
 	import Tab from '$stylist/tab/component/atom/tab/index.svelte';
 	import createConceptionState from '$stylist/tree/component/page/conception/state.svelte';
@@ -35,15 +35,27 @@
 	}));
 </script>
 
+{#snippet tabs()}
+	<Tabs
+		role="tablist"
+		aria-label={t('tabs')}
+		selectedId={state.current?.id}
+		onValueChange={(id) => state.choose(id)}
+	>
+		{#each state.sources as item (item.id)}
+			<Tab id={item.id}>{item.title}</Tab>
+		{/each}
+	</Tabs>
+{/snippet}
+
 <section {...rest} class="c-conception {className}">
-	<header class="c-conception__header">
-		<div class="c-conception__title">
-			<h1 class="c-conception__heading">{heading ?? t('title')}</h1>
-			<Badge
-				label={String(state.sources.length)}
-				title={t('count', { count: state.sources.length })}
-				aria-label={t('count', { count: state.sources.length })}
-			/>
+	<PageHeader
+		title={heading ?? t('title')}
+		count={state.sources.length}
+		countLabel={t('count', { count: state.sources.length })}
+		tabs={state.current ? tabs : undefined}
+	>
+		{#snippet settings()}
 			<div class="c-conception__settings" role="group" aria-label={t('settings')}>
 				<label><input type="checkbox" bind:checked={state.showIds} />{t('ids')}</label>
 				<label>
@@ -56,21 +68,8 @@
 				</label>
 				<label><input type="checkbox" bind:checked={state.plainText} />{t('text')}</label>
 			</div>
-		</div>
-		{#if state.current}
-			<Tabs
-				class="c-conception__tabs"
-				role="tablist"
-				aria-label={t('tabs')}
-				selectedId={state.current.id}
-				onValueChange={(id) => state.choose(id)}
-			>
-				{#each state.sources as item (item.id)}
-					<Tab id={item.id}>{item.title}</Tab>
-				{/each}
-			</Tabs>
-		{/if}
-	</header>
+		{/snippet}
+	</PageHeader>
 
 	{#if src && (state.loading || state.error)}
 		<p class="c-conception__status" role="status">
@@ -108,58 +107,14 @@
 		color: var(--color-text-primary, inherit);
 	}
 
-	.c-conception__header {
-		position: sticky;
-		top: 0;
-		z-index: 1;
-		display: grid;
-		gap: 0.25rem;
-		padding: 0.75rem 1rem 0;
-		border-bottom: 1px solid var(--color-border-primary, #d8dbe3);
-		background: var(--color-background-primary, #fff);
-	}
-
-	.c-conception__heading {
-		margin: 0;
-		font-size: 1.5rem;
-		font-weight: 700;
-		letter-spacing: -0.015em;
-	}
-
-	.c-conception__header :global(.c-conception__tabs) {
-		margin-bottom: -1px;
-	}
-
 	.c-conception__body {
 		flex: 1 0 auto;
 	}
 
-	.c-conception__title {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.5rem 0.75rem;
-	}
-
 	.c-conception__settings {
 		display: flex;
-		margin-left: 0.75rem;
 		flex-wrap: wrap;
 		gap: 0.25rem 0.9rem;
-		font-size: 0.875rem;
-	}
-
-	.c-conception__settings label {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.4rem;
-		color: var(--color-text-secondary, #6b7280);
-		cursor: pointer;
-	}
-
-	.c-conception__settings input {
-		margin: 0;
-		accent-color: var(--color-primary-600, #4f46e5);
 	}
 
 	.c-conception__status,

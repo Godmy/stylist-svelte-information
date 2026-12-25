@@ -1,4 +1,5 @@
 <script lang="ts">
+	import PageHeader from '$stylist/layout/component/molecule/page-header/index.svelte';
 	import type { RecipeDatabaseExplorer } from '$stylist/table/interface/recipe/database-explorer';
 	import createDatabaseExplorerState from '$stylist/table/component/template/database-explorer/state.svelte';
 	import TableListPanel from '$stylist/table/component/organism/table-list-panel/index.svelte';
@@ -15,7 +16,12 @@
 	class:c-database-explorer--fill={props.fill}
 	aria-busy={state.loading}
 >
-	{#if props.showTitle !== false}<h2>{props.title ?? t('title')}</h2>{/if}
+	{#if props.showTitle !== false}<PageHeader
+			title={props.title ?? t('title')}
+			level={2}
+			sticky={false}
+			class="c-database-explorer__header"
+		/>{/if}
 	{#if state.loading}
 		<p role="status">{t('loading')}</p>
 	{:else if state.error}
@@ -66,9 +72,8 @@
 		gap: 1rem;
 		min-width: 0;
 	}
-	h2 {
-		margin: 0;
-		font-size: 1.25rem;
+	.c-database-explorer :global(.c-database-explorer__header) {
+		--page-header-inset: 0;
 	}
 	.c-database-explorer__body {
 		display: grid;
