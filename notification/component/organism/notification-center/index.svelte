@@ -3,7 +3,7 @@
 	import { createNotificationCenterState } from '$stylist/notification/component/organism/notification-center/state.svelte';
 	import Icon from '$stylist/svg/component/atom/icon/index.svelte';
 	import CountBadge from '$stylist/notification/component/atom/count-badge/index.svelte';
-	import MessageTimestamp from '$stylist/notification/component/atom/message-timestamp/index.svelte';
+	import Timestamp from '$stylist/calendar/component/atom/timestamp/index.svelte';
 
 	import { NOTIFICATION_NOTIFICATION_CENTER_MESSAGE } from '$stylist/notification/const/record/notification-center-message';
 	import { useMessage } from '$stylist/localization/function/hook/use-message';
@@ -57,7 +57,7 @@
 					{/if}
 				</div>
 				{#if state.showTimestamp && notification.timestamp}
-					<MessageTimestamp
+					<Timestamp
 						timestamp={notification.timestamp}
 						showRelative
 						class="notification-center__item-timestamp"

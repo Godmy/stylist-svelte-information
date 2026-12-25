@@ -4,7 +4,6 @@ export {
 	CountBadge,
 	Counter,
 	ErrorMessage,
-	MessageTimestamp,
 	NotificationBadge,
 	NotificationCenter,
 	NotificationList,
@@ -15,7 +14,6 @@ export {
 export {
 	NOTIFICATION_ALERT_MESSAGE,
 	NOTIFICATION_ERROR_MESSAGE_MESSAGE,
-	NOTIFICATION_MESSAGE_TIMESTAMP_MESSAGE,
 	NOTIFICATION_NOTIFICATION_BADGE_MESSAGE,
 	NOTIFICATION_NOTIFICATION_CENTER_MESSAGE,
 	NOTIFICATION_NOTIFICATION_LIST_MESSAGE,
@@ -38,7 +36,6 @@ export type {
 	RecipeCountBadge,
 	RecipeCounter,
 	RecipeErrorMessage,
-	RecipeMessageTimestamp,
 	RecipeNotificationBadge,
 	RecipeNotificationCenter,
 	RecipeNotificationList,

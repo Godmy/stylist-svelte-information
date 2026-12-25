@@ -2,7 +2,6 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render } from '@testing-library/svelte';
 import NotificationCenter from '$stylist/notification/component/organism/notification-center/index.svelte';
 import ErrorMessage from '$stylist/notification/component/atom/error-message/index.svelte';
-import MessageTimestamp from '$stylist/notification/component/atom/message-timestamp/index.svelte';
 import { ManagerLocaleContext } from '$stylist/localization/class/manager/locale-context';
 import { LOCALIZATION_LOCALE_CONTEXT } from '$stylist/localization/const/value/locale-context';
 
@@ -38,19 +37,5 @@ describe('notification localization', () => {
 		expect(view.container.textContent).toContain('Сбой оплаты');
 		expect(view.container.textContent).toContain('Произошла неизвестная ошибка');
 		expect(view.getByRole('button').getAttribute('aria-label')).toBe('Повторить действие');
-	});
-
-	it('formats relative and yesterday timestamps in the provider locale', () => {
-		const minutesAgo = render(MessageTimestamp, {
-			props: { timestamp: new Date(Date.now() - 5 * 60000), showRelative: true },
-			context: ru()
-		});
-		expect(minutesAgo.container.textContent).toContain('5 минут назад');
-		cleanup();
-
-		const yesterday = new Date();
-		yesterday.setDate(yesterday.getDate() - 1);
-		const view = render(MessageTimestamp, { props: { timestamp: yesterday }, context: ru() });
-		expect(view.container.textContent).toMatch(/^\s*вчера, \d{2}:\d{2}\s*$/);
 	});
 });
