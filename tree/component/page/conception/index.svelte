@@ -2,8 +2,8 @@
 	import type { RecipeConception } from '$stylist/tree/interface/recipe/conception';
 	import Concept from '$stylist/tree/component/molecule/concept/index.svelte';
 	import Badge from '$stylist/typography/component/atom/badge/index.svelte';
-	import Tabs from '$stylist/dialog/component/molecule/tabs/index.svelte';
-	import Tab from '$stylist/dialog/component/atom/tab/index.svelte';
+	import Tabs from '$stylist/tab/component/molecule/tabs/index.svelte';
+	import Tab from '$stylist/tab/component/atom/tab/index.svelte';
 	import createConceptionState from '$stylist/tree/component/page/conception/state.svelte';
 	import { TREE_CONCEPTION_MESSAGE } from '$stylist/tree/const/record/conception-message';
 	import { useMessage } from '$stylist/localization/function/hook/use-message';
