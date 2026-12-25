@@ -1,5 +1,5 @@
 <script lang="ts">
-	import PageHeader from '$stylist/layout/component/molecule/page-header/index.svelte';
+	import PageHeader from '$stylist/header/component/molecule/page-header/index.svelte';
 	import type { RecipeConception } from '$stylist/tree/interface/recipe/conception';
 	import Concept from '$stylist/tree/component/molecule/concept/index.svelte';
 	import Tabs from '$stylist/tab/component/molecule/tabs/index.svelte';

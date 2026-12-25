@@ -1,5 +1,5 @@
 <script lang="ts">
-	import PageHeader from '$stylist/layout/component/molecule/page-header/index.svelte';
+	import PageHeader from '$stylist/header/component/molecule/page-header/index.svelte';
 	import type { RecipeDatabaseExplorer } from '$stylist/table/interface/recipe/database-explorer';
 	import createDatabaseExplorerState from '$stylist/table/component/template/database-explorer/state.svelte';
 	import TableListPanel from '$stylist/table/component/organism/table-list-panel/index.svelte';

@@ -1,7 +1,6 @@
 /** AREA: STYLIST CODER MODEL -> AUTO-GENERATED */
 export {
 	Alert,
-	CountBadge,
 	Counter,
 	ErrorMessage,
 	NotificationBadge,
@@ -33,7 +32,6 @@ export type {
 } from './type';
 export type {
 	RecipeAlert,
-	RecipeCountBadge,
 	RecipeCounter,
 	RecipeErrorMessage,
 	RecipeNotificationBadge,
