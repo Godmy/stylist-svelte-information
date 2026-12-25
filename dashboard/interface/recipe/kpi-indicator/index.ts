@@ -4,7 +4,7 @@ import type { ComputeIntersectAll } from '$stylist/theme/type/compute/intersect-
 import type { BehaviorSizable } from '$stylist/layout/interface/behavior/sizable';
 import type { SlotText } from '$stylist/typography/interface/slot/text';
 import type { TokenKPI } from '$stylist/dashboard/type/alias/kpi';
-import type { BehaviorMetricValue } from '$stylist/chart/interface/behavior/metric-value';
+import type { BehaviorMetricValue } from '$stylist/indicator/interface/behavior/metric-value';
 import type { BehaviorTrendable } from '$stylist/dashboard/interface/behavior/trendable';
 export interface RecipeKPIIndicator extends ComputeIntersectAll<
 	[

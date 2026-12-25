@@ -4,7 +4,7 @@ import type { ComputeIntersectAll } from '$stylist/theme/type/compute/intersect-
 import type { SlotText } from '$stylist/typography/interface/slot/text';
 import type { SlotIcon } from '$stylist/svg/interface/slot/icon';
 import type { TokenBackground } from '$stylist/design-token/type/alias/background';
-import type { BehaviorMetricValue } from '$stylist/chart/interface/behavior/metric-value';
+import type { BehaviorMetricValue } from '$stylist/indicator/interface/behavior/metric-value';
 import type { BehaviorTrendable } from '$stylist/dashboard/interface/behavior/trendable';
 export interface RecipeStatCard extends ComputeIntersectAll<
 	[
