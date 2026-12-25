@@ -1,4 +1,4 @@
-import type { TOKEN_DENSITY } from '$stylist/layout/const/array/density';
+import type { TOKEN_DENSITY } from '$stylist/design-token/const/array/density';
 import type { RecipeDashboardLayout } from '$stylist/dashboard/interface/recipe/dashboard-layout';
 
 export function createDashboardLayoutState(getProps: () => RecipeDashboardLayout) {

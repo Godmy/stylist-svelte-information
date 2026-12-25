@@ -2,7 +2,7 @@ import Card from '$stylist/image/component/molecule/card/index.svelte';
 import type { RecipeCard } from '$stylist/image/interface/recipe/card';
 import type { ContractStory } from '$stylist/html/interface/contract/story';
 import { TOKEN_SIZE } from '$stylist/design-token/const/array/size';
-import { ITEM_LAYOUT_SHAPE } from '$stylist/layout/const/array/item-layout-shape';
+import { ITEM_LAYOUT_SHAPE } from '$stylist/design-token/const/array/item-layout-shape';
 
 /** Flexible card container with optional media, header, and footer slots. */
 export default {

@@ -1,7 +1,7 @@
 import CanvasImageEditor from '$stylist/image/component/organism/canvas-image-editor/index.svelte';
 import type { RecipeCanvasImageEditor } from '$stylist/image/interface/recipe/canvas-image-editor';
 import type { ContractStory } from '$stylist/html/interface/contract/story';
-import { TOKEN_IMAGE_FILTER } from '$stylist/layout/const/array/image-filter';
+import { TOKEN_IMAGE_FILTER } from '$stylist/design-token/const/array/image-filter';
 
 /** Canvas-based image editor for cropping, filtering, and manipulating images. */
 export default {

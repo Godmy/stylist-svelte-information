@@ -1,5 +1,5 @@
 import type { Snippet } from 'svelte';
-import type { TokenDensity } from '$stylist/layout/type/alias/density';
+import type { TokenDensity } from '$stylist/design-token/type/alias/density';
 export interface ContractDashboardLayout {
 	header?: Snippet;
 	sidebar?: Snippet;

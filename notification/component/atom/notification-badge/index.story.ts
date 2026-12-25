@@ -2,7 +2,7 @@ import NotificationBadge from '$stylist/notification/component/atom/notification
 import type { RecipeNotificationBadge } from '$stylist/notification/interface/recipe/notification-badge';
 import type { ContractStory } from '$stylist/html/interface/contract/story';
 import { TOKEN_COLOR_TONE } from '$stylist/design-token/const/array/color-tone';
-import { TOKEN_ALIGNMENT } from '$stylist/layout/const/array/alignment';
+import { TOKEN_ALIGNMENT } from '$stylist/design-token/const/array/alignment';
 import { TOKEN_MARKER } from '$stylist/notification/const/array/marker';
 
 /** Badge marker for unread counts and notification states. */
