@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { RecipeFilterBar } from '$stylist/table/interface/recipe/filter-bar';
 	import { createFilterBarState } from '$stylist/table/component/molecule/filter-bar/state.svelte';
-	import FilterText from '$stylist/table/component/molecule/filter-text/index.svelte';
+	import SearchField from '$stylist/search/component/atom/search-field/index.svelte';
 	import FilterPills from '$stylist/table/component/molecule/filter-pills/index.svelte';
 
 	let props: RecipeFilterBar = $props();
@@ -9,10 +9,10 @@
 </script>
 
 <div class="c-filter-bar {props.class ?? ''}">
-	<FilterText
+	<SearchField
 		value={state.searchValue}
 		placeholder={state.searchPlaceholder}
-		onSearch={props.onSearch}
+		onValueInput={props.onSearch}
 	/>
 	{#each state.pillGroups as group, groupIndex (groupIndex)}
 		<FilterPills

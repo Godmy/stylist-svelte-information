@@ -15,7 +15,6 @@ export {
 	DataTableShell,
 	FilterBar,
 	FilterPills,
-	FilterText,
 	Row,
 	RowExpandable,
 	Table
@@ -26,7 +25,6 @@ export {
 	TABLE_COLUMN_MANAGER_MESSAGE,
 	TABLE_DATA_TABLE_MESSAGE,
 	TABLE_DATA_TABLE_SHELL_MESSAGE,
-	TABLE_FILTER_TEXT_MESSAGE,
 	TABLE_ROW_EXPANDABLE_MESSAGE,
 	TOKEN_SORT_DIRECTION
 } from './const';
@@ -55,7 +53,6 @@ export type {
 	RecipeDataTableShell,
 	RecipeFilterBar,
 	RecipeFilterPills,
-	RecipeFilterText,
 	RecipeRow,
 	RecipeRowExpandable,
 	RecipeTable,

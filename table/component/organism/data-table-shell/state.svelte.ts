@@ -3,6 +3,7 @@ import type { RecipeDataTableShell } from '$stylist/table/interface/recipe/data-
 import { ObjectManagerTableControls } from '$stylist/table/class/manager/table-controls';
 import { toSet } from '$stylist/theme/function/collection/to-set';
 import { unique } from '$stylist/theme/function/collection/unique';
+import { matchesSearchQuery } from '$stylist/search/function/check/search-query';
 
 type Row = Record<string, unknown>;
 
@@ -117,13 +118,8 @@ export function createDataTableShellState(props: RecipeDataTableShell<Row>) {
 	const filtered = $derived.by(() => {
 		let result = props.data;
 		if (searchTerm) {
-			const q = searchTerm.toLowerCase();
 			result = result.filter((row) =>
-				Object.values(row).some((v) =>
-					String(v ?? '')
-						.toLowerCase()
-						.includes(q)
-				)
+				matchesSearchQuery(searchTerm, ...Object.values(row).map((value) => String(value ?? '')))
 			);
 		}
 		for (const [key, values] of Object.entries(pillFilters)) {

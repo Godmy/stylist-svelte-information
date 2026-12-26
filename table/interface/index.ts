@@ -11,7 +11,6 @@ export type {
 	RecipeDataTableShell,
 	RecipeFilterBar,
 	RecipeFilterPills,
-	RecipeFilterText,
 	RecipeRow,
 	RecipeRowExpandable,
 	RecipeTable

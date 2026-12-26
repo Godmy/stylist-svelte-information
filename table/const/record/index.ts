@@ -2,6 +2,5 @@
 export { TABLE_COLUMN_MANAGER_MESSAGE } from './column-manager-message';
 export { TABLE_DATA_TABLE_MESSAGE } from './data-table-message';
 export { TABLE_DATA_TABLE_SHELL_MESSAGE } from './data-table-shell-message';
-export { TABLE_FILTER_TEXT_MESSAGE } from './filter-text-message';
 export { TABLE_ROW_EXPANDABLE_MESSAGE } from './row-expandable-message';
 export { TABLE_ALIGNMENT_CLASSES } from './table-alignment-classes';

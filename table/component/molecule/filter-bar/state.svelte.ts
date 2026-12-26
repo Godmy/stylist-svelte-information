@@ -7,7 +7,7 @@ export function createFilterBarState(getProps: () => RecipeFilterBar) {
 			return props.searchValue ?? '';
 		},
 		get searchPlaceholder() {
-			// Undefined lets FilterText show its own localized placeholder.
+			// Undefined lets SearchField show its own localized placeholder.
 			return props.searchPlaceholder;
 		},
 		get pillGroups() {

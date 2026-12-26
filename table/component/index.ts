@@ -13,7 +13,6 @@ export {
 	ColumnManager,
 	FilterBar,
 	FilterPills,
-	FilterText,
 	RowExpandable
 } from './molecule';
 export {

@@ -10,7 +10,6 @@ export type { RecipeDataTable } from './data-table';
 export type { RecipeDataTableShell } from './data-table-shell';
 export type { RecipeFilterBar } from './filter-bar';
 export type { RecipeFilterPills } from './filter-pills';
-export type { RecipeFilterText } from './filter-text';
 export type { RecipeRow } from './row';
 export type { RecipeRowExpandable } from './row-expandable';
 export type { RecipeTable } from './table';
