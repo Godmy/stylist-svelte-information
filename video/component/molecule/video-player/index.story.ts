@@ -21,6 +21,9 @@ export default {
 		showControls: { type: 'boolean' },
 		muted: { type: 'boolean' },
 		loop: { type: 'boolean' },
+		start: { type: 'number' },
+		end: { type: 'number' },
+		frameRate: { type: 'number' },
 		width: { type: 'number' },
 		height: { type: 'number' }
 	},

@@ -20,8 +20,12 @@
 		width={state.width}
 		height={state.height}
 		autoplay={state.autoPlay}
-		loop={state.loop}
+		muted={state.isMuted}
+		loop={state.nativeLoop}
 		onloadedmetadata={() => state.handleLoadedMetadata()}
+		onplay={() => state.handlePlay()}
+		onpause={() => state.handlePause()}
+		onended={() => state.handleEnd()}
 		ontimeupdate={() => state.handleTimeUpdate()}
 		class={`vp-video ${state.videoClass}`}
 		controls={false}
@@ -52,6 +56,24 @@
 					<Button
 						variant="ghost"
 						size="sm"
+						onclick={() => state.stepFrame(-1)}
+						aria-label={t('previousFrame')}
+					>
+						<BaseIcon name="chevron-left" size={20} />
+					</Button>
+
+					<Button
+						variant="ghost"
+						size="sm"
+						onclick={() => state.stepFrame(1)}
+						aria-label={t('nextFrame')}
+					>
+						<BaseIcon name="chevron-right" size={20} />
+					</Button>
+
+					<Button
+						variant="ghost"
+						size="sm"
 						onclick={() => state.toggleMute()}
 						aria-label={state.isMuted ? t('unmute') : t('mute')}
 					>
@@ -72,6 +94,17 @@
 						aria-label={t('volume')}
 						class="vp-volume"
 					/>
+
+					<select
+						value={state.playbackRate}
+						onchange={(e) => state.handleRateChange(e)}
+						aria-label={t('speed')}
+						class="vp-speed"
+					>
+						{#each [0.25, 0.5, 1, 1.5, 2] as rate (rate)}
+							<option value={rate}>{rate}×</option>
+						{/each}
+					</select>
 				</div>
 
 				<Button
@@ -88,8 +121,9 @@
 				<span class="vp-time-before">{state.formatTime(state.currentTime)}</span>
 				<input
 					type="range"
-					min="0"
-					max={state.duration || 100}
+					min={state.start}
+					max={state.end}
+					step="any"
 					value={state.currentTime}
 					oninput={(e) => state.handleProgressChange(e)}
 					aria-label={t('seek')}
@@ -139,6 +173,16 @@
 	.vp-volume {
 		width: 5rem;
 		accent-color: white;
+	}
+	.vp-speed {
+		border: 0;
+		background: transparent;
+		color: inherit;
+		font-size: 0.75rem;
+	}
+	.vp-speed option {
+		color: var(--color-text-primary);
+		background: var(--color-background-primary);
 	}
 	.vp-progress-wrap {
 		display: flex;

@@ -10,6 +10,9 @@ export const VIDEO_VIDEO_PLAYER_MESSAGE = {
 		unmute: 'aria-label',
 		reload: 'aria-label',
 		seek: 'aria-label',
+		previousFrame: 'aria-label',
+		nextFrame: 'aria-label',
+		speed: 'aria-label',
 		volume: 'aria-label',
 		noCaptions: 'label'
 	},
@@ -21,6 +24,9 @@ export const VIDEO_VIDEO_PLAYER_MESSAGE = {
 			unmute: 'Unmute',
 			reload: 'Reload video',
 			seek: 'Playback position',
+			previousFrame: 'Previous frame',
+			nextFrame: 'Next frame',
+			speed: 'Playback speed',
 			volume: 'Volume',
 			noCaptions: 'No captions available'
 		},
@@ -31,6 +37,9 @@ export const VIDEO_VIDEO_PLAYER_MESSAGE = {
 			unmute: 'Включить звук',
 			reload: 'Перезагрузить видео',
 			seek: 'Позиция воспроизведения',
+			previousFrame: 'Предыдущий кадр',
+			nextFrame: 'Следующий кадр',
+			speed: 'Скорость воспроизведения',
 			volume: 'Громкость',
 			noCaptions: 'Субтитров нет'
 		}

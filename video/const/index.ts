@@ -1,5 +1,8 @@
 /** AREA: STYLIST CODER MODEL -> AUTO-GENERATED */
+export { VIDEO_PROJECT_EMPTY } from './object';
+export { VIDEO_PROJECT_DEMO } from './preset';
 export {
+	VIDEO_VIDEO_EDITOR_MESSAGE,
 	VIDEO_VIDEO_PLAYER_MESSAGE,
 	VIDEO_VIDEO_SCENE_MESSAGE
 } from './record';
