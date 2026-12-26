@@ -1,7 +1,5 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/svelte';
-import { createRawSnippet } from 'svelte';
-import Concept from '$stylist/tree/component/molecule/concept/index.svelte';
 import TreeComponent from '$stylist/tree/component/molecule/tree-component/index.svelte';
 import TreeComposite from '$stylist/tree/component/molecule/tree-composite/index.svelte';
 import createTreeState from '$stylist/tree/function/state/tree/state.svelte';
@@ -27,76 +25,5 @@ describe('shared tree composition', () => {
 			'true'
 		);
 		expect(view.getByRole('treeitem', { name: 'Section' })).toBeTruthy();
-	});
-
-	it('separates selection, expansion and editing controls', async () => {
-		const onSelect = vi.fn();
-		const onToggle = vi.fn();
-		const node = createRawSnippet(() => ({
-			render: () =>
-				'<div>Editor <input aria-label="Title" /><button type="button">Save</button></div>'
-		}));
-		const view = render(Concept, {
-			nodes: [{ id: 'root', label: 'Root', children: [{ id: 'child', label: 'Child' }] }],
-			node,
-			onSelect,
-			onToggle
-		});
-		await fireEvent.click(view.getByRole('textbox'));
-		await fireEvent.click(view.getByRole('button', { name: 'Save' }));
-		await fireEvent.keyDown(view.getByRole('textbox'), { key: 'ArrowRight' });
-		expect(onSelect).not.toHaveBeenCalled();
-		expect(onToggle).not.toHaveBeenCalled();
-		await fireEvent.click(view.getByText('Editor'));
-		expect(onSelect).toHaveBeenCalledTimes(1);
-		expect(onToggle).not.toHaveBeenCalled();
-		await fireEvent.click(view.getByRole('button', { name: 'Expand' }));
-		expect(onSelect).toHaveBeenCalledTimes(1);
-		expect(onToggle).toHaveBeenCalledTimes(1);
-	});
-
-	it('navigates visible nodes and skips disabled nodes', async () => {
-		const view = render(Concept, {
-			nodes: [
-				{
-					id: 'root',
-					label: 'Root',
-					children: [
-						{ id: 'disabled', label: 'Disabled', disabled: true },
-						{ id: 'child', label: 'Child' }
-					]
-				}
-			]
-		});
-		const root = view.getByRole('treeitem', { name: 'Root' });
-		root.focus();
-		await fireEvent.keyDown(root, { key: 'ArrowRight' });
-		await fireEvent.keyDown(root, { key: 'ArrowDown' });
-		const child = view.getByRole('treeitem', { name: 'Child' });
-		expect(document.activeElement).toBe(child);
-		await fireEvent.keyDown(child, { key: 'Enter' });
-		expect(child.getAttribute('aria-selected')).toBe('true');
-		await fireEvent.keyDown(child, { key: 'ArrowLeft' });
-		expect(document.activeElement).toBe(root);
-	});
-
-	it('respects externally controlled selection and expansion', async () => {
-		const onExpandedChange = vi.fn();
-		const props = {
-			nodes: [{ id: 'root', label: 'Root', children: [{ id: 'child', label: 'Child' }] }],
-			selectedId: '',
-			expandedIds: [] as string[],
-			onExpandedChange
-		};
-		const view = render(Concept, props);
-		await fireEvent.click(view.getByText('Root'));
-		expect(view.getByRole('treeitem').getAttribute('aria-selected')).toBe('false');
-		await fireEvent.click(view.getByRole('button', { name: 'Expand' }));
-		expect(onExpandedChange).toHaveBeenCalledWith(['root']);
-		expect(view.queryByText('Child')).toBeNull();
-		await view.rerender({ ...props, selectedId: 'child', expandedIds: ['root'] });
-		expect(view.getByRole('treeitem', { name: 'Child' }).getAttribute('aria-selected')).toBe(
-			'true'
-		);
 	});
 });

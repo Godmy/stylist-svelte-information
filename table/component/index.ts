@@ -20,8 +20,5 @@ export {
 } from './molecule';
 export {
 	DataTable,
-	DataTableShell,
-	TableListPanel
+	DataTableShell
 } from './organism';
-export { DatabaseTables } from './page';
-export { DatabaseExplorer } from './template';

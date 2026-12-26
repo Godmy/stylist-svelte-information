@@ -2,9 +2,6 @@
 export type { BehaviorTreeNode } from './behavior';
 export type { ContractTreeController } from './contract';
 export type {
-	RecipeCatalog,
-	RecipeConcept,
-	RecipeConception,
 	RecipeTree,
 	RecipeTreeComponent
 } from './recipe';

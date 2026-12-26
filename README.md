@@ -23,6 +23,9 @@ sample content belong to their callers and are preserved.
 dimensions and attribution belong to `image`; site routes, publishing, storage,
 SEO and product relationships remain in application adapters.
 
+Database browsing (`database`) and the concept and catalog trees (`dictionary`) moved to
+`modules/architecture` on 2026-12-26.
+
 `chart` moved to `modules/visualization` ([stylist-svelte-visualization](https://github.com/Godmy/stylist-svelte-visualization)) on 2026-12-25.
 
 Part of the shared stylist-svelte package. Development, indexing and sandbox integration are managed by the umbrella repository.

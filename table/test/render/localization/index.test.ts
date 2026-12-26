@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/svelte';
 import DataTableShell from '$stylist/table/component/organism/data-table-shell/index.svelte';
-import TableListPanel from '$stylist/table/component/organism/table-list-panel/index.svelte';
 import { ManagerLocaleContext } from '$stylist/localization/class/manager/locale-context';
 import { LOCALIZATION_LOCALE_CONTEXT } from '$stylist/localization/const/value/locale-context';
 
@@ -31,25 +30,5 @@ describe('table localization', () => {
 	it('keeps the searchPlaceholder prop and English without a provider', () => {
 		render(DataTableShell, { props: { data: [], schema: [], searchPlaceholder: 'Find a tour' } });
 		expect(screen.getByRole('searchbox').getAttribute('placeholder')).toBe('Find a tour');
-	});
-
-	it('chooses Russian plural forms for table and row counts', () => {
-		const items = [
-			{ name: 'tours', rowCount: 21, hasSoftDelete: false },
-			{ name: 'guides', rowCount: 3, hasSoftDelete: true },
-			{ name: 'drivers', rowCount: 5, hasSoftDelete: false },
-			{ name: 'bookings', rowCount: 1, hasSoftDelete: false },
-			{ name: 'reviews', rowCount: 0, hasSoftDelete: false }
-		];
-		render(TableListPanel, {
-			props: { items, selectedName: 'tours', onSelect: () => {} },
-			context: ru()
-		});
-		const text = document.body.textContent ?? '';
-		expect(text).toContain('5 таблиц');
-		expect(text).toContain('21 строка');
-		expect(text).toContain('3 строки');
-		expect(text).toContain('5 строк');
-		expect(text).toContain('Мягкое удаление');
 	});
 });

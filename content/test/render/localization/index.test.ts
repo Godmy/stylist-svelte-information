@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, waitFor } from '@testing-library/svelte';
 import Harness from '$stylist/localization/test/render/localized-components/harness.svelte';
 import Editor from '$stylist/content/component/organism/article-block-editor/index.svelte';
 import Reader from '$stylist/content/component/organism/article-reader/index.svelte';
-import Concept from '$stylist/tree/component/molecule/concept/index.svelte';
+import Concept from '$stylist/dictionary/component/molecule/concept/index.svelte';
 
 beforeEach(() => {
 	vi.stubGlobal(

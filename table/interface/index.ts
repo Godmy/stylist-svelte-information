@@ -11,15 +11,12 @@ export type {
 	RecipeComparisonTable,
 	RecipeDataTable,
 	RecipeDataTableShell,
-	RecipeDatabaseExplorer,
-	RecipeDatabaseTables,
 	RecipeFilterBar,
 	RecipeFilterPills,
 	RecipeFilterText,
 	RecipeRow,
 	RecipeRowExpandable,
-	RecipeTable,
-	RecipeTableListPanel
+	RecipeTable
 } from './recipe';
 export type {
 	SlotColumnConfig,

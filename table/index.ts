@@ -15,19 +15,14 @@ export {
 	ComparisonTable,
 	DataTable,
 	DataTableShell,
-	DatabaseExplorer,
-	DatabaseTables,
 	FilterBar,
 	FilterPills,
 	FilterText,
 	Row,
 	RowExpandable,
-	Table,
-	TableListPanel
+	Table
 } from './component';
 export {
-	DATABASE_EXAMPLE,
-	DATABASE_EXPLORER_MESSAGE,
 	PresetCellHeader,
 	TABLE_ALIGNMENT_CLASSES,
 	TABLE_COLUMN_MANAGER_MESSAGE,
@@ -36,7 +31,6 @@ export {
 	TABLE_DATA_TABLE_SHELL_MESSAGE,
 	TABLE_FILTER_TEXT_MESSAGE,
 	TABLE_ROW_EXPANDABLE_MESSAGE,
-	TABLE_TABLE_LIST_PANEL_MESSAGE,
 	TOKEN_SORT_DIRECTION
 } from './const';
 export {
@@ -51,7 +45,6 @@ export type {
 	ComparisonCardItem,
 	ComparisonTableFeature,
 	ComparisonTableProduct,
-	DatabaseTable,
 	FilterSchema,
 	FilterType,
 	TableSchema,
@@ -69,15 +62,12 @@ export type {
 	RecipeComparisonTable,
 	RecipeDataTable,
 	RecipeDataTableShell,
-	RecipeDatabaseExplorer,
-	RecipeDatabaseTables,
 	RecipeFilterBar,
 	RecipeFilterPills,
 	RecipeFilterText,
 	RecipeRow,
 	RecipeRowExpandable,
 	RecipeTable,
-	RecipeTableListPanel,
 	SlotColumnConfig,
 	SlotDataTable,
 	SlotDataTableShell,
