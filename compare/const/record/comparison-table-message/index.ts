@@ -1,8 +1,8 @@
 import type { MessageCatalog } from '$stylist/localization/type/object/message-catalog';
 
 /** Messages of ComparisonTable; featureColumnLabel overrides the feature column. */
-export const TABLE_COMPARISON_TABLE_MESSAGE = {
-	id: 'table/component/molecule/comparison-table',
+export const COMPARE_COMPARISON_TABLE_MESSAGE = {
+	id: 'compare/component/molecule/comparison-table',
 	role: {
 		feature: 'label',
 		yes: 'aria-label',

@@ -1,8 +1,8 @@
 import type { ComputeIntersectAll } from '$stylist/theme/type/compute/intersect-all';
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
-import type { ComparisonCardColumn } from '$stylist/table/type/object/comparison-card-column';
-import type { ComparisonCardItem } from '$stylist/table/type/object/comparison-card-item';
+import type { ComparisonCardColumn } from '$stylist/compare/type/object/comparison-card-column';
+import type { ComparisonCardItem } from '$stylist/compare/type/object/comparison-card-item';
 
 export interface RecipeComparisonCard extends ComputeIntersectAll<
 	[Omit<HTMLAttributes<HTMLDivElement>, 'title'>]

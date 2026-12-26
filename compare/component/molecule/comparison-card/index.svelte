@@ -5,8 +5,8 @@
 	import HtmlSpan from '$stylist/html/component/atom/span/index.svelte';
 	import HtmlStrong from '$stylist/html/component/atom/strong/index.svelte';
 	import Heading from '$stylist/typography/component/atom/heading/index.svelte';
-	import type { RecipeComparisonCard } from '$stylist/table/interface/recipe/comparison-card';
-	import createComparisonCardState from '$stylist/table/component/molecule/comparison-card/state.svelte';
+	import type { RecipeComparisonCard } from '$stylist/compare/interface/recipe/comparison-card';
+	import createComparisonCardState from '$stylist/compare/component/molecule/comparison-card/state.svelte';
 
 	let props: RecipeComparisonCard = $props();
 	const state = createComparisonCardState(() => props);

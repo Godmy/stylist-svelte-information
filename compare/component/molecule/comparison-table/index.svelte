@@ -1,13 +1,13 @@
 <script lang="ts">
-	import type { RecipeComparisonTable } from '$stylist/table/interface/recipe/comparison-table';
-	import { createComparisonTableState } from '$stylist/table/component/molecule/comparison-table/state.svelte';
+	import type { RecipeComparisonTable } from '$stylist/compare/interface/recipe/comparison-table';
+	import { createComparisonTableState } from '$stylist/compare/component/molecule/comparison-table/state.svelte';
 
-	import { TABLE_COMPARISON_TABLE_MESSAGE } from '$stylist/table/const/record/comparison-table-message';
+	import { COMPARE_COMPARISON_TABLE_MESSAGE } from '$stylist/compare/const/record/comparison-table-message';
 	import { useMessage } from '$stylist/localization/function/hook/use-message';
 
 	let props: RecipeComparisonTable = $props();
 	const state = createComparisonTableState(() => props);
-	const t = useMessage(TABLE_COMPARISON_TABLE_MESSAGE);
+	const t = useMessage(COMPARE_COMPARISON_TABLE_MESSAGE);
 
 	const restProps = $derived.by(() => {
 		const {

@@ -1,4 +1,4 @@
-import type { ComparisonCardItem } from '$stylist/table/type/object/comparison-card-item';
+import type { ComparisonCardItem } from '$stylist/compare/type/object/comparison-card-item';
 
 /**
  * A column of a comparison card: «Pros» / «Cons», «Before» / «After».

@@ -1,5 +1,5 @@
-import ComparisonTable from '$stylist/table/component/molecule/comparison-table/index.svelte';
-import type { RecipeComparisonTable } from '$stylist/table/interface/recipe/comparison-table';
+import ComparisonTable from '$stylist/compare/component/molecule/comparison-table/index.svelte';
+import type { RecipeComparisonTable } from '$stylist/compare/interface/recipe/comparison-table';
 import type { ContractStory } from '$stylist/html/interface/contract/story';
 
 /** Table component for comparing product features. */

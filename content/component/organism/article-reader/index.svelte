@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { RecipeArticleReader } from '$stylist/content/interface/recipe/article-reader';
 	import type { CreditedImage } from '$stylist/image/type/object/credited-image';
-	import ComparisonCard from '$stylist/table/component/molecule/comparison-card/index.svelte';
+	import ComparisonCard from '$stylist/compare/component/molecule/comparison-card/index.svelte';
 	import { normalizeArticleHtml } from '$stylist/content/function/transform/article-html';
 	import { createArticleReaderState } from '$stylist/content/component/organism/article-reader/state.svelte';
 	import { CONTENT_ARTICLE_READER_MESSAGE } from '$stylist/content/const/record/article-reader-message';

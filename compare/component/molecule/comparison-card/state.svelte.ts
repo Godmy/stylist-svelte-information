@@ -1,4 +1,4 @@
-import type { RecipeComparisonCard } from '$stylist/table/interface/recipe/comparison-card';
+import type { RecipeComparisonCard } from '$stylist/compare/interface/recipe/comparison-card';
 
 export function createComparisonCardState(getProps: () => RecipeComparisonCard) {
 	const props = $derived(getProps());

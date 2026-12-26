@@ -1,5 +1,5 @@
-import ComparisonCard from '$stylist/table/component/molecule/comparison-card/index.svelte';
-import type { RecipeComparisonCard } from '$stylist/table/interface/recipe/comparison-card';
+import ComparisonCard from '$stylist/compare/component/molecule/comparison-card/index.svelte';
+import type { RecipeComparisonCard } from '$stylist/compare/interface/recipe/comparison-card';
 import type { ContractStory } from '$stylist/html/interface/contract/story';
 
 /** Columns compared side by side: pros and cons, before and after. */

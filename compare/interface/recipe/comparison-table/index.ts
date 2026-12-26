@@ -1,7 +1,7 @@
 import type { ComputeIntersectAll } from '$stylist/theme/type/compute/intersect-all';
 import type { HTMLAttributes } from 'svelte/elements';
-import type { ComparisonTableFeature } from '$stylist/table/type/object/comparison-table-feature';
-import type { ComparisonTableProduct } from '$stylist/table/type/object/comparison-table-product';
+import type { ComparisonTableFeature } from '$stylist/compare/type/object/comparison-table-feature';
+import type { ComparisonTableProduct } from '$stylist/compare/type/object/comparison-table-product';
 
 export interface RecipeComparisonTable extends ComputeIntersectAll<
 	[HTMLAttributes<HTMLDivElement>]
