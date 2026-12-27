@@ -4,9 +4,13 @@ export type {
 	RecipeDragAndDrop,
 	RecipeDragAndDropList,
 	RecipeListItemMarker,
-	RecipeSortableList
+	RecipeListTextNumber,
+	RecipeSortableList,
+	RecipeTextNumber,
+	RecipeTitleNumber
 } from './recipe';
 export type {
 	SlotDragAndDropListItem,
-	SlotSortableListItem
+	SlotSortableListItem,
+	SlotTextNumber
 } from './slot';

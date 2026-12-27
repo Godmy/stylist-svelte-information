@@ -4,7 +4,10 @@ export {
 	DragAndDrop,
 	DragAndDropList,
 	ListItemMarker,
-	SortableList
+	ListTextNumber,
+	SortableList,
+	TextNumber,
+	TitleNumber
 } from './component';
 export {
 	LIST_ITEM_MARKER_TYPE,
@@ -16,7 +19,11 @@ export type {
 	RecipeDragAndDrop,
 	RecipeDragAndDropList,
 	RecipeListItemMarker,
+	RecipeListTextNumber,
 	RecipeSortableList,
+	RecipeTextNumber,
+	RecipeTitleNumber,
 	SlotDragAndDropListItem,
-	SlotSortableListItem
+	SlotSortableListItem,
+	SlotTextNumber
 } from './interface';
