@@ -48,48 +48,36 @@
 {/if}
 
 <style>
+	/* One tone over the surface of the current theme: the 50-900 steps do not change with it. */
 	.alert-container {
+		--alert-tone: var(--color-info-500);
 		padding: 1rem;
 		border-radius: var(--radius-1-5, 0.375rem);
-		border: 1px solid transparent;
+		border: 1px solid color-mix(in srgb, var(--alert-tone) 40%, var(--color-background-primary));
+		background-color: color-mix(in srgb, var(--alert-tone) 12%, var(--color-background-primary));
+		color: var(--color-text-primary);
 		box-shadow: var(--shadow-sm, 0 1px 2px rgb(15 23 42 / 0.08));
 	}
 
-	.alert-container.variant-info {
-		background-color: var(--color-info-50);
-		border-color: var(--color-info-200);
-		color: var(--color-info-800);
-	}
-
 	.alert-container.variant-success {
-		background-color: var(--color-success-50);
-		border-color: var(--color-success-200);
-		color: var(--color-success-800);
+		--alert-tone: var(--color-success-500);
 	}
 
 	.alert-container.variant-warning {
-		background-color: var(--color-warning-50);
-		border-color: var(--color-warning-200);
-		color: var(--color-warning-800);
+		--alert-tone: var(--color-warning-500);
 	}
 
 	.alert-container.variant-error,
 	.alert-container.variant-danger {
-		background-color: var(--color-danger-50);
-		border-color: var(--color-danger-200);
-		color: var(--color-danger-800);
+		--alert-tone: var(--color-danger-500);
 	}
 
 	.alert-container.variant-primary {
-		background-color: var(--color-primary-50);
-		border-color: var(--color-primary-200);
-		color: var(--color-primary-800);
+		--alert-tone: var(--color-primary-500);
 	}
 
 	.alert-container.variant-secondary {
-		background-color: var(--color-secondary-50);
-		border-color: var(--color-secondary-200);
-		color: var(--color-secondary-800);
+		--alert-tone: var(--color-secondary-500);
 	}
 
 	.alert-content {
@@ -108,34 +96,10 @@
 		margin-left: auto;
 	}
 
+	/* Icon is a child component: it takes its colour from --icon-color, not from a scoped class. */
 	.alert-icon-wrap {
+		--icon-color: color-mix(in srgb, var(--alert-tone) 75%, var(--color-text-primary));
 		flex: 0 0 auto;
-	}
-
-	.alert-icon {
-		flex-shrink: 0;
-		width: 1.25rem;
-		height: 1.25rem;
-	}
-
-	.alert-icon.variant-info {
-		color: var(--color-info-500);
-	}
-	.alert-icon.variant-success {
-		color: var(--color-success-500);
-	}
-	.alert-icon.variant-warning {
-		color: var(--color-warning-500);
-	}
-	.alert-icon.variant-error,
-	.alert-icon.variant-danger {
-		color: var(--color-danger-500);
-	}
-	.alert-icon.variant-primary {
-		color: var(--color-primary-500);
-	}
-	.alert-icon.variant-secondary {
-		color: var(--color-secondary-500);
 	}
 
 	.alert-title {
@@ -156,6 +120,7 @@
 	}
 
 	.alert-close-button {
+		--icon-color: currentColor;
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
@@ -170,12 +135,7 @@
 	}
 
 	.alert-close-button:hover {
-		background: rgb(15 23 42 / 0.08);
+		background: color-mix(in srgb, currentColor 12%, transparent);
 		opacity: 1;
-	}
-
-	.alert-close-icon {
-		width: 1.25rem;
-		height: 1.25rem;
 	}
 </style>
